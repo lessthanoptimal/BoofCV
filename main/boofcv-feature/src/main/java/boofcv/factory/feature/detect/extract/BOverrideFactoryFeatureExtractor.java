@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -38,11 +38,15 @@ public class BOverrideFactoryFeatureExtractor extends BOverrideClass {
 		BOverrideManager.register(BOverrideFactoryFeatureExtractor.class);
 	}
 
+	/// Replaces [FactoryFeatureExtractor#nonmax]. Returns null to have BoofCV create its own. The factory sets the
+	/// storage access of the returned extractor
 	public interface NonMax {
-		NonMaxSuppression process( ConfigExtract config );
+		@Nullable NonMaxSuppression handle( ConfigExtract config, float intensityScale );
 	}
 
+	/// Replaces [FactoryFeatureExtractor#nonmaxCandidate]. Returns null to have BoofCV create its own. The factory sets
+	/// the storage access of the returned extractor
 	public interface NonMaxCandidate {
-		NonMaxSuppression process( ConfigExtract config );
+		@Nullable NonMaxSuppression handle( ConfigExtract config );
 	}
 }

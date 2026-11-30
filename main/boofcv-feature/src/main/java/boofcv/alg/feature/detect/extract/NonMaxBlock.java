@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -25,24 +25,19 @@ import lombok.Getter;
 import lombok.Setter;
 import org.jetbrains.annotations.Nullable;
 
-///
 /// Non-maximum extractor based on the block algorithm in [1]. The worst case complexity per
 /// pixel is 4 - 4/(n+1) where n is the region size. The algorithm works by breaking up the
 /// image into a set of evenly spaced blocks with their sides touching. The local maximum is
 /// found inside a block and then the region around that maximum is examined to see if it is
 /// truly a local max.
 ///
-///
 /// Each block check is independent of all the others and no information is exchanged. This
 /// algorithm could be paralyzed easily and has no memory overhead.
-///
 ///
 /// See [boofcv.abst.feature.detect.extract.NonMaxSuppression] for a definition of parameters
 /// not described in this document
 ///
 /// [1] Neubeck, A. and Van Gool, L. "Efficient non-maximum suppression" ICPR 2006
-///
-/// @author Peter Abeles
 public class NonMaxBlock<Storage> {
 
 	protected final Configuration configuration = new Configuration();

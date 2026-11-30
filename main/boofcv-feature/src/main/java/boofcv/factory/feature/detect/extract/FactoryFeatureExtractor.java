@@ -33,6 +33,8 @@ import georegression.struct.point.Point2D_I16;
 import org.ddogleg.struct.DogArray;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.function.Function;
+
 /**
  * Creates {@link boofcv.abst.feature.detect.extract.NonMaxSuppression} for finding local maximums in feature intensity images.
  *
@@ -90,8 +92,12 @@ public class FactoryFeatureExtractor {
 			config = new ConfigExtract();
 		config.checkValidity();
 
-		if (BOverrideFactoryFeatureExtractor.nonmax != null) {
-			return BOverrideFactoryFeatureExtractor.nonmax.process(config);
+		final ConfigExtract c = config;
+		NonMaxSuppression<Storage> hooked = override(BOverrideFactoryFeatureExtractor.nonmax,
+				hook -> hook.handle(c, intensityScale));
+		if (hooked != null) {
+			hooked.storageAccess(opAdd, opReset);
+			return hooked;
 		}
 
 		NonMaxBlock.Search<Storage> search;
@@ -140,8 +146,12 @@ public class FactoryFeatureExtractor {
 			config = new ConfigExtract();
 		config.checkValidity();
 
-		if (BOverrideFactoryFeatureExtractor.nonmaxCandidate != null) {
-			return BOverrideFactoryFeatureExtractor.nonmaxCandidate.process(config);
+		final ConfigExtract c = config;
+		NonMaxSuppression<QueueCorner> hooked = override(BOverrideFactoryFeatureExtractor.nonmaxCandidate,
+				hook -> hook.handle(c));
+		if (hooked != null) {
+			hooked.storageAccess(QueueCorner::append, DogArray::reset);
+			return hooked;
 		}
 
 		NonMaxCandidate.Search search;
@@ -179,5 +189,19 @@ public class FactoryFeatureExtractor {
 		NonMaxSuppression<PackedArrayPoint2D_I16> nonmax = nonmaxPack16(configExtract, intensityScale);
 		FeatureSelectLimitIntensity<NonMaxLimiter.LocalExtreme> selector = FactorySelectLimit.intensity(configSelect);
 		return new NonMaxLimiter(nonmax, selector, maxFeatures);
+	}
+
+	/// Extractor created by the override. Null if the override isn't set, returns null, or throws a RuntimeException,
+	/// which means it doesn't support the configuration
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	private static <H, Storage>
+	@Nullable NonMaxSuppression<Storage> override( @Nullable H hook, Function<H, @Nullable NonMaxSuppression> create ) {
+		if (hook == null)
+			return null;
+		try {
+			return create.apply(hook);
+		} catch (RuntimeException ignore) {
+			return null;
+		}
 	}
 }
