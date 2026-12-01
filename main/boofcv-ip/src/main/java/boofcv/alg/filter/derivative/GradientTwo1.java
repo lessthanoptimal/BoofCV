@@ -83,6 +83,9 @@ public class GradientTwo1 {
 	                            GrayS16 derivX, GrayS16 derivY, @Nullable ImageBorder_S32 border ) {
 		InputSanityCheck.reshapeOneIn(orig, derivX, derivY);
 
+		if (BOverrideGradient.invokeNative(DerivativeType.TWO_1, orig, derivX, derivY, border))
+			return;
+
 		if (BoofConcurrency.USE_CONCURRENT) {
 			GradientTwo1_Standard_MT.process(orig, derivX, derivY);
 		} else {
@@ -105,6 +108,9 @@ public class GradientTwo1 {
 	                            GrayS16 derivX, GrayS16 derivY, @Nullable ImageBorder_S32 border ) {
 		InputSanityCheck.reshapeOneIn(orig, derivX, derivY);
 
+		if (BOverrideGradient.invokeNative(DerivativeType.TWO_1, orig, derivX, derivY, border))
+			return;
+
 		if (BoofConcurrency.USE_CONCURRENT) {
 			GradientTwo1_Standard_MT.process(orig, derivX, derivY);
 		} else {
@@ -126,6 +132,9 @@ public class GradientTwo1 {
 	public static void process( GrayF32 orig,
 	                            GrayF32 derivX, GrayF32 derivY, @Nullable ImageBorder_F32 border ) {
 		InputSanityCheck.reshapeOneIn(orig, derivX, derivY);
+
+		if (BOverrideGradient.invokeNative(DerivativeType.TWO_1, orig, derivX, derivY, border))
+			return;
 
 		if (BoofConcurrency.USE_CONCURRENT) {
 			GradientTwo1_Standard_MT.process(orig, derivX, derivY);

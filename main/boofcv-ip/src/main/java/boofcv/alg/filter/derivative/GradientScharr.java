@@ -101,6 +101,9 @@ public class GradientScharr {
 	public static void process( GrayU8 orig, GrayS16 derivX, GrayS16 derivY, @Nullable ImageBorder_S32<GrayU8> border ) {
 		InputSanityCheck.reshapeOneIn(orig, derivX, derivY);
 
+		if (BOverrideGradient.invokeNative(DerivativeType.SCHARR, orig, derivX, derivY, border))
+			return;
+
 		if (BoofConcurrency.USE_CONCURRENT) {
 			GradientFamilyAB_MT.process(orig, 3, 10, derivX, derivY);
 		} else {
@@ -123,6 +126,9 @@ public class GradientScharr {
 	public static void process( GrayS16 orig, GrayS16 derivX, GrayS16 derivY, @Nullable ImageBorder_S32<GrayS16> border ) {
 		InputSanityCheck.reshapeOneIn(orig, derivX, derivY);
 
+		if (BOverrideGradient.invokeNative(DerivativeType.SCHARR, orig, derivX, derivY, border))
+			return;
+
 		if (BoofConcurrency.USE_CONCURRENT) {
 			GradientFamilyAB_MT.process(orig, 3, 10, derivX, derivY);
 		} else {
@@ -144,6 +150,9 @@ public class GradientScharr {
 	/// @param border Specifies how the image border is handled. If null the border is not processed.
 	public static void process( GrayF32 orig, GrayF32 derivX, GrayF32 derivY, @Nullable ImageBorder_F32 border ) {
 		InputSanityCheck.reshapeOneIn(orig, derivX, derivY);
+
+		if (BOverrideGradient.invokeNative(DerivativeType.SCHARR, orig, derivX, derivY, border))
+			return;
 
 //		GradientSobel_Outer.process_F32(orig, derivX, derivY);
 		if (BoofConcurrency.USE_CONCURRENT) {
