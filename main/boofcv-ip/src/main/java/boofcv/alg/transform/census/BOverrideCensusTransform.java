@@ -19,7 +19,9 @@
 package boofcv.alg.transform.census;
 
 import boofcv.override.BOverrideClass;
+import boofcv.override.BOverrideFailures;
 import boofcv.override.BOverrideManager;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.border.BorderType;
 import boofcv.struct.border.ImageBorder;
 import boofcv.struct.image.GrayS32;
@@ -31,9 +33,13 @@ import georegression.struct.point.Point2D_I32;
 import org.ddogleg.struct.FastAccess;
 import org.jetbrains.annotations.Nullable;
 
-/// Override for [CensusTransform]. An override declines an input by throwing a RuntimeException, and
-/// [CensusTransform] then uses its own code
+/// Override for [CensusTransform]. An override declines an input by throwing a [BOverrideUnsupportedException], and
+/// [CensusTransform] then uses its own code. It does the same after any other RuntimeException, which [#failures]
+/// records
 public class BOverrideCensusTransform extends BOverrideClass {
+
+	/// Exceptions the overrides below threw, after which BoofCV used its own implementation
+	public static final BOverrideFailures failures = new BOverrideFailures();
 
 	static {
 		BOverrideManager.register(BOverrideCensusTransform.class);
@@ -61,7 +67,8 @@ public class BOverrideCensusTransform extends BOverrideClass {
 		try {
 			census.dense3x3(input, output, overrideBorderOrSkip(border));
 			return true;
-		} catch (RuntimeException ignore) {
+		} catch (RuntimeException e) {
+			failures.add(e);
 			return false;
 		}
 	}
@@ -74,7 +81,8 @@ public class BOverrideCensusTransform extends BOverrideClass {
 		try {
 			census.dense5x5(input, output, overrideBorderOrSkip(border));
 			return true;
-		} catch (RuntimeException ignore) {
+		} catch (RuntimeException e) {
+			failures.add(e);
 			return false;
 		}
 	}
@@ -88,7 +96,8 @@ public class BOverrideCensusTransform extends BOverrideClass {
 		try {
 			census.sample_S64(input, sample, output, overrideBorderOrSkip(border));
 			return true;
-		} catch (RuntimeException ignore) {
+		} catch (RuntimeException e) {
+			failures.add(e);
 			return false;
 		}
 	}
@@ -102,7 +111,8 @@ public class BOverrideCensusTransform extends BOverrideClass {
 		try {
 			census.sample_IU16(input, sample, output, overrideBorderOrSkip(border));
 			return true;
-		} catch (RuntimeException ignore) {
+		} catch (RuntimeException e) {
+			failures.add(e);
 			return false;
 		}
 	}

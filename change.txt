@@ -26,6 +26,7 @@ Version : 1.7.0
 - AverageDownSample: 2x faster
 - BoofConcurrency: Thread local workspace, primitive sum and select
 - ImageStatistics: Faster and concurrent results do not depend on thread count
+- BOverride: failures records exceptions thrown by overrides, except BOverrideUnsupportedException
 
 ---------------------
 Date    : 2026/Oct/22

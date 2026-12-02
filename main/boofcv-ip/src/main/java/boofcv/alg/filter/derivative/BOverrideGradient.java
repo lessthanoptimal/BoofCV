@@ -19,15 +19,21 @@
 package boofcv.alg.filter.derivative;
 
 import boofcv.override.BOverrideClass;
+import boofcv.override.BOverrideFailures;
 import boofcv.override.BOverrideManager;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.border.BorderType;
 import boofcv.struct.border.ImageBorder;
 import boofcv.struct.image.ImageGray;
 import org.jetbrains.annotations.Nullable;
 
 /// Override for the gradient classes listed in [DerivativeType]. An override declines an input by throwing a
-/// RuntimeException, and the gradient class then uses its own code
+/// [BOverrideUnsupportedException], and the gradient class then uses its own code. It does the same after any other
+/// RuntimeException, which [#failures] records
 public class BOverrideGradient extends BOverrideClass {
+
+	/// Exceptions the overrides below threw, after which BoofCV used its own implementation
+	public static final BOverrideFailures failures = new BOverrideFailures();
 
 	static {
 		BOverrideManager.register(BOverrideGradient.class);
@@ -49,7 +55,8 @@ public class BOverrideGradient extends BOverrideClass {
 		try {
 			gradient.process(type, input, derivX, derivY, overrideBorderOrSkip(border));
 			return true;
-		} catch (RuntimeException ignore) {
+		} catch (RuntimeException e) {
+			failures.add(e);
 			return false;
 		}
 	}

@@ -21,7 +21,9 @@ package boofcv.alg.filter.derivative;
 import boofcv.BoofTesting;
 import boofcv.alg.misc.GImageMiscOps;
 import boofcv.core.image.border.FactoryImageBorder;
+import boofcv.alg.filter.blur.BOverrideBlurImageOps;
 import boofcv.override.BOverrideManager;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.border.BorderType;
 import boofcv.struct.border.ImageBorder_S32;
 import boofcv.struct.image.GrayF32;
@@ -36,11 +38,12 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class TestBOverrideGradient extends BoofStandardJUnit {
 	@AfterEach void clearOverrides() {
 		BOverrideManager.clear();
+		BOverrideGradient.failures.reset();
 	}
 
 	/// Every gradient gives its type and the reshaped outputs to a registered override, and uses its own code if
@@ -60,6 +63,29 @@ class TestBOverrideGradient extends BoofStandardJUnit {
 		var input = new GrayU8(20, 15);
 		check(input, new GrayS32(1, 1), ( dx, dy ) -> GradientThree.process(input, (GrayS32)dx, (GrayS32)dy,
 				(ImageBorder_S32)FactoryImageBorder.wrap(BorderType.REFLECT, input)), DerivativeType.THREE);
+	}
+
+	/// An override that throws falls back to BoofCV's code. Only an exception other than
+	/// BOverrideUnsupportedException is recorded, and only in this family's failures
+	@Test void failures() {
+		var input = new GrayU8(20, 15);
+		var dx = new GrayS16(20, 15);
+		var dy = new GrayS16(20, 15);
+
+		BOverrideGradient.gradient = ( t, in, x, y, border ) -> {
+			throw new BOverrideUnsupportedException("Unsupported");
+		};
+		assertFalse(BOverrideGradient.invokeNative(DerivativeType.SOBEL, input, dx, dy, null));
+		assertEquals(0, BOverrideGradient.failures.getCount());
+
+		var failure = new IllegalStateException("Broken");
+		BOverrideGradient.gradient = ( t, in, x, y, border ) -> {
+			throw failure;
+		};
+		assertFalse(BOverrideGradient.invokeNative(DerivativeType.SOBEL, input, dx, dy, null));
+		assertEquals(1, BOverrideGradient.failures.getCount());
+		assertSame(failure, BOverrideGradient.failures.getLast());
+		assertEquals(0, BOverrideBlurImageOps.failures.getCount());
 	}
 
 	interface Process {
