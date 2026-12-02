@@ -21,16 +21,13 @@ package boofcv.factory.disparity;
 import boofcv.abst.disparity.StereoDisparityBlockMatch;
 import boofcv.abst.disparity.StereoDisparitySgm;
 import boofcv.override.BOverrideClass;
-import boofcv.override.BOverrideFailures;
 import boofcv.override.BOverrideManager;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.image.ImageGray;
 import org.jetbrains.annotations.Nullable;
 
 /// Override for [StereoDisparity]. Allows you to specify comparable native or other implementations.
 public class BOverrideStereoDisparity extends BOverrideClass {
-	/// Exceptions the overrides below threw, after which BoofCV used its own implementation
-	public static final BOverrideFailures failures = new BOverrideFailures();
-
 	static {
 		BOverrideManager.register(BOverrideStereoDisparity.class);
 	}
@@ -44,8 +41,7 @@ public class BOverrideStereoDisparity extends BOverrideClass {
 		if (opCreateBlockMatch != null) {
 			try {
 				return opCreateBlockMatch.create(config, imageType, dispType);
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return null;
@@ -56,8 +52,7 @@ public class BOverrideStereoDisparity extends BOverrideClass {
 		if (opCreateBlockMatch5 != null) {
 			try {
 				return opCreateBlockMatch5.create(config, imageType, dispType);
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return null;
@@ -68,8 +63,7 @@ public class BOverrideStereoDisparity extends BOverrideClass {
 		if (opCreateSgm != null) {
 			try {
 				return opCreateSgm.create(config, imageType, dispType);
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return null;

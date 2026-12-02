@@ -21,6 +21,7 @@ package boofcv.factory.feature.detect.extract;
 import boofcv.abst.feature.detect.extract.ConfigExtract;
 import boofcv.abst.feature.detect.extract.NonMaxSuppression;
 import boofcv.override.BOverrideManager;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.QueueCorner;
 import boofcv.testing.BoofStandardJUnit;
 import org.junit.jupiter.api.AfterEach;
@@ -37,7 +38,7 @@ public class TestFactoryFeatureExtractor extends BoofStandardJUnit {
 		BOverrideManager.clear();
 	}
 
-	/// If an override returns null or throws a RuntimeException, the factory creates BoofCV's extractor
+	/// If an override returns null or throws a BOverrideUnsupportedException, the factory creates BoofCV's extractor
 	@Test void overrideDeclines() {
 		checkOverrideDeclines(false);
 		checkOverrideDeclines(true);
@@ -48,13 +49,13 @@ public class TestFactoryFeatureExtractor extends BoofStandardJUnit {
 		BOverrideFactoryFeatureExtractor.nonmax = ( config, intensityScale ) -> {
 			called.add("nonmax");
 			if (exception)
-				throw new IllegalArgumentException("Unsupported");
+				throw new BOverrideUnsupportedException("Unsupported");
 			return null;
 		};
 		BOverrideFactoryFeatureExtractor.nonmaxCandidate = config -> {
 			called.add("nonmaxCandidate");
 			if (exception)
-				throw new IllegalArgumentException("Unsupported");
+				throw new BOverrideUnsupportedException("Unsupported");
 			return null;
 		};
 

@@ -19,8 +19,8 @@
 package boofcv.alg.filter.blur;
 
 import boofcv.override.BOverrideClass;
-import boofcv.override.BOverrideFailures;
 import boofcv.override.BOverrideManager;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.border.BorderType;
 import boofcv.struct.border.ImageBorder;
 import boofcv.struct.image.ImageBase;
@@ -32,9 +32,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Peter Abeles
  */
 public class BOverrideBlurImageOps extends BOverrideClass {
-
-	/// Exceptions the overrides below threw, after which BoofCV used its own implementation
-	public static final BOverrideFailures failures = new BOverrideFailures();
 
 	static {
 		BOverrideManager.register(BOverrideBlurImageOps.class);
@@ -79,8 +76,7 @@ public class BOverrideBlurImageOps extends BOverrideClass {
 		try {
 			mean.processMean(input, output, radiusX, radiusY, border, storage);
 			return true;
-		} catch (RuntimeException e) {
-			failures.add(e);
+		} catch (BOverrideUnsupportedException ignore) {
 			return false;
 		}
 	}
@@ -92,8 +88,7 @@ public class BOverrideBlurImageOps extends BOverrideClass {
 			try {
 				BOverrideBlurImageOps.median.processMedian(input, output, radiusX, radiusY);
 				processed = true;
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return processed;
@@ -108,8 +103,7 @@ public class BOverrideBlurImageOps extends BOverrideClass {
 			try {
 				BOverrideBlurImageOps.gaussian.processGaussian(input, output, sigmaX, radiusX, sigmaY, radiusY, storage);
 				processed = true;
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return processed;

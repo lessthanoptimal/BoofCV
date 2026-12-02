@@ -19,8 +19,8 @@
 package boofcv.alg.filter.convolve;
 
 import boofcv.override.BOverrideClass;
-import boofcv.override.BOverrideFailures;
 import boofcv.override.BOverrideManager;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.border.BorderType;
 import boofcv.struct.border.ImageBorder;
 import boofcv.struct.image.ImageBase;
@@ -32,9 +32,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Peter Abeles
  */
 public class BOverrideConvolveImageMean extends BOverrideClass {
-
-	/// Exceptions the overrides below threw, after which BoofCV used its own implementation
-	public static final BOverrideFailures failures = new BOverrideFailures();
 
 	static {
 		BOverrideManager.register(BOverrideConvolveImageMean.class);
@@ -84,8 +81,7 @@ public class BOverrideConvolveImageMean extends BOverrideClass {
 		try {
 			horizontal.horizontal(input, output, offset, length, border);
 			return true;
-		} catch (RuntimeException e) {
-			failures.add(e);
+		} catch (BOverrideUnsupportedException ignore) {
 			return false;
 		}
 	}
@@ -97,8 +93,7 @@ public class BOverrideConvolveImageMean extends BOverrideClass {
 		try {
 			vertical.vertical(input, output, offset, length, border);
 			return true;
-		} catch (RuntimeException e) {
-			failures.add(e);
+		} catch (BOverrideUnsupportedException ignore) {
 			return false;
 		}
 	}

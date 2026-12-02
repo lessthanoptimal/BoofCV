@@ -26,6 +26,7 @@ import boofcv.alg.filter.binary.impl.ThresholdBlockMean_U8;
 import boofcv.alg.filter.binary.impl.ThresholdBlockMinMax_F32;
 import boofcv.alg.filter.binary.impl.ThresholdBlockMinMax_U8;
 import boofcv.concurrency.BoofConcurrency;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.ConfigLength;
 import boofcv.struct.image.GrayF32;
 import boofcv.struct.image.GrayU8;
@@ -370,16 +371,15 @@ public class FactoryThresholdBinary {
 		};
 	}
 
-	/// Filter created by the override. Null if the override isn't set, returns null, or throws a RuntimeException,
-	/// which means it doesn't support the input
+	/// Filter created by the override. Null if the override isn't set, returns null, or throws a
+	/// [BOverrideUnsupportedException], which means it doesn't support the input
 	private static <H, T extends ImageGray<T>>
 	@Nullable InputToBinary<T> override( @Nullable H hook, Function<H, InputToBinary<T>> create ) {
 		if (hook == null)
 			return null;
 		try {
 			return create.apply(hook);
-		} catch (RuntimeException e) {
-			BOverrideFactoryThresholdBinary.failures.add(e);
+		} catch (BOverrideUnsupportedException ignore) {
 			return null;
 		}
 	}

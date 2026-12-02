@@ -26,6 +26,7 @@ import boofcv.alg.feature.detect.selector.FeatureSelectLimitIntensity;
 import boofcv.concurrency.BoofConcurrency;
 import boofcv.factory.feature.detect.selector.ConfigSelectLimit;
 import boofcv.factory.feature.detect.selector.FactorySelectLimit;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.QueueCorner;
 import boofcv.struct.image.ImageGray;
 import georegression.struct.packed.PackedArrayPoint2D_I16;
@@ -191,8 +192,8 @@ public class FactoryFeatureExtractor {
 		return new NonMaxLimiter(nonmax, selector, maxFeatures);
 	}
 
-	/// Extractor created by the override. Null if the override isn't set, returns null, or throws a RuntimeException,
-	/// which means it doesn't support the configuration
+	/// Extractor created by the override. Null if the override isn't set, returns null, or throws a
+	/// [BOverrideUnsupportedException], which means it doesn't support the configuration
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static <H, Storage>
 	@Nullable NonMaxSuppression<Storage> override( @Nullable H hook, Function<H, @Nullable NonMaxSuppression> create ) {
@@ -200,8 +201,7 @@ public class FactoryFeatureExtractor {
 			return null;
 		try {
 			return create.apply(hook);
-		} catch (RuntimeException e) {
-			BOverrideFactoryFeatureExtractor.failures.add(e);
+		} catch (BOverrideUnsupportedException ignore) {
 			return null;
 		}
 	}

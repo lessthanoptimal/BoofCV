@@ -21,7 +21,6 @@ package boofcv.factory.filter.binary;
 import boofcv.abst.filter.binary.InputToBinary;
 import boofcv.alg.filter.binary.ThresholdNiblackFamily;
 import boofcv.override.BOverrideClass;
-import boofcv.override.BOverrideFailures;
 import boofcv.override.BOverrideManager;
 import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.ConfigLength;
@@ -30,11 +29,8 @@ import org.jetbrains.annotations.Nullable;
 
 /// Override functions which allows external code to be called instead of BoofCV for thresholding operations.
 /// A function returns null or throws a [BOverrideUnsupportedException] if it doesn't support the input, and BoofCV's
-/// implementation is used instead. It's also used after any other RuntimeException, which [#failures] records.
+/// implementation is used instead. Any other exception is passed to the caller.
 public class BOverrideFactoryThresholdBinary extends BOverrideClass {
-
-	/// Exceptions the overrides below threw, after which BoofCV used its own implementation
-	public static final BOverrideFailures failures = new BOverrideFailures();
 
 	public static @Nullable GlobalEntropy globalEntropy;
 	public static @Nullable GlobalFixed globalFixed;

@@ -21,7 +21,6 @@ package boofcv.factory.feature.detect.extract;
 import boofcv.abst.feature.detect.extract.ConfigExtract;
 import boofcv.abst.feature.detect.extract.NonMaxSuppression;
 import boofcv.override.BOverrideClass;
-import boofcv.override.BOverrideFailures;
 import boofcv.override.BOverrideManager;
 import org.jetbrains.annotations.Nullable;
 
@@ -31,9 +30,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Peter Abeles
  */
 public class BOverrideFactoryFeatureExtractor extends BOverrideClass {
-
-	/// Exceptions the overrides below threw, after which BoofCV used its own implementation
-	public static final BOverrideFailures failures = new BOverrideFailures();
 
 	public static @Nullable NonMax nonmax;
 	public static @Nullable NonMaxCandidate nonmaxCandidate;

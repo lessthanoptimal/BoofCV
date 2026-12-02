@@ -19,8 +19,8 @@
 package boofcv.alg.filter.convolve;
 
 import boofcv.override.BOverrideClass;
-import boofcv.override.BOverrideFailures;
 import boofcv.override.BOverrideManager;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.border.BorderType;
 import boofcv.struct.border.ImageBorder;
 import boofcv.struct.convolve.Kernel1D;
@@ -34,9 +34,6 @@ import org.jetbrains.annotations.Nullable;
  * @author Peter Abeles
  */
 public class BOverrideConvolveImage extends BOverrideClass {
-
-	/// Exceptions the overrides below threw, after which BoofCV used its own implementation
-	public static final BOverrideFailures failures = new BOverrideFailures();
 
 	static {
 		BOverrideManager.register(BOverrideConvolveImage.class);
@@ -64,8 +61,7 @@ public class BOverrideConvolveImage extends BOverrideClass {
 			try {
 				horizontal.horizontal(kernel, input, output, overrideBorderOrSkip(border));
 				processed = true;
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return processed;
@@ -77,8 +73,7 @@ public class BOverrideConvolveImage extends BOverrideClass {
 			try {
 				vertical.vertical(kernel, input, output, overrideBorderOrSkip(border));
 				processed = true;
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return processed;
@@ -90,8 +85,7 @@ public class BOverrideConvolveImage extends BOverrideClass {
 			try {
 				convolve.convolve(kernel, input, output, overrideBorderOrSkip(border));
 				processed = true;
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return processed;
