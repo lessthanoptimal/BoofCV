@@ -378,7 +378,8 @@ public class FactoryThresholdBinary {
 			return null;
 		try {
 			return create.apply(hook);
-		} catch (RuntimeException ignore) {
+		} catch (RuntimeException e) {
+			BOverrideFactoryThresholdBinary.failures.add(e);
 			return null;
 		}
 	}

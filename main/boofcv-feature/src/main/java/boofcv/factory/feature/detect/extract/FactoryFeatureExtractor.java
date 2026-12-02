@@ -200,7 +200,8 @@ public class FactoryFeatureExtractor {
 			return null;
 		try {
 			return create.apply(hook);
-		} catch (RuntimeException ignore) {
+		} catch (RuntimeException e) {
+			BOverrideFactoryFeatureExtractor.failures.add(e);
 			return null;
 		}
 	}
