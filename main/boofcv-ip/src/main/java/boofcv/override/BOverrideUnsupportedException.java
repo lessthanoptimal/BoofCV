@@ -20,8 +20,8 @@ package boofcv.override;
 
 import org.jetbrains.annotations.Nullable;
 
-/// Thrown by an override that doesn't support its input, so BoofCV uses its own implementation instead. Unlike any
-/// other exception an override throws, it isn't a failure and [BOverrideFailures] doesn't record it.
+/// Thrown by an override that doesn't support its input, so BoofCV uses its own implementation instead. Any other
+/// exception an override throws is passed to the caller.
 public class BOverrideUnsupportedException extends RuntimeException {
 	public BOverrideUnsupportedException( String message ) {
 		super(message);

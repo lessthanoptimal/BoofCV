@@ -23,6 +23,7 @@ import boofcv.alg.misc.GImageMiscOps;
 import boofcv.core.image.GeneralizedImageOps;
 import boofcv.core.image.border.FactoryImageBorder;
 import boofcv.override.BOverrideManager;
+import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.border.BorderType;
 import boofcv.struct.border.ImageBorder;
 import boofcv.struct.image.GrayF32;
@@ -54,7 +55,7 @@ class TestCensusTransform extends BoofStandardJUnit {
 	}
 
 	/// Every function gives the reshaped output to a registered override, and uses its own code if the override
-	/// throws a RuntimeException
+	/// throws a BOverrideUnsupportedException
 	@Test void override() {
 		for (Class type : new Class[]{GrayU8.class, GrayU16.class, GrayF32.class}) {
 			ImageGray input = GeneralizedImageOps.createSingleBand(type, 20, 15);
@@ -76,7 +77,7 @@ class TestCensusTransform extends BoofStandardJUnit {
 			}
 
 			BOverrideCensusTransform.census = override(( method, args ) -> {
-				throw new IllegalArgumentException("Unsupported");
+				throw new BOverrideUnsupportedException("Unsupported");
 			});
 			found = transformAll(input);
 			for (int i = 0; i < found.size(); i++) {

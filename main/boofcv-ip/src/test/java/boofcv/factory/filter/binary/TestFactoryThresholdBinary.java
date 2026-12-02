@@ -27,7 +27,6 @@ import boofcv.struct.image.GrayU8;
 import boofcv.struct.image.ImageGray;
 import boofcv.struct.image.ImageType;
 import boofcv.testing.BoofStandardJUnit;
-import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
@@ -42,24 +41,15 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestFactoryThresholdBinary extends BoofStandardJUnit {
 	@AfterEach void clearOverrides() {
 		BOverrideManager.clear();
-		BOverrideFactoryThresholdBinary.failures.reset();
 	}
 
-	/// If an override returns null or throws a RuntimeException, the factory creates BoofCV's filter. Only an
-	/// exception that isn't BOverrideUnsupportedException is a failure
+	/// If an override returns null or throws a BOverrideUnsupportedException, the factory creates BoofCV's filter
 	@Test void overrideDeclines() throws Exception {
-		checkOverrideDeclines(null);
-		assertEquals(0, BOverrideFactoryThresholdBinary.failures.getCount());
-		checkOverrideDeclines(new BOverrideUnsupportedException("Unsupported"));
-		assertEquals(0, BOverrideFactoryThresholdBinary.failures.getCount());
-
-		var failure = new IllegalArgumentException("Broken");
-		checkOverrideDeclines(failure);
-		assertEquals(13, BOverrideFactoryThresholdBinary.failures.getCount());
-		assertSame(failure, BOverrideFactoryThresholdBinary.failures.getLast());
+		checkOverrideDeclines(false);
+		checkOverrideDeclines(true);
 	}
 
-	void checkOverrideDeclines( @Nullable RuntimeException exception ) throws Exception {
+	void checkOverrideDeclines( boolean exception ) throws Exception {
 		List<String> called = new ArrayList<>();
 		for (Field f : BOverrideFactoryThresholdBinary.class.getFields()) {
 			if (!Modifier.isStatic(f.getModifiers()) || !f.getType().isInterface())
@@ -67,8 +57,8 @@ public class TestFactoryThresholdBinary extends BoofStandardJUnit {
 			f.set(null, Proxy.newProxyInstance(f.getType().getClassLoader(), new Class<?>[]{f.getType()},
 					( proxy, method, args ) -> {
 						called.add(f.getName());
-						if (exception != null)
-							throw exception;
+						if (exception)
+							throw new BOverrideUnsupportedException("Unsupported");
 						return null;
 					}));
 		}

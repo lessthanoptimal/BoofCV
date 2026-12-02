@@ -19,19 +19,15 @@
 package boofcv.alg.filter.misc;
 
 import boofcv.override.BOverrideClass;
-import boofcv.override.BOverrideFailures;
 import boofcv.override.BOverrideManager;
 import boofcv.override.BOverrideUnsupportedException;
 import boofcv.struct.image.ImageBase;
 import boofcv.struct.image.ImageGray;
 import org.jetbrains.annotations.Nullable;
 
-/// Override for [AverageDownSampleOps]. If a hook throws a RuntimeException then the Java implementation is used.
-/// A hook that doesn't support its input throws [BOverrideUnsupportedException], and [#failures] records the rest.
+/// Override for [AverageDownSampleOps]. A hook that doesn't support its input throws [BOverrideUnsupportedException],
+/// and the Java implementation is used. Any other exception is passed to the caller.
 public class BOverrideAverageDownSampleOps extends BOverrideClass {
-
-	/// Exceptions the overrides below threw, after which BoofCV used its own implementation
-	public static final BOverrideFailures failures = new BOverrideFailures();
 
 	static {
 		BOverrideManager.register(BOverrideAverageDownSampleOps.class);
@@ -70,8 +66,7 @@ public class BOverrideAverageDownSampleOps extends BOverrideClass {
 			try {
 				BOverrideAverageDownSampleOps.square.processDown(input, sampleWidth, output);
 				processed = true;
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return processed;
@@ -84,8 +79,7 @@ public class BOverrideAverageDownSampleOps extends BOverrideClass {
 			try {
 				BOverrideAverageDownSampleOps.general.processDown(input, centered, output, middle);
 				processed = true;
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return processed;
@@ -97,8 +91,7 @@ public class BOverrideAverageDownSampleOps extends BOverrideClass {
 			try {
 				BOverrideAverageDownSampleOps.horizontal.processHorizontal(input, centered, output);
 				processed = true;
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return processed;
@@ -110,8 +103,7 @@ public class BOverrideAverageDownSampleOps extends BOverrideClass {
 			try {
 				BOverrideAverageDownSampleOps.vertical.processVertical(input, centered, output);
 				processed = true;
-			} catch (RuntimeException e) {
-				failures.add(e);
+			} catch (BOverrideUnsupportedException ignore) {
 			}
 		}
 		return processed;
