@@ -43,6 +43,9 @@ public abstract class GenericStereoDisparityChecks<Image extends ImageBase<Image
 
 	Image left, right;
 
+	/// If false, sub-image inputs aren't tested
+	protected boolean subimageInputs = true;
+
 	protected GenericStereoDisparityChecks( ImageType<Image> inputType, ImageType<Disparity> disparityType ) {
 		this.inputType = inputType;
 		this.disparityType = disparityType;
@@ -123,6 +126,18 @@ public abstract class GenericStereoDisparityChecks<Image extends ImageBase<Image
 		alg.process(left, right);
 
 		BoofTesting.assertEquals(expected, alg.getDisparity(), 1e-4);
+	}
+
+	/// Sub-image inputs must give the same disparity as the images they were copied from
+	@Test void subimageInputs() {
+		if (!subimageInputs)
+			return;
+		StereoDisparity<Image, Disparity> alg = createAlg(0, 20);
+		alg.process(left, right);
+		Disparity expected = alg.getDisparity().clone();
+
+		alg.process(BoofTesting.createSubImageOf(left), BoofTesting.createSubImageOf(right));
+		BoofTesting.assertEquals(expected, alg.getDisparity(), 0.0);
 	}
 
 	/** Checks to see if it blows up if the image's width is smaller than the maximum disparity */
