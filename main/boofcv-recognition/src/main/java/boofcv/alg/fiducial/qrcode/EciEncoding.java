@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -49,6 +49,9 @@ public class EciEncoding {
 			} else {
 				return false;
 			}
+			// The message ends before the character does
+			if (index + letterSize > message.length)
+				return false;
 			// all multibyte UTF-9 characters start with 0b10xx_xxx
 			for (int i = 1; i < letterSize; i++) {
 				if ((message[index + i] & 0xFF) >> 6 != 0b10)

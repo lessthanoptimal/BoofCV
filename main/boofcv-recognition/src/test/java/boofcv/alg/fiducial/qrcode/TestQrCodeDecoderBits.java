@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -20,6 +20,8 @@ package boofcv.alg.fiducial.qrcode;
 
 import boofcv.testing.BoofStandardJUnit;
 import org.junit.jupiter.api.Test;
+
+import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -109,6 +111,19 @@ public class TestQrCodeDecoderBits extends BoofStandardJUnit {
 		assertEquals(8, newBit);
 	}
 
+
+	/**
+	 * ISO 8859-1 text without an ECI where the last byte looks like the start of a multibyte UTF-8 character
+	 */
+	@Test void decodeMessage_ISO8859_1_endsWithAccent() {
+		byte[] data = "Café".getBytes(StandardCharsets.ISO_8859_1);
+		QrCode qr = new QrCodeEncoder().addBytes(data).fixate();
+
+		var alg = new QrCodeDecoderBits(null, EciEncoding.ISO8859_1);
+		assertTrue(alg.applyErrorCorrection(qr));
+		assertTrue(alg.decodeMessage(qr));
+		assertEquals("Café", qr.message);
+	}
 
 	/**
 	 * Feed in a message which isn't encoded correctly and should cause an exception. It shouldn't
