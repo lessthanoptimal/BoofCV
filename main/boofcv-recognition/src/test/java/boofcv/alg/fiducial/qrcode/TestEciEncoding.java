@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -22,6 +22,7 @@ import boofcv.testing.BoofStandardJUnit;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -44,5 +45,20 @@ public class TestEciEncoding extends BoofStandardJUnit {
 	/** Give it a byte string of ascii characters and see if it says it's not UTF-8 */
 	@Test void isValidUTF8_ISO_8859_1() {
 		assertFalse(EciEncoding.isValidUTF8("asdfafdÿ¡£".getBytes(StandardCharsets.ISO_8859_1)));
+	}
+
+	/** The last byte says that more bytes follow, but the message ends there */
+	@Test void isValidUTF8_truncated() {
+		assertFalse(EciEncoding.isValidUTF8("Café".getBytes(StandardCharsets.ISO_8859_1)));
+		assertFalse(EciEncoding.isValidUTF8("Weiß".getBytes(StandardCharsets.ISO_8859_1)));
+
+		// Remove one byte at a time from the end of a 2, 3, and 4 byte character
+		for (String letter : new String[]{"é", "目", "😀"}) {
+			byte[] complete = ("a" + letter).getBytes(StandardCharsets.UTF_8);
+			assertTrue(EciEncoding.isValidUTF8(complete));
+			for (int length = complete.length - 1; length > 1; length--) {
+				assertFalse(EciEncoding.isValidUTF8(Arrays.copyOf(complete, length)));
+			}
+		}
 	}
 }
