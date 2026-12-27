@@ -26,6 +26,7 @@ Version : 1.7.0
 - AverageDownSample: 2x faster
 - BoofConcurrency: Thread local workspace, primitive sum and select
 - ImageStatistics: Faster and concurrent results do not depend on thread count
+- EnhanceImageOps: Fixed integer overflow in equalize(). Affected GrayU8 over 8.4 megapixels and smaller GrayU16 images
 - BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
 
 ---------------------
