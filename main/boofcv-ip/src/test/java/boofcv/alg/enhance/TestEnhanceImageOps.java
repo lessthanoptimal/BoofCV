@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -29,6 +29,7 @@ import org.junit.jupiter.api.Test;
 import pabeles.concurrency.GrowArray;
 
 import java.lang.reflect.Method;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -49,6 +50,27 @@ public class TestEnhanceImageOps extends BoofStandardJUnit {
 		assertEquals(5,transform[2]);
 		assertEquals(7,transform[3]);
 		assertEquals(9,transform[4]);
+	}
+
+	/**
+	 * The histogram is already flat, so equalizing it should not change any value. The number of pixels multiplied
+	 * by the maximum pixel value does not fit in an integer.
+	 */
+	@Test void equalize_largeImage() {
+		checkEqualizeFlat(256, 4000*3000/256);     // GrayU8, 12 megapixels
+		checkEqualizeFlat(65536, 1024*1024/65536); // GrayU16, 1 megapixel
+	}
+
+	private void checkEqualizeFlat( int numBins, int countPerBin ) {
+		int[] histogram = new int[numBins];
+		int[] transform = new int[numBins];
+		Arrays.fill(histogram, countPerBin);
+
+		EnhanceImageOps.equalize(histogram, transform);
+
+		for (int i = 0; i < numBins; i++) {
+			assertEquals(i, transform[i]);
+		}
 	}
 
 	 @Test void equalizeLocal() {

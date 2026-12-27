@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -71,7 +71,8 @@ public class EnhanceImageOps {
 		int maxValue = histogram.length - 1;
 
 		for (int i = 0; i < histogram.length; i++) {
-			transform[i] = (transform[i]*maxValue)/sum;
+			// long prevents an overflow in large images
+			transform[i] = (int)(((long)transform[i]*maxValue)/sum);
 		}
 	}
 
