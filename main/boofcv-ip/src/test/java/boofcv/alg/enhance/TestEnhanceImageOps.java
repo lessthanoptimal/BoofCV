@@ -52,24 +52,20 @@ public class TestEnhanceImageOps extends BoofStandardJUnit {
 		assertEquals(9,transform[4]);
 	}
 
-	/**
-	 * The histogram is already flat, so equalizing it should not change any value. The number of pixels multiplied
-	 * by the maximum pixel value does not fit in an integer.
-	 */
-	@Test void equalize_largeImage() {
-		checkEqualizeFlat(256, 4000*3000/256);     // GrayU8, 12 megapixels
-		checkEqualizeFlat(65536, 1024*1024/65536); // GrayU16, 1 megapixel
-	}
+	/// A flat histogram is already equalized and shouldn't change. Pixel count times max value is too large for an int
+	@Test void equalize_largePixelCount() {
+		// 8-bit and 12-bit with 12 megapixels, 16-bit with 1 megapixel. {number of bins, count in each bin}
+		int[][] cases = {{256, 46875}, {4096, 2930}, {65536, 16}};
+		for (int[] c : cases) {
+			int[] histogram = new int[c[0]];
+			int[] transform = new int[c[0]];
+			Arrays.fill(histogram, c[1]);
 
-	private void checkEqualizeFlat( int numBins, int countPerBin ) {
-		int[] histogram = new int[numBins];
-		int[] transform = new int[numBins];
-		Arrays.fill(histogram, countPerBin);
+			EnhanceImageOps.equalize(histogram, transform);
 
-		EnhanceImageOps.equalize(histogram, transform);
-
-		for (int i = 0; i < numBins; i++) {
-			assertEquals(i, transform[i]);
+			for (int i = 0; i < transform.length; i++) {
+				assertEquals(i, transform[i]);
+			}
 		}
 	}
 
