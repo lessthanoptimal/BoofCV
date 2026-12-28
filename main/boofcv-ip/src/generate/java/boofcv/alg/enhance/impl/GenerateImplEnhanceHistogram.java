@@ -165,7 +165,8 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\t\t\t}\n" +
 				"\n" +
 				"\t\t\t\tint area = (y1-y0)*(x1-x0);\n" +
-				"\t\t\t\toutput.data[indexOut++] = "+typecast+"((sum*maxValue)/area);\n" +
+				"\t\t\t\t// long prevents an overflow when the radius is large\n" +
+				"\t\t\t\toutput.data[indexOut++] = "+typecast+"(((long)sum*maxValue)/area);\n" +
 				"\t\t\t}\n" +
 				"\t\t}\n" +
 				"\t\t//CONCURRENT_ABOVE }});\n" +
@@ -202,7 +203,8 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\t\t\tsum += histogram[i];\n" +
 				"\t\t\t}\n" +
 				"\n" +
-				"\t\t\toutput.set(radius,y, (sum*maxValue)/area );\n" +
+				"\t\t\t// long prevents an overflow when the radius is large\n" +
+				"\t\t\toutput.set(radius,y, (int)(((long)sum*maxValue)/area) );\n" +
 				"\n" +
 				"\t\t\t// start of old and new columns in histogram region\n" +
 				"\t\t\tint indexOld = input.startIndex + y*input.stride;\n" +
@@ -231,7 +233,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\t\t\t\tsum += histogram[i];\n" +
 				"\t\t\t\t}\n" +
 				"\n" +
-				"\t\t\t\toutput.data[indexOut++] = "+typecast+"((sum*maxValue)/area);\n" +
+				"\t\t\t\toutput.data[indexOut++] = "+typecast+"(((long)sum*maxValue)/area);\n" +
 				"\n" +
 				"\t\t\t\tindexOld++;\n" +
 				"\t\t\t\tindexNew++;\n" +
@@ -287,7 +289,8 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\n" +
 				"\t\t\tfor (int x = 0; x <= radius; x++) {\n" +
 				"\t\t\t\tint inputValue =  input.data[indexIn++] "+bitwise+";\n" +
-				"\t\t\t\toutput.data[indexOut++] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
+				"\t\t\t\t// long prevents an overflow when the radius is large\n" +
+				"\t\t\t\toutput.data[indexOut++] = "+typecast+"(((long)transform[ inputValue ]*maxValue)/area);\n" +
 				"\t\t\t}\n" +
 				"\t\t}\n" +
 				"\n" +
@@ -316,7 +319,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\t\tint indexOut = output.startIndex + region0*output.stride + x;\n" +
 				"\t\t\tfor (int y = 0; y < radius; y++) {\n" +
 				"\t\t\t\tint inputValue =  input.data[indexIn] "+bitwise+";\n" +
-				"\t\t\t\toutput.data[indexOut] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
+				"\t\t\t\toutput.data[indexOut] = "+typecast+"(((long)transform[ inputValue ]*maxValue)/area);\n" +
 				"\n" +
 				"\t\t\t\tindexIn += input.stride;\n" +
 				"\t\t\t\tindexOut += output.stride;\n" +
@@ -339,7 +342,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\n" +
 				"\t\t\tfor (; x < input.width; x++) {\n" +
 				"\t\t\t\tint inputValue =  input.data[indexIn++] "+bitwise+";\n" +
-				"\t\t\t\toutput.data[indexOut++] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
+				"\t\t\t\toutput.data[indexOut++] = "+typecast+"(((long)transform[ inputValue ]*maxValue)/area);\n" +
 				"\t\t\t}\n" +
 				"\t\t}\n" +
 				"\n" +
@@ -388,7 +391,8 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\tint indexOut = output.startIndex + radius*output.stride + startX;\n" +
 				"\t\tfor (int x = 0; x < radius; x++) {\n" +
 				"\t\t\tint inputValue =  input.data[indexIn++] "+bitwise+";\n" +
-				"\t\t\toutput.data[indexOut++] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
+				"\t\t\t// long prevents an overflow when the radius is large\n" +
+				"\t\t\toutput.data[indexOut++] = "+typecast+"(((long)transform[ inputValue ]*maxValue)/area);\n" +
 				"\t\t}\n" +
 				"\n" +
 				"\t\t// move down while equalizing the rows one at a time\n" +
@@ -416,7 +420,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\t\tindexOut = output.startIndex + y*output.stride + startX;\n" +
 				"\t\t\tfor (int x = 0; x < radius; x++) {\n" +
 				"\t\t\t\tint inputValue =  input.data[indexIn++] "+bitwise+";\n" +
-				"\t\t\t\toutput.data[indexOut++] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
+				"\t\t\t\toutput.data[indexOut++] = "+typecast+"(((long)transform[ inputValue ]*maxValue)/area);\n" +
 				"\t\t\t}\n" +
 				"\t\t}\n" +
 				"\t}\n\n");

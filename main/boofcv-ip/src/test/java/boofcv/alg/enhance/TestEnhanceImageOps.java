@@ -21,8 +21,10 @@ package boofcv.alg.enhance;
 import boofcv.BoofTesting;
 import boofcv.alg.enhance.impl.ImplEnhanceHistogram;
 import boofcv.alg.misc.GImageMiscOps;
+import boofcv.alg.misc.ImageMiscOps;
 import boofcv.core.image.GeneralizedImageOps;
 import boofcv.struct.image.GrayI;
+import boofcv.struct.image.GrayU16;
 import boofcv.testing.BoofStandardJUnit;
 import org.ddogleg.struct.DogArray_I32;
 import org.junit.jupiter.api.Test;
@@ -104,6 +106,23 @@ public class TestEnhanceImageOps extends BoofStandardJUnit {
 			BoofTesting.callStaticMethod(EnhanceImageOps.class, "equalizeLocal", input, radius, found, histogramLength,workArrays);
 
 			BoofTesting.assertEquals(expected, found, 1e-10);
+		}
+	}
+
+	/// Region's area times the max value is too large for an int
+	@Test void equalizeLocal_overflow() {
+		int radius = 91;
+		int width = radius*2 + 3;
+		var input = new GrayU16(width, width);
+		var output = new GrayU16(width, width);
+		ImageMiscOps.fill(input, 65535);
+
+		EnhanceImageOps.equalizeLocal(input, radius, output, 65536, null);
+
+		for (int y = 0; y < width; y++) {
+			for (int x = 0; x < width; x++) {
+				assertEquals(65535, output.get(x, y));
+			}
 		}
 	}
 }
