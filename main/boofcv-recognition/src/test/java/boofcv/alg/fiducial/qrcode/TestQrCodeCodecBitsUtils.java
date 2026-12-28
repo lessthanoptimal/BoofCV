@@ -49,26 +49,26 @@ public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 		}
 	}
 
-	/** Tell it to encode a raw byte array and see if it does it correctly. No hints */
+	/// Tell it to encode a raw byte array and see if it does it correctly. No hints
 	@Test void binaryAutoEncoding() {
 		checkBinaryBytes(255, null);
 	}
 
-	/** Tell it that it should use raw bytes */
+	/// Tell it that it should use raw bytes
 	@Test void binaryBytesHint() {
 		// reduce the number of values so that UTF-8 is still an option, and it will modify the byte
 		// values unless you force it into raw mode
 		checkBinaryBytes(150, EciEncoding.BINARY);
 	}
 
-	/** ISO 8859-1 text where the last byte looks like the start of a multibyte UTF-8 character */
+	/// ISO 8859-1 text where the last byte looks like the start of a multibyte UTF-8 character
 	@Test void decodeByte_ISO8859_1_endsWithAccent() {
 		var alg = decodeBytes("Café".getBytes(StandardCharsets.ISO_8859_1));
 		assertEquals(EciEncoding.ISO8859_1, alg.selectedByteEncoding);
 		assertEquals("Café", alg.workString.toString());
 	}
 
-	/** The last character in UTF-8 text is clipped. Everything before it should still be decoded */
+	/// The last character in UTF-8 text is clipped. Everything before it should still be decoded
 	@Test void decodeByte_UTF8_clippedLastCharacter() {
 		// 2, 3, and 4 byte characters
 		for (String text : new String[]{"éß", "日本語", "abc日語def木", "😀😀"}) {
@@ -85,7 +85,7 @@ public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 		}
 	}
 
-	/** Without a complete multibyte character there's no evidence that it's UTF-8 and the default is used */
+	/// Without a complete multibyte character there's no evidence that it's UTF-8 and the default is used
 	@Test void decodeByte_UTF8_clippedOnlyMultibyte() {
 		byte[] complete = "Café".getBytes(StandardCharsets.UTF_8);
 		var alg = decodeBytes(Arrays.copyOf(complete, complete.length - 1));
@@ -93,7 +93,7 @@ public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 		assertEquals("CafÃ", alg.workString.toString());
 	}
 
-	/** Some software incorrectly encodes UTF-16 surrogates as UTF-8. The other characters should be preserved */
+	/// Some software incorrectly encodes UTF-16 surrogates as UTF-8. The other characters should be preserved
 	@Test void decodeByte_UTF8_surrogates() {
 		// 日本, 😀 as two surrogates, 語
 		byte[] data = {(byte)0xE6, (byte)0x97, (byte)0xA5, (byte)0xE6, (byte)0x9C, (byte)0xAC,

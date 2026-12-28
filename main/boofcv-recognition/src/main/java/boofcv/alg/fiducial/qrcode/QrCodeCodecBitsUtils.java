@@ -33,19 +33,15 @@ import java.util.Set;
 import static boofcv.alg.fiducial.qrcode.QrCode.Failure.KANJI_UNAVAILABLE;
 import static boofcv.alg.fiducial.qrcode.QrCode.Failure.STRING_ENCODING_UNAVAILABLE;
 
-/**
- * Various functions to encode and decode QR and Micro QR data.
- *
- * @author Peter Abeles
- */
+/// Various functions to encode and decode QR and Micro QR data.
 public class QrCodeCodecBitsUtils implements VerbosePrint {
-	/** All the possible values in alphanumeric mode. */
+	/// All the possible values in alphanumeric mode.
 	public static final String ALPHANUMERIC = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
 
 	public QrCode.Failure failureCause = QrCode.Failure.NONE;
 	public final StringBuilder workString = new StringBuilder();
 
-	/** The encoding it selected when decoding a BYTE message */
+	/// The encoding it selected when decoding a BYTE message
 	public String selectedByteEncoding = "";
 
 	// If encodingEci is null then it will always use this encoding for BYTE segments
@@ -72,12 +68,10 @@ public class QrCodeCodecBitsUtils implements VerbosePrint {
 		this.defaultEncoding = defaultEncoding;
 	}
 
-	/**
-	 * Decodes a numeric message
-	 *
-	 * @param data encoded data
-	 * @return Location it has read up to in bits
-	 */
+	/// Decodes a numeric message
+	///
+	/// @param data encoded data
+	/// @return Location it has read up to in bits
 	public int decodeNumeric( PackedBits8 data, int bitLocation, int lengthBits ) {
 		int length = data.read(bitLocation, lengthBits, true);
 		bitLocation += lengthBits;
@@ -126,12 +120,10 @@ public class QrCodeCodecBitsUtils implements VerbosePrint {
 		return bitLocation;
 	}
 
-	/**
-	 * Decodes alphanumeric messages
-	 *
-	 * @param data encoded data
-	 * @return Location it has read up to in bits
-	 */
+	/// Decodes alphanumeric messages
+	///
+	/// @param data encoded data
+	/// @return Location it has read up to in bits
 	public int decodeAlphanumeric( PackedBits8 data, int bitLocation, int lengthBits ) {
 
 		int length = data.read(bitLocation, lengthBits, true);
@@ -166,12 +158,10 @@ public class QrCodeCodecBitsUtils implements VerbosePrint {
 		return bitLocation;
 	}
 
-	/**
-	 * Decodes byte messages
-	 *
-	 * @param data encoded data
-	 * @return Location it has read up to in bits
-	 */
+	/// Decodes byte messages
+	///
+	/// @param data encoded data
+	/// @return Location it has read up to in bits
 	public int decodeByte( PackedBits8 data, int bitLocation, int lengthBits ) {
 		int length = data.read(bitLocation, lengthBits, true);
 		bitLocation += lengthBits;
@@ -208,9 +198,7 @@ public class QrCodeCodecBitsUtils implements VerbosePrint {
 		return bitLocation;
 	}
 
-	/**
-	 * Selects which encoding to use for a BYTE mode message
-	 */
+	/// Selects which encoding to use for a BYTE mode message
 	private String selectByteEncoding( byte[] rawData ) {
 		if (encodingEci != null)
 			return encodingEci;
@@ -225,12 +213,10 @@ public class QrCodeCodecBitsUtils implements VerbosePrint {
 		return defaultEncoding;
 	}
 
-	/**
-	 * Decodes Kanji messages
-	 *
-	 * @param data encoded data
-	 * @return Location it has read up to in bits
-	 */
+	/// Decodes Kanji messages
+	///
+	/// @param data encoded data
+	/// @return Location it has read up to in bits
 	public int decodeKanji( PackedBits8 data, int bitLocation, int lengthBits ) {
 		int length = data.read(bitLocation, lengthBits, true);
 		bitLocation += lengthBits;
@@ -500,9 +486,7 @@ public class QrCodeCodecBitsUtils implements VerbosePrint {
 		return segment;
 	}
 
-	/**
-	 * Select the encoding based on the letters in the message. A very simple algorithm is used internally.
-	 */
+	/// Select the encoding based on the letters in the message. A very simple algorithm is used internally.
 	public static void addAutomatic( Charset byteCharacterSet,
 									 String message, List<MessageSegment> segments ) {
 		// very simple coding algorithm. Doesn't try to compress by using multiple formats
