@@ -36,11 +36,7 @@ import pabeles.concurrency.GrowArray;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Benchmarks related to functions inside of ConvertImage
- *
- * @author Peter Abeles
- */
+/// Benchmarks related to functions inside of EnhanceImageOps
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
 @Warmup(iterations = 2)

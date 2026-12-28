@@ -42,7 +42,7 @@ public class TestEnhanceImageOps extends BoofStandardJUnit {
 	int height = 20;
 	int histogramLength = 10;
 
-	 @Test void equalize() {
+	@Test void equalize() {
 		int[] histogram = new int[]{2,2,2,2,2,0,0,0,0,0};
 		int[] transform = new int[10];
 		EnhanceImageOps.equalize(histogram,transform);
@@ -71,7 +71,7 @@ public class TestEnhanceImageOps extends BoofStandardJUnit {
 		}
 	}
 
-	 @Test void equalizeLocal() {
+	@Test void equalizeLocal() {
 
 		int numFound = 0;
 

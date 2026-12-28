@@ -89,10 +89,8 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 		}
 	}
 
-	/**
-	 * Validate naive algorithm by comparing it against to the full image equalization that has been passed
-	 * sub-images.
-	 */
+	/// Validate naive algorithm by comparing it against to the full image equalization that has been passed
+	/// sub-images.
 	@Test void equalizeLocalNaive() {
 		int numFound = 0;
 
