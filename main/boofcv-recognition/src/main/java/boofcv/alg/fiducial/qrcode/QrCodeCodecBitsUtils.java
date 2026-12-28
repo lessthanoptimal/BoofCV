@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -218,7 +218,8 @@ public class QrCodeCodecBitsUtils implements VerbosePrint {
 		if (forceEncoding != null)
 			return forceEncoding;
 
-		if (EciEncoding.isValidUTF8(rawData))
+		// If the last character was clipped, UTF-8 is still needed to decode everything before it
+		if (EciEncoding.isValidUTF8(rawData) || EciEncoding.isClippedUTF8(rawData))
 			return EciEncoding.UTF8;
 
 		return defaultEncoding;
