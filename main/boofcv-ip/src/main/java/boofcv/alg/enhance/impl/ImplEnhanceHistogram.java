@@ -27,13 +27,9 @@ import javax.annotation.Generated;
 
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
-/**
- * <p>Functions for enhancing images using the image histogram.</p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplEnhanceHistogram</p>
- *
- * @author Peter Abeles
- */
+/// Functions for enhancing images using the image histogram.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImplEnhanceHistogram
 @Generated("boofcv.alg.enhance.impl.GenerateImplEnhanceHistogram")
 public class ImplEnhanceHistogram {
 
@@ -102,10 +98,8 @@ public class ImplEnhanceHistogram {
 		//CONCURRENT_ABOVE });
 	}
 
-	/**
-	 * Inefficiently computes the local histogram, but can handle every possible case for image size and
-	 * local region size
-	 */
+	/// Inefficiently computes the local histogram, but can handle every possible case for image size and
+	/// local region size
 	public static void equalizeLocalNaive( GrayU8 input, int radius, int histogramLength, GrayU8 output ,
 										   GrowArray<DogArray_I32> workspaces ) {
 		final DogArray_I32 work = workspaces.grow(); //CONCURRENT_REMOVE_LINE
@@ -167,9 +161,7 @@ public class ImplEnhanceHistogram {
 		//CONCURRENT_ABOVE }});
 	}
 
-	/**
-	 * Performs local histogram equalization just on the inner portion of the image
-	 */
+	/// Performs local histogram equalization just on the inner portion of the image
 	public static void equalizeLocalInner( GrayU8 input, int radius, int histogramLength, GrayU8 output,
 										 GrowArray<DogArray_I32> workspaces ) {
 
@@ -230,9 +222,7 @@ public class ImplEnhanceHistogram {
 		//CONCURRENT_ABOVE }});
 	}
 
-	/**
-	 * Local equalization along a row. Image must be at least the histogram's width (2*r+1) in width and height.
-	 */
+	/// Local equalization along a row. Image must be at least the histogram's width (2*r+1) in width and height.
 	public static void equalizeLocalRow( GrayU8 input, int radius, int histogramLength, int startY, GrayU8 output,
 										 GrowArray<DogArray_I32> workspaces ) {
 
@@ -331,9 +321,7 @@ public class ImplEnhanceHistogram {
 	}
 
 
-	/**
-	 * Local equalization along a column. Image must be at least the histogram's width (2*r+1) in width and height.
-	 */
+	/// Local equalization along a column. Image must be at least the histogram's width (2*r+1) in width and height.
 	public static void equalizeLocalCol( GrayU8 input, int radius, int histogramLength, int startX, GrayU8 output,
 										 GrowArray<DogArray_I32> workspaces ) {
 
@@ -401,9 +389,7 @@ public class ImplEnhanceHistogram {
 		}
 	}
 
-	/**
-	 * Computes the local histogram just for the specified inner region
-	 */
+	/// Computes the local histogram just for the specified inner region
 	public static void localHistogram( GrayU8 input, int x0, int y0, int x1, int y1, int[] histogram ) {
 		for (int i = 0; i < histogram.length; i++)
 			histogram[i] = 0;
@@ -417,10 +403,8 @@ public class ImplEnhanceHistogram {
 		}
 	}
 
-	/**
-	 * Inefficiently computes the local histogram, but can handle every possible case for image size and
-	 * local region size
-	 */
+	/// Inefficiently computes the local histogram, but can handle every possible case for image size and
+	/// local region size
 	public static void equalizeLocalNaive( GrayU16 input, int radius, int histogramLength, GrayU16 output ,
 										   GrowArray<DogArray_I32> workspaces ) {
 		final DogArray_I32 work = workspaces.grow(); //CONCURRENT_REMOVE_LINE
@@ -482,9 +466,7 @@ public class ImplEnhanceHistogram {
 		//CONCURRENT_ABOVE }});
 	}
 
-	/**
-	 * Performs local histogram equalization just on the inner portion of the image
-	 */
+	/// Performs local histogram equalization just on the inner portion of the image
 	public static void equalizeLocalInner( GrayU16 input, int radius, int histogramLength, GrayU16 output,
 										 GrowArray<DogArray_I32> workspaces ) {
 
@@ -545,9 +527,7 @@ public class ImplEnhanceHistogram {
 		//CONCURRENT_ABOVE }});
 	}
 
-	/**
-	 * Local equalization along a row. Image must be at least the histogram's width (2*r+1) in width and height.
-	 */
+	/// Local equalization along a row. Image must be at least the histogram's width (2*r+1) in width and height.
 	public static void equalizeLocalRow( GrayU16 input, int radius, int histogramLength, int startY, GrayU16 output,
 										 GrowArray<DogArray_I32> workspaces ) {
 
@@ -646,9 +626,7 @@ public class ImplEnhanceHistogram {
 	}
 
 
-	/**
-	 * Local equalization along a column. Image must be at least the histogram's width (2*r+1) in width and height.
-	 */
+	/// Local equalization along a column. Image must be at least the histogram's width (2*r+1) in width and height.
 	public static void equalizeLocalCol( GrayU16 input, int radius, int histogramLength, int startX, GrayU16 output,
 										 GrowArray<DogArray_I32> workspaces ) {
 
@@ -716,9 +694,7 @@ public class ImplEnhanceHistogram {
 		}
 	}
 
-	/**
-	 * Computes the local histogram just for the specified inner region
-	 */
+	/// Computes the local histogram just for the specified inner region
 	public static void localHistogram( GrayU16 input, int x0, int y0, int x1, int y1, int[] histogram ) {
 		for (int i = 0; i < histogram.length; i++)
 			histogram[i] = 0;

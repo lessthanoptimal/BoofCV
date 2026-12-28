@@ -33,17 +33,9 @@ import org.ddogleg.struct.DogArray_I32;
 import org.jetbrains.annotations.Nullable;
 import pabeles.concurrency.GrowArray;
 
-/**
- * <p>
- * Operations for improving the visibility of images. See [1] for a discussion of algorithms found in this class.
- * </p>
- *
- * <p>
- * [1] R. C. Gonzalez, R. E. Woods, "Digitial Image Processing" 2nd Ed. 2002
- * </p>
- *
- * @author Peter Abeles
- */
+/// Operations for improving the visibility of images. See [1] for a discussion of algorithms found in this class.
+///
+/// [1] R. C. Gonzalez, R. E. Woods, "Digitial Image Processing" 2nd Ed. 2002
 // TODO Add laplacian enhancement?
 @SuppressWarnings("Duplicates")
 public class EnhanceImageOps {
@@ -54,13 +46,11 @@ public class EnhanceImageOps {
 	public static Kernel2D_S32 kernelEnhance8_I32 = new Kernel2D_S32(3, new int[]{-1, -1, -1, -1, 9, -1, -1, -1, -1});
 	public static Kernel2D_F32 kernelEnhance8_F32 = new Kernel2D_F32(3, new float[]{-1, -1, -1, -1, 9, -1, -1, -1, -1});
 
-	/**
-	 * Computes a transformation table which will equalize the provided histogram. An equalized histogram spreads
-	 * the 'weight' across the whole spectrum of values. Often used to make dim images easier for people to see.
-	 *
-	 * @param histogram Input image histogram.
-	 * @param transform Output transformation table.
-	 */
+	/// Computes a transformation table which will equalize the provided histogram. An equalized histogram spreads
+	/// the 'weight' across the whole spectrum of values. Often used to make dim images easier for people to see.
+	///
+	/// @param histogram Input image histogram.
+	/// @param transform Output transformation table.
 	public static void equalize( int[] histogram, int[] transform ) {
 
 		int sum = 0;
@@ -76,13 +66,11 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Applies the transformation table to the provided input image.
-	 *
-	 * @param input Input image.
-	 * @param transform Input transformation table.
-	 * @param output Output image.
-	 */
+	/// Applies the transformation table to the provided input image.
+	///
+	/// @param input Input image.
+	/// @param transform Input transformation table.
+	/// @param output Output image.
 	public static void applyTransform( GrayU8 input, int[] transform, GrayU8 output ) {
 		output.reshape(input.width, input.height);
 
@@ -93,13 +81,11 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Applies the transformation table to the provided input image.
-	 *
-	 * @param input Input image.
-	 * @param transform Input transformation table.
-	 * @param output Output image.
-	 */
+	/// Applies the transformation table to the provided input image.
+	///
+	/// @param input Input image.
+	/// @param transform Input transformation table.
+	/// @param output Output image.
 	public static void applyTransform( GrayU16 input, int[] transform, GrayU16 output ) {
 		output.reshape(input.width, input.height);
 
@@ -110,14 +96,12 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Applies the transformation table to the provided input image.
-	 *
-	 * @param input Input image.
-	 * @param minValue Minimum possible pixel value.
-	 * @param transform Input transformation table.
-	 * @param output Output image.
-	 */
+	/// Applies the transformation table to the provided input image.
+	///
+	/// @param input Input image.
+	/// @param minValue Minimum possible pixel value.
+	/// @param transform Input transformation table.
+	/// @param output Output image.
 	public static void applyTransform( GrayS8 input, int[] transform, int minValue, GrayS8 output ) {
 		output.reshape(input.width, input.height);
 
@@ -128,14 +112,12 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Applies the transformation table to the provided input image.
-	 *
-	 * @param input Input image.
-	 * @param minValue Minimum possible pixel value.
-	 * @param transform Input transformation table.
-	 * @param output Output image.
-	 */
+	/// Applies the transformation table to the provided input image.
+	///
+	/// @param input Input image.
+	/// @param minValue Minimum possible pixel value.
+	/// @param transform Input transformation table.
+	/// @param output Output image.
 	public static void applyTransform( GrayS16 input, int[] transform, int minValue, GrayS16 output ) {
 		output.reshape(input.width, input.height);
 
@@ -146,14 +128,12 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Applies the transformation table to the provided input image.
-	 *
-	 * @param input Input image.
-	 * @param minValue Minimum possible pixel value.
-	 * @param transform Input transformation table.
-	 * @param output Output image.
-	 */
+	/// Applies the transformation table to the provided input image.
+	///
+	/// @param input Input image.
+	/// @param minValue Minimum possible pixel value.
+	/// @param transform Input transformation table.
+	/// @param output Output image.
 	public static void applyTransform( GrayS32 input, int[] transform, int minValue, GrayS32 output ) {
 		output.reshape(input.width, input.height);
 
@@ -164,15 +144,13 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Equalizes the local image histogram on a per pixel basis.
-	 *
-	 * @param input Input image.
-	 * @param radius Radius of square local histogram.
-	 * @param output Output image.
-	 * @param histogramLength Number of elements in the histogram. 256 for 8-bit images
-	 * @param workspaces (Optional) Used to create work arrays. Nullable
-	 */
+	/// Equalizes the local image histogram on a per pixel basis.
+	///
+	/// @param input Input image.
+	/// @param radius Radius of square local histogram.
+	/// @param output Output image.
+	/// @param histogramLength Number of elements in the histogram. 256 for 8-bit images
+	/// @param workspaces (Optional) Used to create work arrays. Nullable
 	public static void equalizeLocal( GrayU8 input, int radius, GrayU8 output,
 									  int histogramLength, @Nullable GrowArray<DogArray_I32> workspaces ) {
 
@@ -226,15 +204,13 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Equalizes the local image histogram on a per pixel basis.
-	 *
-	 * @param input Input image.
-	 * @param radius Radius of square local histogram.
-	 * @param output Output image.
-	 * @param histogramLength Number of elements in the histogram. 256 for 8-bit images
-	 * @param workspaces Used to create work arrays. can be null
-	 */
+	/// Equalizes the local image histogram on a per pixel basis.
+	///
+	/// @param input Input image.
+	/// @param radius Radius of square local histogram.
+	/// @param output Output image.
+	/// @param histogramLength Number of elements in the histogram. 256 for 8-bit images
+	/// @param workspaces Used to create work arrays. can be null
 	public static void equalizeLocal( GrayU16 input, int radius, GrayU16 output,
 									  int histogramLength, @Nullable GrowArray<DogArray_I32> workspaces ) {
 
@@ -288,12 +264,10 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Applies a Laplacian-4 based sharpen filter to the image.
-	 *
-	 * @param input Input image.
-	 * @param output Output image.
-	 */
+	/// Applies a Laplacian-4 based sharpen filter to the image.
+	///
+	/// @param input Input image.
+	/// @param output Output image.
 	public static void sharpen4( GrayU8 input, GrayU8 output ) {
 		InputSanityCheck.checkSameShape(input, output);
 
@@ -306,12 +280,10 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Applies a Laplacian-4 based sharpen filter to the image.
-	 *
-	 * @param input Input image.
-	 * @param output Output image.
-	 */
+	/// Applies a Laplacian-4 based sharpen filter to the image.
+	///
+	/// @param input Input image.
+	/// @param output Output image.
 	public static void sharpen4( GrayF32 input, GrayF32 output ) {
 		InputSanityCheck.checkSameShape(input, output);
 
@@ -324,12 +296,10 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Applies a Laplacian-8 based sharpen filter to the image.
-	 *
-	 * @param input Input image.
-	 * @param output Output image.
-	 */
+	/// Applies a Laplacian-8 based sharpen filter to the image.
+	///
+	/// @param input Input image.
+	/// @param output Output image.
 	public static void sharpen8( GrayU8 input, GrayU8 output ) {
 		InputSanityCheck.checkSameShape(input, output);
 
@@ -342,12 +312,10 @@ public class EnhanceImageOps {
 		}
 	}
 
-	/**
-	 * Applies a Laplacian-8 based sharpen filter to the image.
-	 *
-	 * @param input Input image.
-	 * @param output Output image.
-	 */
+	/// Applies a Laplacian-8 based sharpen filter to the image.
+	///
+	/// @param input Input image.
+	/// @param output Output image.
 	public static void sharpen8( GrayF32 input, GrayF32 output ) {
 		InputSanityCheck.checkSameShape(input, output);
 

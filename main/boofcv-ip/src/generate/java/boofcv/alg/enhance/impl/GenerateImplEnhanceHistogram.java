@@ -61,9 +61,10 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\n" +
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
-				"/**\n" +
-				" * <p>Functions for enhancing images using the image histogram.</p>\n" +
-				generateDocString("Peter Abeles") +
+				"/// Functions for enhancing images using the image histogram.\n" +
+				"///\n" +
+				"/// DO NOT MODIFY. Automatically generated code created by "+getClass().getSimpleName()+"\n" +
+				"@Generated(\""+getClass().getCanonicalName()+"\")\n" +
 				"public class "+className+" {\n\n");
 	}
 
@@ -107,10 +108,8 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 		String typecast = image.getTypeCastFromSum();
 		String bitwise = image.getBitWise();
 
-		out.print("\t/**\n" +
-				"\t * Inefficiently computes the local histogram, but can handle every possible case for image size and\n" +
-				"\t * local region size\n" +
-				"\t */\n" +
+		out.print("\t/// Inefficiently computes the local histogram, but can handle every possible case for image size and\n" +
+				"\t/// local region size\n" +
 				"\tpublic static void equalizeLocalNaive( "+name+" input, int radius, int histogramLength, "+name+" output ,\n" +
 				"\t\t\t\t\t\t\t\t\t\t   GrowArray<DogArray_I32> workspaces ) {\n" +
 				"\t\tfinal DogArray_I32 work = workspaces.grow(); //CONCURRENT_REMOVE_LINE\n" +
@@ -179,9 +178,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 		String bitwise = image.getBitWise();
 
 		out.print(
-				"\t/**\n" +
-				"\t * Performs local histogram equalization just on the inner portion of the image\n" +
-				"\t */\n" +
+				"\t/// Performs local histogram equalization just on the inner portion of the image\n" +
 				"\tpublic static void equalizeLocalInner( "+name+" input, int radius, int histogramLength, "+name+" output,\n" +
 				"\t\t\t\t\t\t\t\t\t\t GrowArray<DogArray_I32> workspaces ) {\n" +
 				"\n" +
@@ -248,9 +245,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 		String typecast = image.getTypeCastFromSum();
 		String bitwise = image.getBitWise();
 
-		out.println("\t/**\n" +
-				"\t * Local equalization along a row. Image must be at least the histogram's width (2*r+1) in width and height.\n" +
-				"\t */\n" +
+		out.println("\t/// Local equalization along a row. Image must be at least the histogram's width (2*r+1) in width and height.\n" +
 				"\tpublic static void equalizeLocalRow( "+name+" input, int radius, int histogramLength, int startY, "+name+" output,\n" +
 				"\t\t\t\t\t\t\t\t\t\t GrowArray<DogArray_I32> workspaces ) {\n" +
 				"\n" +
@@ -355,9 +350,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 		String typecast = image.getTypeCastFromSum();
 		String bitwise = image.getBitWise();
 
-		out.print("\t/**\n" +
-				"\t * Local equalization along a column. Image must be at least the histogram's width (2*r+1) in width and height.\n" +
-				"\t */\n" +
+		out.print("\t/// Local equalization along a column. Image must be at least the histogram's width (2*r+1) in width and height.\n" +
 				"\tpublic static void equalizeLocalCol( "+name+" input, int radius, int histogramLength, int startX, "+name+" output,\n" +
 				"\t\t\t\t\t\t\t\t\t\t GrowArray<DogArray_I32> workspaces ) {\n" +
 				"\n" +
@@ -431,9 +424,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 		String name = image.getSingleBandName();
 		String bitwise = image.getBitWise();
 
-		out.print("\t/**\n" +
-				"\t * Computes the local histogram just for the specified inner region\n" +
-				"\t */\n" +
+		out.print("\t/// Computes the local histogram just for the specified inner region\n" +
 				"\tpublic static void localHistogram( "+name+" input, int x0, int y0, int x1, int y1, int[] histogram ) {\n" +
 				"\t\tfor (int i = 0; i < histogram.length; i++)\n" +
 				"\t\t\thistogram[i] = 0;\n" +
