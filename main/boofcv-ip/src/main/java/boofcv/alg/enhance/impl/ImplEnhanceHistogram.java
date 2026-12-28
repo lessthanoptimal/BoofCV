@@ -160,7 +160,8 @@ public class ImplEnhanceHistogram {
 				}
 
 				int area = (y1-y0)*(x1-x0);
-				output.data[indexOut++] = (byte)((sum*maxValue)/area);
+				// long prevents an overflow when the radius is large
+				output.data[indexOut++] = (byte)(((long)sum*maxValue)/area);
 			}
 		}
 		//CONCURRENT_ABOVE }});
@@ -190,7 +191,8 @@ public class ImplEnhanceHistogram {
 				sum += histogram[i];
 			}
 
-			output.set(radius,y, (sum*maxValue)/area );
+			// long prevents an overflow when the radius is large
+			output.set(radius,y, (int)(((long)sum*maxValue)/area) );
 
 			// start of old and new columns in histogram region
 			int indexOld = input.startIndex + y*input.stride;
@@ -219,7 +221,7 @@ public class ImplEnhanceHistogram {
 					sum += histogram[i];
 				}
 
-				output.data[indexOut++] = (byte)((sum*maxValue)/area);
+				output.data[indexOut++] = (byte)(((long)sum*maxValue)/area);
 
 				indexOld++;
 				indexNew++;
@@ -269,7 +271,8 @@ public class ImplEnhanceHistogram {
 
 			for (int x = 0; x <= radius; x++) {
 				int inputValue =  input.data[indexIn++] & 0xFF;
-				output.data[indexOut++] = (byte)((transform[ inputValue ]*maxValue)/area);
+				// long prevents an overflow when the radius is large
+				output.data[indexOut++] = (byte)(((long)transform[ inputValue ]*maxValue)/area);
 			}
 		}
 
@@ -298,7 +301,7 @@ public class ImplEnhanceHistogram {
 			int indexOut = output.startIndex + region0*output.stride + x;
 			for (int y = 0; y < radius; y++) {
 				int inputValue =  input.data[indexIn] & 0xFF;
-				output.data[indexOut] = (byte)((transform[ inputValue ]*maxValue)/area);
+				output.data[indexOut] = (byte)(((long)transform[ inputValue ]*maxValue)/area);
 
 				indexIn += input.stride;
 				indexOut += output.stride;
@@ -321,7 +324,7 @@ public class ImplEnhanceHistogram {
 
 			for (; x < input.width; x++) {
 				int inputValue =  input.data[indexIn++] & 0xFF;
-				output.data[indexOut++] = (byte)((transform[ inputValue ]*maxValue)/area);
+				output.data[indexOut++] = (byte)(((long)transform[ inputValue ]*maxValue)/area);
 			}
 		}
 
@@ -364,7 +367,8 @@ public class ImplEnhanceHistogram {
 		int indexOut = output.startIndex + radius*output.stride + startX;
 		for (int x = 0; x < radius; x++) {
 			int inputValue =  input.data[indexIn++] & 0xFF;
-			output.data[indexOut++] = (byte)((transform[ inputValue ]*maxValue)/area);
+			// long prevents an overflow when the radius is large
+			output.data[indexOut++] = (byte)(((long)transform[ inputValue ]*maxValue)/area);
 		}
 
 		// move down while equalizing the rows one at a time
@@ -392,7 +396,7 @@ public class ImplEnhanceHistogram {
 			indexOut = output.startIndex + y*output.stride + startX;
 			for (int x = 0; x < radius; x++) {
 				int inputValue =  input.data[indexIn++] & 0xFF;
-				output.data[indexOut++] = (byte)((transform[ inputValue ]*maxValue)/area);
+				output.data[indexOut++] = (byte)(((long)transform[ inputValue ]*maxValue)/area);
 			}
 		}
 	}
@@ -471,7 +475,8 @@ public class ImplEnhanceHistogram {
 				}
 
 				int area = (y1-y0)*(x1-x0);
-				output.data[indexOut++] = (short)((sum*maxValue)/area);
+				// long prevents an overflow when the radius is large
+				output.data[indexOut++] = (short)(((long)sum*maxValue)/area);
 			}
 		}
 		//CONCURRENT_ABOVE }});
@@ -501,7 +506,8 @@ public class ImplEnhanceHistogram {
 				sum += histogram[i];
 			}
 
-			output.set(radius,y, (sum*maxValue)/area );
+			// long prevents an overflow when the radius is large
+			output.set(radius,y, (int)(((long)sum*maxValue)/area) );
 
 			// start of old and new columns in histogram region
 			int indexOld = input.startIndex + y*input.stride;
@@ -530,7 +536,7 @@ public class ImplEnhanceHistogram {
 					sum += histogram[i];
 				}
 
-				output.data[indexOut++] = (short)((sum*maxValue)/area);
+				output.data[indexOut++] = (short)(((long)sum*maxValue)/area);
 
 				indexOld++;
 				indexNew++;
@@ -580,7 +586,8 @@ public class ImplEnhanceHistogram {
 
 			for (int x = 0; x <= radius; x++) {
 				int inputValue =  input.data[indexIn++] & 0xFFFF;
-				output.data[indexOut++] = (short)((transform[ inputValue ]*maxValue)/area);
+				// long prevents an overflow when the radius is large
+				output.data[indexOut++] = (short)(((long)transform[ inputValue ]*maxValue)/area);
 			}
 		}
 
@@ -609,7 +616,7 @@ public class ImplEnhanceHistogram {
 			int indexOut = output.startIndex + region0*output.stride + x;
 			for (int y = 0; y < radius; y++) {
 				int inputValue =  input.data[indexIn] & 0xFFFF;
-				output.data[indexOut] = (short)((transform[ inputValue ]*maxValue)/area);
+				output.data[indexOut] = (short)(((long)transform[ inputValue ]*maxValue)/area);
 
 				indexIn += input.stride;
 				indexOut += output.stride;
@@ -632,7 +639,7 @@ public class ImplEnhanceHistogram {
 
 			for (; x < input.width; x++) {
 				int inputValue =  input.data[indexIn++] & 0xFFFF;
-				output.data[indexOut++] = (short)((transform[ inputValue ]*maxValue)/area);
+				output.data[indexOut++] = (short)(((long)transform[ inputValue ]*maxValue)/area);
 			}
 		}
 
@@ -675,7 +682,8 @@ public class ImplEnhanceHistogram {
 		int indexOut = output.startIndex + radius*output.stride + startX;
 		for (int x = 0; x < radius; x++) {
 			int inputValue =  input.data[indexIn++] & 0xFFFF;
-			output.data[indexOut++] = (short)((transform[ inputValue ]*maxValue)/area);
+			// long prevents an overflow when the radius is large
+			output.data[indexOut++] = (short)(((long)transform[ inputValue ]*maxValue)/area);
 		}
 
 		// move down while equalizing the rows one at a time
@@ -703,7 +711,7 @@ public class ImplEnhanceHistogram {
 			indexOut = output.startIndex + y*output.stride + startX;
 			for (int x = 0; x < radius; x++) {
 				int inputValue =  input.data[indexIn++] & 0xFFFF;
-				output.data[indexOut++] = (short)((transform[ inputValue ]*maxValue)/area);
+				output.data[indexOut++] = (short)(((long)transform[ inputValue ]*maxValue)/area);
 			}
 		}
 	}
