@@ -18,6 +18,8 @@
 
 package boofcv.alg.fiducial.qrcode;
 
+import java.util.Arrays;
+
 /**
  * Information on different character encodings and ECI character sets
  *
@@ -32,17 +34,37 @@ public class EciEncoding {
 	public static final String ISO8859_1 = "ISO8859_1";
 	public static final String JIS = "JIS";
 
+	/**
+	 * Returns true if the message is well-formed UTF-8. Overlong encodings and values larger than U+10FFFF are not
+	 * valid. See Table 3-7 in the Unicode standard. An empty message returns false.
+	 *
+	 * Surrogates are accepted, even though the standard forbids them. Some software incorrectly encodes characters
+	 * above U+FFFF, e.g. emoji, as two surrogates, and the rest of the message can still be decoded as UTF-8.
+	 */
 	public static boolean isValidUTF8( byte[] message ) {
 		int index = 0;
 		while (index < message.length) {
 			// determine the number of bytes per letter
 			int letterSize;
+			// inclusive range of the second byte. A few first bytes have a smaller range
+			int secondMin = 0x80;
+			int secondMax = 0xBF;
 			int value = message[index] & 0xFF;
 			if (value >> 3 == 0b1111_0) {
+				if (value > 0xF4) // larger than U+10FFFF
+					return false;
 				letterSize = 4;
+				if (value == 0xF0) // smaller values are overlong
+					secondMin = 0x90;
+				else if (value == 0xF4) // larger values are past U+10FFFF
+					secondMax = 0x8F;
 			} else if (value >> 4 == 0b1110) {
 				letterSize = 3;
+				if (value == 0xE0) // smaller values are overlong
+					secondMin = 0xA0;
 			} else if (value >> 5 == 0b110) {
+				if (value < 0xC2) // overlong
+					return false;
 				letterSize = 2;
 			} else if ((value >> 7) == 0) {
 				letterSize = 1;
@@ -52,8 +74,13 @@ public class EciEncoding {
 			// The message ends before the character does
 			if (index + letterSize > message.length)
 				return false;
-			// all multibyte UTF-9 characters start with 0b10xx_xxx
-			for (int i = 1; i < letterSize; i++) {
+			if (letterSize > 1) {
+				int second = message[index + 1] & 0xFF;
+				if (second < secondMin || second > secondMax)
+					return false;
+			}
+			// all remaining bytes in a multibyte UTF-8 character start with 0b10xx_xxxx
+			for (int i = 2; i < letterSize; i++) {
 				if ((message[index + i] & 0xFF) >> 6 != 0b10)
 					return false;
 			}
@@ -62,6 +89,44 @@ public class EciEncoding {
 				return true;
 		}
 		return false;
+	}
+
+	/**
+	 * Returns true if the message is UTF-8, but the last character is missing one or more bytes. There must be at
+	 * least one complete multibyte character before it. Otherwise, there's no evidence that it's UTF-8 and not another
+	 * encoding, e.g. "Café" in ISO 8859-1.
+	 */
+	public static boolean isClippedUTF8( byte[] message ) {
+		// Find the first byte in the last character
+		int start = message.length - 1;
+		while (start > 0 && (message[start] & 0xFF) >> 6 == 0b10) {
+			start--;
+		}
+		if (start <= 0)
+			return false;
+
+		int value = message[start] & 0xFF;
+		int letterSize;
+		if (value >= 0xC2 && value <= 0xDF) {
+			letterSize = 2;
+		} else if (value >= 0xE0 && value <= 0xEF) {
+			letterSize = 3;
+		} else if (value >= 0xF0 && value <= 0xF4) {
+			letterSize = 4;
+		} else {
+			return false;
+		}
+		if (start + letterSize <= message.length)
+			return false;
+
+		boolean multibyte = false;
+		for (int i = 0; i < start; i++) {
+			if (message[i] < 0) {
+				multibyte = true;
+				break;
+			}
+		}
+		return multibyte && isValidUTF8(Arrays.copyOf(message, start));
 	}
 
 	/**

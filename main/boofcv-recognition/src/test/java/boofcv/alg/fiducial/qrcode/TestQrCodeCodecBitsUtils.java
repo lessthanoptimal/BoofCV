@@ -23,6 +23,7 @@ import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -62,15 +63,53 @@ public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 
 	/** ISO 8859-1 text where the last byte looks like the start of a multibyte UTF-8 character */
 	@Test void decodeByte_ISO8859_1_endsWithAccent() {
-		byte[] data = "Café".getBytes(StandardCharsets.ISO_8859_1);
+		var alg = decodeBytes("Café".getBytes(StandardCharsets.ISO_8859_1));
+		assertEquals(EciEncoding.ISO8859_1, alg.selectedByteEncoding);
+		assertEquals("Café", alg.workString.toString());
+	}
 
+	/** The last character in UTF-8 text is clipped. Everything before it should still be decoded */
+	@Test void decodeByte_UTF8_clippedLastCharacter() {
+		// 2, 3, and 4 byte characters
+		for (String text : new String[]{"éß", "日本語", "abc日語def木", "😀😀"}) {
+			byte[] complete = text.getBytes(StandardCharsets.UTF_8);
+			String expected = text.substring(0, text.offsetByCodePoints(text.length(), -1));
+			int validBytes = expected.getBytes(StandardCharsets.UTF_8).length;
+
+			for (int length = complete.length - 1; length > validBytes; length--) {
+				var alg = decodeBytes(Arrays.copyOf(complete, length));
+				assertEquals(EciEncoding.UTF8, alg.selectedByteEncoding);
+				// Java replaces the clipped character with U+FFFD
+				assertEquals(expected + "\uFFFD", alg.workString.toString());
+			}
+		}
+	}
+
+	/** Without a complete multibyte character there's no evidence that it's UTF-8 and the default is used */
+	@Test void decodeByte_UTF8_clippedOnlyMultibyte() {
+		byte[] complete = "Café".getBytes(StandardCharsets.UTF_8);
+		var alg = decodeBytes(Arrays.copyOf(complete, complete.length - 1));
+		assertEquals(EciEncoding.ISO8859_1, alg.selectedByteEncoding);
+		assertEquals("CafÃ", alg.workString.toString());
+	}
+
+	/** Some software incorrectly encodes UTF-16 surrogates as UTF-8. The other characters should be preserved */
+	@Test void decodeByte_UTF8_surrogates() {
+		// 日本, 😀 as two surrogates, 語
+		byte[] data = {(byte)0xE6, (byte)0x97, (byte)0xA5, (byte)0xE6, (byte)0x9C, (byte)0xAC,
+				(byte)0xED, (byte)0xA0, (byte)0xBD, (byte)0xED, (byte)0xB8, (byte)0x80,
+				(byte)0xE8, (byte)0xAA, (byte)0x9E};
+		var alg = decodeBytes(data);
+		assertEquals(EciEncoding.UTF8, alg.selectedByteEncoding);
+		assertEquals("日本語", alg.workString.toString().replace("\uFFFD", ""));
+	}
+
+	private static QrCodeCodecBitsUtils decodeBytes( byte[] data ) {
 		var packed = new PackedBits8();
 		QrCodeCodecBitsUtils.encodeBytes(data, data.length, 8, packed);
 		var alg = new QrCodeCodecBitsUtils(null, EciEncoding.ISO8859_1);
-
 		assertTrue(alg.decodeByte(packed, 0, 8) >= 0);
-		assertEquals(EciEncoding.ISO8859_1, alg.selectedByteEncoding);
-		assertEquals("Café", alg.workString.toString());
+		return alg;
 	}
 
 	void checkBinaryBytes( int length, @Nullable String forceEncoding ) {
