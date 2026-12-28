@@ -20,11 +20,7 @@ package boofcv.alg.fiducial.qrcode;
 
 import java.util.Arrays;
 
-/**
- * Information on different character encodings and ECI character sets
- *
- * @author Peter Abeles
- */
+/// Information on different character encodings and ECI character sets
 public class EciEncoding {
 	// BINARY is specific to BoofCV and is used to indicate that there should be no encoding done
 	public static final String BINARY = "binary";
@@ -34,13 +30,11 @@ public class EciEncoding {
 	public static final String ISO8859_1 = "ISO8859_1";
 	public static final String JIS = "JIS";
 
-	/**
-	 * Returns true if the message is well-formed UTF-8. Overlong encodings and values larger than U+10FFFF are not
-	 * valid. See Table 3-7 in the Unicode standard. An empty message returns false.
-	 *
-	 * Surrogates are accepted, even though the standard forbids them. Some software incorrectly encodes characters
-	 * above U+FFFF, e.g. emoji, as two surrogates, and the rest of the message can still be decoded as UTF-8.
-	 */
+	/// Returns true if the message is well-formed UTF-8. Overlong encodings and values larger than U+10FFFF are not
+	/// valid. See Table 3-7 in the Unicode standard. An empty message returns false.
+	///
+	/// Surrogates are accepted, even though the standard forbids them. Some software incorrectly encodes characters
+	/// above U+FFFF, e.g. emoji, as two surrogates, and the rest of the message can still be decoded as UTF-8.
 	public static boolean isValidUTF8( byte[] message ) {
 		int index = 0;
 		while (index < message.length) {
@@ -91,11 +85,9 @@ public class EciEncoding {
 		return false;
 	}
 
-	/**
-	 * Returns true if the message is UTF-8, but the last character is missing one or more bytes. There must be at
-	 * least one complete multibyte character before it. Otherwise, there's no evidence that it's UTF-8 and not another
-	 * encoding, e.g. "Café" in ISO 8859-1.
-	 */
+	/// Returns true if the message is UTF-8, but the last character is missing one or more bytes. There must be at
+	/// least one complete multibyte character before it. Otherwise, there's no evidence that it's UTF-8 and not another
+	/// encoding, e.g. "Café" in ISO 8859-1.
 	public static boolean isClippedUTF8( byte[] message ) {
 		// Find the first byte in the last character
 		int start = message.length - 1;
@@ -129,10 +121,8 @@ public class EciEncoding {
 		return multibyte && isValidUTF8(Arrays.copyOf(message, start));
 	}
 
-	/**
-	 * ECI designator to character set. Take from ZXing. The easily available, and out of date, QR Code specification
-	 * is missing this information as far as I can tell. The latest ISO is available for $50 on ISO's website.
-	 */
+	/// ECI designator to character set. Take from ZXing. The easily available, and out of date, QR Code specification
+	/// is missing this information as far as I can tell. The latest ISO is available for $50 on ISO's website.
 	public static String getEciCharacterSet( int designator ) {
 		return switch (designator) {
 			case 0, 2 -> "Cp437";

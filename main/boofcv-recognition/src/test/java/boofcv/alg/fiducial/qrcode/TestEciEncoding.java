@@ -41,12 +41,12 @@ public class TestEciEncoding extends BoofStandardJUnit {
 		assertFalse(EciEncoding.isValidUTF8(damaged));
 	}
 
-	/** Give it a byte string of ascii characters and see if it says it's not UTF-8 */
+	/// Give it a byte string of ascii characters and see if it says it's not UTF-8
 	@Test void isValidUTF8_ISO_8859_1() {
 		assertFalse(EciEncoding.isValidUTF8("asdfafdÿ¡£".getBytes(StandardCharsets.ISO_8859_1)));
 	}
 
-	/** The last byte says that more bytes follow, but the message ends there */
+	/// The last byte says that more bytes follow, but the message ends there
 	@Test void isValidUTF8_truncated() {
 		assertFalse(EciEncoding.isValidUTF8("Café".getBytes(StandardCharsets.ISO_8859_1)));
 		assertFalse(EciEncoding.isValidUTF8("Weiß".getBytes(StandardCharsets.ISO_8859_1)));
@@ -61,7 +61,7 @@ public class TestEciEncoding extends BoofStandardJUnit {
 		}
 	}
 
-	/** Follows the bit pattern of a multibyte character but isn't allowed by the Unicode standard */
+	/// Follows the bit pattern of a multibyte character but isn't allowed by the Unicode standard
 	@Test void isValidUTF8_malformed() {
 		// 'À' followed by '©' in ISO 8859-1 looks like an overlong 2 byte character
 		assertFalse(EciEncoding.isValidUTF8("À©".getBytes(StandardCharsets.ISO_8859_1)));
