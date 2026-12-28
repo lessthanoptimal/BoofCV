@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -22,6 +22,7 @@ import boofcv.alg.misc.GImageMiscOps;
 import boofcv.alg.misc.ImageStatistics;
 import boofcv.concurrency.BoofConcurrency;
 import boofcv.misc.BoofMiscOps;
+import boofcv.struct.image.GrayU16;
 import boofcv.struct.image.GrayU8;
 import org.ddogleg.struct.DogArray_I32;
 import org.openjdk.jmh.annotations.*;
@@ -55,6 +56,11 @@ public class BenchmarkEnhanceImageOps {
 
 	GrayU8 inputU8 = new GrayU8(size, size);
 	GrayU8 outputU8 = new GrayU8(size, size);
+	GrayU16 inputU16 = new GrayU16(size, size);
+	GrayU16 outputU16 = new GrayU16(size, size);
+
+	int[] histogramU8 = new int[256];
+	int[] transformU8 = new int[256];
 
 	GrowArray<DogArray_I32> workArrays = new GrowArray<>(DogArray_I32::new);
 
@@ -65,14 +71,30 @@ public class BenchmarkEnhanceImageOps {
 
 		inputU8.reshape(size, size);
 		outputU8.reshape(size, size);
-
+		inputU16.reshape(size, size);
+		outputU16.reshape(size, size);
 
 		GImageMiscOps.fillUniform(inputU8, rand, 0, 200);
+		GImageMiscOps.fillUniform(inputU16, rand, 0, 1023);
+		ImageStatistics.histogram(inputU8, 0, histogramU8);
 	}
 
 	@Benchmark
 	public void equalizeLocal_U8() {
 		EnhanceImageOps.equalizeLocal(inputU8, 10, outputU8, 255, workArrays);
+	}
+
+	/// 10-bit image
+	@Benchmark
+	public void equalizeLocal_U16() {
+		EnhanceImageOps.equalizeLocal(inputU16, 10, outputU16, 1024, workArrays);
+	}
+
+	/// Just the transform table
+	@Benchmark
+	public int[] equalize_U8() {
+		EnhanceImageOps.equalize(histogramU8, transformU8);
+		return transformU8;
 	}
 
 	@Benchmark
