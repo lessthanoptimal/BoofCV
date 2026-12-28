@@ -63,7 +63,7 @@ public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 
 	/// ISO 8859-1 text where the last byte looks like the start of a multibyte UTF-8 character
 	@Test void decodeByte_ISO8859_1_endsWithAccent() {
-		var alg = decodeBytes("Café".getBytes(StandardCharsets.ISO_8859_1));
+		QrCodeCodecBitsUtils alg = decodeBytes("Café".getBytes(StandardCharsets.ISO_8859_1));
 		assertEquals(EciEncoding.ISO8859_1, alg.selectedByteEncoding);
 		assertEquals("Café", alg.workString.toString());
 	}
@@ -77,7 +77,7 @@ public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 			int validBytes = expected.getBytes(StandardCharsets.UTF_8).length;
 
 			for (int length = complete.length - 1; length > validBytes; length--) {
-				var alg = decodeBytes(Arrays.copyOf(complete, length));
+				QrCodeCodecBitsUtils alg = decodeBytes(Arrays.copyOf(complete, length));
 				assertEquals(EciEncoding.UTF8, alg.selectedByteEncoding);
 				// Java replaces the clipped character with U+FFFD
 				assertEquals(expected + "\uFFFD", alg.workString.toString());
@@ -88,7 +88,7 @@ public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 	/// Without a complete multibyte character there's no evidence that it's UTF-8 and the default is used
 	@Test void decodeByte_UTF8_clippedOnlyMultibyte() {
 		byte[] complete = "Café".getBytes(StandardCharsets.UTF_8);
-		var alg = decodeBytes(Arrays.copyOf(complete, complete.length - 1));
+		QrCodeCodecBitsUtils alg = decodeBytes(Arrays.copyOf(complete, complete.length - 1));
 		assertEquals(EciEncoding.ISO8859_1, alg.selectedByteEncoding);
 		assertEquals("CafÃ", alg.workString.toString());
 	}
@@ -99,7 +99,7 @@ public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 		byte[] data = {(byte)0xE6, (byte)0x97, (byte)0xA5, (byte)0xE6, (byte)0x9C, (byte)0xAC,
 				(byte)0xED, (byte)0xA0, (byte)0xBD, (byte)0xED, (byte)0xB8, (byte)0x80,
 				(byte)0xE8, (byte)0xAA, (byte)0x9E};
-		var alg = decodeBytes(data);
+		QrCodeCodecBitsUtils alg = decodeBytes(data);
 		assertEquals(EciEncoding.UTF8, alg.selectedByteEncoding);
 		assertEquals("日本語", alg.workString.toString().replace("\uFFFD", ""));
 	}
