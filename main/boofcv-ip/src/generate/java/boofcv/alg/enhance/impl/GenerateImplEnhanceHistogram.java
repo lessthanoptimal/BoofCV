@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -286,7 +286,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\t\tint indexOut = output.startIndex + y*output.stride;\n" +
 				"\n" +
 				"\t\t\tfor (int x = 0; x <= radius; x++) {\n" +
-				"\t\t\t\tint inputValue =  input.data[indexIn++] & 0xff;\n" +
+				"\t\t\t\tint inputValue =  input.data[indexIn++] "+bitwise+";\n" +
 				"\t\t\t\toutput.data[indexOut++] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
 				"\t\t\t}\n" +
 				"\t\t}\n" +
@@ -315,7 +315,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\t\tindexIn = input.startIndex + region0*input.stride + x;\n" +
 				"\t\t\tint indexOut = output.startIndex + region0*output.stride + x;\n" +
 				"\t\t\tfor (int y = 0; y < radius; y++) {\n" +
-				"\t\t\t\tint inputValue =  input.data[indexIn] & 0xff;\n" +
+				"\t\t\t\tint inputValue =  input.data[indexIn] "+bitwise+";\n" +
 				"\t\t\t\toutput.data[indexOut] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
 				"\n" +
 				"\t\t\t\tindexIn += input.stride;\n" +
@@ -338,7 +338,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\t\tint indexOut = output.startIndex + y*output.stride + x;\n" +
 				"\n" +
 				"\t\t\tfor (; x < input.width; x++) {\n" +
-				"\t\t\t\tint inputValue =  input.data[indexIn++] & 0xff;\n" +
+				"\t\t\t\tint inputValue =  input.data[indexIn++] "+bitwise+";\n" +
 				"\t\t\t\toutput.data[indexOut++] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
 				"\t\t\t}\n" +
 				"\t\t}\n" +
@@ -363,8 +363,8 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\tint maxValue = histogramLength - 1;\n" +
 				"\n" +
 				"\t\tworkspaces.reset();\n" +
-				"\t\tint[] histogram = BoofMiscOps.checkDeclare(workspaces.grow(), maxValue, false);\n" +
-				"\t\tint[] transform = BoofMiscOps.checkDeclare(workspaces.grow(), maxValue, false);\n" +
+				"\t\tint[] histogram = BoofMiscOps.checkDeclare(workspaces.grow(), histogramLength, false);\n" +
+				"\t\tint[] transform = BoofMiscOps.checkDeclare(workspaces.grow(), histogramLength, false);\n" +
 				"\n" +
 				"\t\t// specify the top and bottom of the histogram window and make sure it is inside bounds\n" +
 				"\t\tint hist0 = startX;\n" +
@@ -387,7 +387,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\tint indexIn = input.startIndex + radius*input.stride + startX;\n" +
 				"\t\tint indexOut = output.startIndex + radius*output.stride + startX;\n" +
 				"\t\tfor (int x = 0; x < radius; x++) {\n" +
-				"\t\t\tint inputValue =  input.data[indexIn++] & 0xff;\n" +
+				"\t\t\tint inputValue =  input.data[indexIn++] "+bitwise+";\n" +
 				"\t\t\toutput.data[indexOut++] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
 				"\t\t}\n" +
 				"\n" +
@@ -415,7 +415,7 @@ public class GenerateImplEnhanceHistogram extends CodeGeneratorBase {
 				"\t\t\tindexIn = input.startIndex + y*input.stride + startX;\n" +
 				"\t\t\tindexOut = output.startIndex + y*output.stride + startX;\n" +
 				"\t\t\tfor (int x = 0; x < radius; x++) {\n" +
-				"\t\t\t\tint inputValue =  input.data[indexIn++] & 0xff;\n" +
+				"\t\t\t\tint inputValue =  input.data[indexIn++] "+bitwise+";\n" +
 				"\t\t\t\toutput.data[indexOut++] = "+typecast+"((transform[ inputValue ]*maxValue)/area);\n" +
 				"\t\t\t}\n" +
 				"\t\t}\n" +

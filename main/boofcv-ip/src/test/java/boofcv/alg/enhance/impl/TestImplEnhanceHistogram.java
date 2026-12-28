@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -40,7 +40,6 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 
 	int width = 15;
 	int height = 20;
-	int histogramLength = 10;
 
 	@Test void applyTransform() {
 		int numFound = 0;
@@ -121,7 +120,8 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 		GrayI tmp = GeneralizedImageOps.createSingleBand(input.getClass(),input.width, input.height);
 		GrowArray<DogArray_I32> workArrays = new GrowArray<>(DogArray_I32::new);
 
-		GImageMiscOps.fillUniform(input,rand,0,9);
+		int histogramLength = selectHistogramLength(input);
+		GImageMiscOps.fillUniform(input,rand,0,histogramLength-1);
 
 		for( int radius = 1; radius < 11; radius++ ) {
 			BoofTesting.callStaticMethod(ImplEnhanceHistogram.class, "equalizeLocalNaive", input, radius, histogramLength, output, workArrays);
@@ -150,8 +150,8 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 					}
 
 					// use the full image algorithm
-					int[] histogram = new int[10];
-					int[] transform = new int[10];
+					int[] histogram = new int[histogramLength];
+					int[] transform = new int[histogramLength];
 					GrayI subIn = (GrayI)input.subimage(x0,y0,x1,y1, null);
 					GrayI subOut = (GrayI)tmp.subimage(x0,y0,x1,y1, null);
 					GImageStatistics.histogram(subIn,0, histogram);
@@ -192,7 +192,8 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 		GrayI expected = GeneralizedImageOps.createSingleBand(input.getClass(),input.width, input.height);
 		GrowArray<DogArray_I32> workArrays = new GrowArray<>(DogArray_I32::new);
 
-		GImageMiscOps.fillUniform(input,rand,0,9);
+		int histogramLength = selectHistogramLength(input);
+		GImageMiscOps.fillUniform(input,rand,0,histogramLength-1);
 
 		for( int radius = 1; radius < 6; radius++ ) {
 			// fill with zeros so it can be tested using checkBorderZero
@@ -231,7 +232,8 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 		GrayI expected = GeneralizedImageOps.createSingleBand(input.getClass(),input.width, input.height);
 		GrowArray<DogArray_I32> workArrays = new GrowArray<>(DogArray_I32::new);
 
-		GImageMiscOps.fillUniform(input,rand,0,9);
+		int histogramLength = selectHistogramLength(input);
+		GImageMiscOps.fillUniform(input,rand,0,histogramLength-1);
 
 		// check the top row
 		for( int radius = 1; radius < 6; radius++ ) {
@@ -307,7 +309,8 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 		GrayI expected = GeneralizedImageOps.createSingleBand(input.getClass(),input.width, input.height);
 		GrowArray<DogArray_I32> workArrays = new GrowArray<>(DogArray_I32::new);
 
-		GImageMiscOps.fillUniform(input,rand,1,9);
+		int histogramLength = selectHistogramLength(input);
+		GImageMiscOps.fillUniform(input,rand,1,histogramLength-1);
 
 		// check the left column
 		for( int radius = 1; radius < 6; radius++ ) {
@@ -360,5 +363,10 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 				assertEquals(0,image.get(x,y),x+" "+y);
 			}
 		}
+	}
+
+	/// Images with 16-bits or more need pixel values which don't fit in 8-bits to catch incorrect bit masks
+	private static int selectHistogramLength( GrayI image ) {
+		return image.getImageType().getDataType().getNumBits() >= 16 ? 1000 : 10;
 	}
 }
