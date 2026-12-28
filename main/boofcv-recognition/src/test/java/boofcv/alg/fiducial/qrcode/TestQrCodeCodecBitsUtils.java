@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -22,8 +22,9 @@ import boofcv.testing.BoofStandardJUnit;
 import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.nio.charset.StandardCharsets;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 
@@ -57,6 +58,19 @@ public class TestQrCodeCodecBitsUtils extends BoofStandardJUnit {
 		// reduce the number of values so that UTF-8 is still an option, and it will modify the byte
 		// values unless you force it into raw mode
 		checkBinaryBytes(150, EciEncoding.BINARY);
+	}
+
+	/** ISO 8859-1 text where the last byte looks like the start of a multibyte UTF-8 character */
+	@Test void decodeByte_ISO8859_1_endsWithAccent() {
+		byte[] data = "Café".getBytes(StandardCharsets.ISO_8859_1);
+
+		var packed = new PackedBits8();
+		QrCodeCodecBitsUtils.encodeBytes(data, data.length, 8, packed);
+		var alg = new QrCodeCodecBitsUtils(null, EciEncoding.ISO8859_1);
+
+		assertTrue(alg.decodeByte(packed, 0, 8) >= 0);
+		assertEquals(EciEncoding.ISO8859_1, alg.selectedByteEncoding);
+		assertEquals("Café", alg.workString.toString());
 	}
 
 	void checkBinaryBytes( int length, @Nullable String forceEncoding ) {
