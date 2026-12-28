@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -268,7 +268,7 @@ public class ImplEnhanceHistogram {
 			int indexOut = output.startIndex + y*output.stride;
 
 			for (int x = 0; x <= radius; x++) {
-				int inputValue =  input.data[indexIn++] & 0xff;
+				int inputValue =  input.data[indexIn++] & 0xFF;
 				output.data[indexOut++] = (byte)((transform[ inputValue ]*maxValue)/area);
 			}
 		}
@@ -297,7 +297,7 @@ public class ImplEnhanceHistogram {
 			indexIn = input.startIndex + region0*input.stride + x;
 			int indexOut = output.startIndex + region0*output.stride + x;
 			for (int y = 0; y < radius; y++) {
-				int inputValue =  input.data[indexIn] & 0xff;
+				int inputValue =  input.data[indexIn] & 0xFF;
 				output.data[indexOut] = (byte)((transform[ inputValue ]*maxValue)/area);
 
 				indexIn += input.stride;
@@ -320,7 +320,7 @@ public class ImplEnhanceHistogram {
 			int indexOut = output.startIndex + y*output.stride + x;
 
 			for (; x < input.width; x++) {
-				int inputValue =  input.data[indexIn++] & 0xff;
+				int inputValue =  input.data[indexIn++] & 0xFF;
 				output.data[indexOut++] = (byte)((transform[ inputValue ]*maxValue)/area);
 			}
 		}
@@ -339,8 +339,8 @@ public class ImplEnhanceHistogram {
 		int maxValue = histogramLength - 1;
 
 		workspaces.reset();
-		int[] histogram = BoofMiscOps.checkDeclare(workspaces.grow(), maxValue, false);
-		int[] transform = BoofMiscOps.checkDeclare(workspaces.grow(), maxValue, false);
+		int[] histogram = BoofMiscOps.checkDeclare(workspaces.grow(), histogramLength, false);
+		int[] transform = BoofMiscOps.checkDeclare(workspaces.grow(), histogramLength, false);
 
 		// specify the top and bottom of the histogram window and make sure it is inside bounds
 		int hist0 = startX;
@@ -363,7 +363,7 @@ public class ImplEnhanceHistogram {
 		int indexIn = input.startIndex + radius*input.stride + startX;
 		int indexOut = output.startIndex + radius*output.stride + startX;
 		for (int x = 0; x < radius; x++) {
-			int inputValue =  input.data[indexIn++] & 0xff;
+			int inputValue =  input.data[indexIn++] & 0xFF;
 			output.data[indexOut++] = (byte)((transform[ inputValue ]*maxValue)/area);
 		}
 
@@ -391,7 +391,7 @@ public class ImplEnhanceHistogram {
 			indexIn = input.startIndex + y*input.stride + startX;
 			indexOut = output.startIndex + y*output.stride + startX;
 			for (int x = 0; x < radius; x++) {
-				int inputValue =  input.data[indexIn++] & 0xff;
+				int inputValue =  input.data[indexIn++] & 0xFF;
 				output.data[indexOut++] = (byte)((transform[ inputValue ]*maxValue)/area);
 			}
 		}
@@ -579,7 +579,7 @@ public class ImplEnhanceHistogram {
 			int indexOut = output.startIndex + y*output.stride;
 
 			for (int x = 0; x <= radius; x++) {
-				int inputValue =  input.data[indexIn++] & 0xff;
+				int inputValue =  input.data[indexIn++] & 0xFFFF;
 				output.data[indexOut++] = (short)((transform[ inputValue ]*maxValue)/area);
 			}
 		}
@@ -608,7 +608,7 @@ public class ImplEnhanceHistogram {
 			indexIn = input.startIndex + region0*input.stride + x;
 			int indexOut = output.startIndex + region0*output.stride + x;
 			for (int y = 0; y < radius; y++) {
-				int inputValue =  input.data[indexIn] & 0xff;
+				int inputValue =  input.data[indexIn] & 0xFFFF;
 				output.data[indexOut] = (short)((transform[ inputValue ]*maxValue)/area);
 
 				indexIn += input.stride;
@@ -631,7 +631,7 @@ public class ImplEnhanceHistogram {
 			int indexOut = output.startIndex + y*output.stride + x;
 
 			for (; x < input.width; x++) {
-				int inputValue =  input.data[indexIn++] & 0xff;
+				int inputValue =  input.data[indexIn++] & 0xFFFF;
 				output.data[indexOut++] = (short)((transform[ inputValue ]*maxValue)/area);
 			}
 		}
@@ -650,8 +650,8 @@ public class ImplEnhanceHistogram {
 		int maxValue = histogramLength - 1;
 
 		workspaces.reset();
-		int[] histogram = BoofMiscOps.checkDeclare(workspaces.grow(), maxValue, false);
-		int[] transform = BoofMiscOps.checkDeclare(workspaces.grow(), maxValue, false);
+		int[] histogram = BoofMiscOps.checkDeclare(workspaces.grow(), histogramLength, false);
+		int[] transform = BoofMiscOps.checkDeclare(workspaces.grow(), histogramLength, false);
 
 		// specify the top and bottom of the histogram window and make sure it is inside bounds
 		int hist0 = startX;
@@ -674,7 +674,7 @@ public class ImplEnhanceHistogram {
 		int indexIn = input.startIndex + radius*input.stride + startX;
 		int indexOut = output.startIndex + radius*output.stride + startX;
 		for (int x = 0; x < radius; x++) {
-			int inputValue =  input.data[indexIn++] & 0xff;
+			int inputValue =  input.data[indexIn++] & 0xFFFF;
 			output.data[indexOut++] = (short)((transform[ inputValue ]*maxValue)/area);
 		}
 
@@ -702,7 +702,7 @@ public class ImplEnhanceHistogram {
 			indexIn = input.startIndex + y*input.stride + startX;
 			indexOut = output.startIndex + y*output.stride + startX;
 			for (int x = 0; x < radius; x++) {
-				int inputValue =  input.data[indexIn++] & 0xff;
+				int inputValue =  input.data[indexIn++] & 0xFFFF;
 				output.data[indexOut++] = (short)((transform[ inputValue ]*maxValue)/area);
 			}
 		}
