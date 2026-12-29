@@ -19,6 +19,7 @@
 package boofcv.alg.fiducial.aztec;
 
 import boofcv.alg.fiducial.aztec.AztecCode.Mode;
+import boofcv.alg.fiducial.qrcode.EciEncoding;
 import boofcv.alg.fiducial.qrcode.PackedBits8;
 import boofcv.misc.BoofMiscOps;
 import lombok.Getter;
@@ -27,6 +28,8 @@ import org.ddogleg.util.VerboseUtils;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.PrintStream;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.Set;
 
@@ -45,6 +48,10 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 	boolean latched;
 	// Results of decoded
 	StringBuilder workString = new StringBuilder();
+	// Character set specified by the most recent ECI. If null then there was no ECI and ISO 8859-1 is used
+	@Nullable Charset charsetEci = null;
+	// Index of the first character in workString that charsetEci applies to
+	int eciStart;
 
 	@Nullable PrintStream verbose = null;
 
@@ -120,6 +127,8 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		shiftMode = null;
 		workString.delete(0, workString.length());
 		current = Mode.UPPER;
+		charsetEci = null;
+		eciStart = 0;
 
 		int location = 0;
 		while (location + current.wordSize <= bits.size) {
@@ -150,7 +159,13 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 					case UPPER -> handleUpper(value);
 					case LOWER -> handleLower(value);
 					case MIXED -> handleMixed(value);
-					case PUNCT -> handlePunct(value);
+					case PUNCT -> {
+						if (value != 0)
+							yield handlePunct(value);
+						// FLG(n) is the only character that's followed by additional bits
+						location = decodeFlag(bits, location);
+						yield location >= 0;
+					}
 					case DIGIT -> handleDigit(value);
 					default -> {
 						if (verbose != null) verbose.println("Unhandled mode: " + current);
@@ -167,9 +182,67 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			}
 		}
 
+		applyEci();
 		marker.message = workString.toString();
 
 		return true;
+	}
+
+	/// Decodes what comes after FLG(n). It's a 3-bit number 'n', which can be followed by the designator of an ECI.
+	///
+	/// - 0 is FNC1 and is added to the message as a group separator, ASCII 29
+	/// - 1 to 6 is the number of digits in the ECI designator. Each digit has the same value as in DIGIT mode
+	/// - 7 is reserved
+	///
+	/// @param location Location of the first bit after FLG(n)
+	/// @return Location of the next bit to read or -1 if it failed
+	int decodeFlag( PackedBits8 bits, int location ) {
+		if (location + 3 > bits.size)
+			return -1;
+		int n = bits.read(location, 3, true);
+		location += 3;
+
+		if (n == 0) {
+			workString.append((char)29);
+			return location;
+		}
+
+		if (n == 7 || location + n*Mode.DIGIT.wordSize > bits.size) {
+			if (verbose != null) verbose.println("Invalid FLG(n). n=" + n);
+			return -1;
+		}
+
+		int designator = 0;
+		for (int i = 0; i < n; i++) {
+			int digit = bits.read(location, Mode.DIGIT.wordSize, true) - 2;
+			location += Mode.DIGIT.wordSize;
+			if (digit < 0 || digit > 9) {
+				if (verbose != null) verbose.println("Invalid digit in ECI designator");
+				return -1;
+			}
+			designator = designator*10 + digit;
+		}
+
+		// The previous character set applies to everything that was read before this ECI
+		applyEci();
+		try {
+			charsetEci = Charset.forName(EciEncoding.getEciCharacterSet(designator));
+		} catch (IllegalArgumentException e) {
+			if (verbose != null) verbose.println("Unsupported ECI designator " + designator);
+			return -1;
+		}
+		return location;
+	}
+
+	/// Converts all characters that were read since the last ECI into its character set. Until then each character
+	/// is the value of a single byte.
+	void applyEci() {
+		if (charsetEci != null) {
+			byte[] data = workString.substring(eciStart).getBytes(StandardCharsets.ISO_8859_1);
+			workString.setLength(eciStart);
+			workString.append(new String(data, charsetEci));
+		}
+		eciStart = workString.length();
 	}
 
 	boolean handleUpper( int value ) {
@@ -253,10 +326,6 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 	}
 
 	boolean handlePunct( int value ) {
-		if (value == 0) {
-			if (verbose != null) verbose.println("FlG(n) encountered");
-			return false;
-		}
 		switch (value) {
 			case 1 -> workString.append('\r');
 			case 2 -> workString.append("\r\n");
