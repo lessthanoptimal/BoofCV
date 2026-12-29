@@ -38,6 +38,8 @@ Version : 1.7.0
 - Unweighted Harris and Shi-Tomasi with GrayF32 derivatives
   * Results no longer depend on the number of threads
 - BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
+- Aztec Code
+  * Decoder returned the wrong value for control characters 27 to 31
 
 ---------------------
 Date    : 2026/Oct/22
