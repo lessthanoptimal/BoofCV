@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -228,7 +228,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		} else if (value <= 14) {
 			workString.append((char)(value - 1));
 		} else if (value <= 19) {
-			workString.append((char)(value - 19 + 27));
+			workString.append((char)(value - 15 + 27));
 		} else if (value == 20) {
 			workString.append('@');
 		} else if (value == 21) {
