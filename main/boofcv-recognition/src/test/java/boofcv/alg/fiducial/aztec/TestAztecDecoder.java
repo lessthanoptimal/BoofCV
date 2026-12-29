@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -188,6 +188,24 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 
 		assertTrue(new AztecDecoder().process(marker));
 		assertEquals(message, marker.message);
+	}
+
+	/// All control characters which can be encoded in MIXED mode
+	@Test void mixed_control() {
+		var message = new StringBuilder();
+		for (int c = 1; c <= 13; c++) {
+			message.append((char)c);
+		}
+		for (int c = 27; c <= 31; c++) {
+			message.append((char)c);
+		}
+		message.append((char)127);
+
+		AztecCode marker = new AztecEncoder().addMixed(message.toString()).fixate();
+		clearMarker(marker);
+
+		assertTrue(new AztecDecoder().process(marker));
+		assertEquals(message.toString(), marker.message);
 	}
 
 	/**
