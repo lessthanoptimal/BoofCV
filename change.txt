@@ -29,6 +29,7 @@ Version : 1.7.0
 - BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
 - Aztec Code
   * Decoder returned the wrong value for control characters 27 to 31
+  * Decoder supports ECI and FNC1. Before it would fail to decode the marker
 
 ---------------------
 Date    : 2026/Oct/22

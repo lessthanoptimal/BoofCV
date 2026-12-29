@@ -18,11 +18,13 @@
 
 package boofcv.alg.fiducial.aztec;
 
+import boofcv.alg.fiducial.qrcode.PackedBits8;
 import boofcv.testing.BoofStandardJUnit;
+import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestAztecDecoder extends BoofStandardJUnit {
 	@Test void test0() {
@@ -206,6 +208,104 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 
 		assertTrue(new AztecDecoder().process(marker));
 		assertEquals(message.toString(), marker.message);
+	}
+
+	/// Characters from all modes are converted using the character set in the ECI
+	@Test void eci() {
+		var bits = new PackedBits8();
+		appendFlag(bits, 2, 2, 6);
+		appendUpper(bits, 'A');
+		appendBytes(bits, "\u00e9\u20ac".getBytes(UTF_8));
+		appendUpper(bits, 'B');
+
+		assertEquals("A\u00e9\u20acB", decode(new AztecDecoder(), bits));
+	}
+
+	/// Each ECI only changes how the characters after it are converted
+	@Test void eci_multiple() {
+		var bits = new PackedBits8();
+		appendBytes(bits, new byte[]{(byte)0xA4});
+		appendFlag(bits, 2, 1, 7);
+		appendBytes(bits, new byte[]{(byte)0xA4});
+		appendFlag(bits, 6, 0, 0, 0, 0, 2, 6);
+		appendBytes(bits, "\u00e9".getBytes(UTF_8));
+
+		// 0xA4 is a currency sign in ISO 8859-1 and a euro sign in ISO 8859-15
+		assertEquals("\u00a4\u20ac\u00e9", decode(new AztecDecoder(), bits));
+	}
+
+	/// The character set from an ECI must not be applied to the next marker
+	@Test void eci_multipleCalls() {
+		var decoder = new AztecDecoder();
+
+		var bits = new PackedBits8();
+		appendFlag(bits, 2, 2, 6);
+		appendBytes(bits, "\u00e9".getBytes(UTF_8));
+		assertEquals("\u00e9", decode(decoder, bits));
+
+		bits = new PackedBits8();
+		appendBytes(bits, new byte[]{(byte)0xE9});
+		assertEquals("\u00e9", decode(decoder, bits));
+	}
+
+	@Test void eci_invalid() {
+		// designator isn't assigned to a character set
+		var bits = new PackedBits8();
+		appendFlag(bits, 3, 8, 9, 9);
+		assertNull(decode(new AztecDecoder(), bits));
+
+		// not a digit
+		bits = new PackedBits8();
+		appendFlag(bits, 2, 2, 10);
+		assertNull(decode(new AztecDecoder(), bits));
+
+		// message ends inside the designator
+		bits = new PackedBits8();
+		appendFlag(bits, 3, 0, 2);
+		assertNull(decode(new AztecDecoder(), bits));
+
+		// reserved value
+		bits = new PackedBits8();
+		appendFlag(bits, 7);
+		assertNull(decode(new AztecDecoder(), bits));
+	}
+
+	@Test void fnc1() {
+		var bits = new PackedBits8();
+		appendUpper(bits, 'A');
+		appendFlag(bits, 0);
+		appendUpper(bits, 'B');
+
+		assertEquals("A\u001dB", decode(new AztecDecoder(), bits));
+	}
+
+	/// Returns the message or null if it could not be parsed
+	private @Nullable String decode( AztecDecoder decoder, PackedBits8 bits ) {
+		var marker = new AztecCode();
+		return decoder.bitsToMessage(marker, bits) ? marker.message : null;
+	}
+
+	/// Shifts from UPPER to PUNCT then adds FLG(n) and the digits of an ECI designator
+	private void appendFlag( PackedBits8 bits, int n, int... digits ) {
+		bits.append(0, 5, false);
+		bits.append(0, 5, false);
+		bits.append(n, 3, false);
+		for (int digit : digits) {
+			bits.append(digit + 2, 4, false);
+		}
+	}
+
+	private void appendUpper( PackedBits8 bits, char c ) {
+		bits.append(c - 'A' + 2, 5, false);
+	}
+
+	/// Shifts from UPPER to BYTE then adds the data. There can be at most 31 bytes.
+	private void appendBytes( PackedBits8 bits, byte[] data ) {
+		bits.append(31, 5, false);
+		bits.append(data.length, 5, false);
+		for (byte b : data) {
+			bits.append(b & 0xFF, 8, false);
+		}
 	}
 
 	/**
