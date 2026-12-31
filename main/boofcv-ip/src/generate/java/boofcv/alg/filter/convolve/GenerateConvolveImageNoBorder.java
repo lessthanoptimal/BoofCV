@@ -71,22 +71,16 @@ public class GenerateConvolveImageNoBorder extends CodeGeneratorBase {
 				"import javax.annotation.Generated;\n");
 
 		out.println();
-		out.print("/**\n" +
-				" * <p>\n" +
-				" * Provides functions for convolving 1D and 2D kernels across an image, excluding the image border. 1D kernels can either\n" +
-				" * be convolved along each row or column in the image. No checks are done for overflow or underflow.\n" +
-				" * </p>\n" +
-				" * <p>\n" +
-				" * When convolving with division the convolution is computed as usual, but then the result is divided by\n" +
-				" * the divisor. This is typically done when performing convolution inside of integer images to normalize\n" +
-				" * it by the sum of all the elements in the convolution kernel.\n" +
-				" * </p>\n" +
-				" *\n" +
-				" * <p>\n" +
-				" * Image Edges: There is no general purpose way for handling convolutions along the image edges. Therefore unless\n" +
-				" * the whole kernel can be convolved image borders are skipped. In special cases where there is a clear way to\n" +
-				" * handle image edges specialized functions are provided.\n" +
-				" * </p>\n" +
+		out.print("/// Provides functions for convolving 1D and 2D kernels across an image, excluding the image border. 1D kernels can either\n" +
+				"/// be convolved along each row or column in the image. No checks are done for overflow or underflow.\n" +
+				"///\n" +
+				"/// When convolving with division the convolution is computed as usual, but then the result is divided by\n" +
+				"/// the divisor. This is typically done when performing convolution inside of integer images to normalize\n" +
+				"/// it by the sum of all the elements in the convolution kernel.\n" +
+				"///\n" +
+				"/// Image Edges: There is no general purpose way for handling convolutions along the image edges. Therefore unless\n" +
+				"/// the whole kernel can be convolved image borders are skipped. In special cases where there is a clear way to\n" +
+				"/// handle image edges specialized functions are provided.\n" +
 				generateDocString("Peter Abekes") +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\", \"rawtypes\"})\n" +
 				"public class "+className+" {\n\n");

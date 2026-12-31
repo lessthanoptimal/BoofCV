@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -392,11 +392,8 @@ public class GenerateImplFastCorner extends CodeGeneratorBase {
 				"import javax.annotation.Generated;\n");
 		out.print(
 				"\n" +
-						"/**\n" +
-						" * <p>\n" +
-						" * Contains logic for detecting fast corners. Pixels are sampled such that they can eliminate the most\n" +
-						" * number of possible corners, reducing the number of samples required.\n" +
-						" * </p>\n" +
+						"/// Contains logic for detecting fast corners. Pixels are sampled such that they can eliminate the most\n" +
+						"/// number of possible corners, reducing the number of samples required.\n" +
 						generateDocString("Peter Abeles") +
 						"public class " + className + " extends ImplFastHelper_" + imageType.getAbbreviatedType() + " {\n" +
 						"\tpublic " + className + "(" + sumType + " pixelTol) {\n" +

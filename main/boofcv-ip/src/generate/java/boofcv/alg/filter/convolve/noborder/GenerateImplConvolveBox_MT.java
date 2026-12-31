@@ -55,11 +55,10 @@ public class GenerateImplConvolveBox_MT extends CodeGeneratorBase {
 				"\n" +
 				"import javax.annotation.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * Concurrent implementation of {@link ImplConvolveBox}, with identical results. Each block of rows is processed\n" +
-				" * by ImplConvolveBox. Floating point images split rows at the rows where ImplConvolveBox restarts its running\n" +
-				" * sums (see BoofDefaults.VERTICAL_RESTART), so the results don't depend on the number of threads. Integer images\n" +
-				" * can split rows anywhere. vertical()'s workspaces hold one set of row buffers for each block.\n" +
+				"/// Concurrent implementation of [ImplConvolveBox], with identical results. Each block of rows is processed\n" +
+				"/// by ImplConvolveBox. Floating point images split rows at the rows where ImplConvolveBox restarts its running\n" +
+				"/// sums (see BoofDefaults.VERTICAL_RESTART), so the results don't depend on the number of threads. Integer images\n" +
+				"/// can split rows anywhere. vertical()'s workspaces hold one set of row buffers for each block.\n" +
 				generateDocString("Peter Abeles") +
 				"public class " + className + " {\n\n");
 	}

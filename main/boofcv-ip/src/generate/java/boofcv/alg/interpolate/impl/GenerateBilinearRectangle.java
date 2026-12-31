@@ -63,11 +63,8 @@ public class GenerateBilinearRectangle extends CodeGeneratorBase {
 				import javax.annotation.Generated;
 				""");
 		out.println();
-		out.print("/**\n" +
-				" * <p>\n" +
-				" * Performs bilinear interpolation to extract values between pixels in an image.\n" +
-				" * Image borders are detected and handled appropriately.\n" +
-				" * </p>\n" +
+		out.print("/// Performs bilinear interpolation to extract values between pixels in an image.\n" +
+				"/// Image borders are detected and handled appropriately.\n" +
 				generateDocString("Peter Abeles") +
 				"public class " + className + " implements InterpolateRectangle<" + image.getSingleBandName() + "> {\n" +
 				"\n" +

@@ -33,9 +33,8 @@ public class GenerateImplImageStatistics_MT extends ImageStatisticsCodeBase {
 				"\n" +
 				"import static boofcv.alg.misc.impl.ImplImageStatistics.*;\n" +
 				"\n" +
-				"/**\n" +
-				" * Concurrent implementation of {@link ImplImageStatistics}, with identical results. Rows are processed by\n" +
-				" * its row helpers.\n" +
+				"/// Concurrent implementation of [ImplImageStatistics], with identical results. Rows are processed by\n" +
+				"/// its row helpers.\n" +
 				generateDocString() +
 				"public class " + className + " {\n\n");
 	}

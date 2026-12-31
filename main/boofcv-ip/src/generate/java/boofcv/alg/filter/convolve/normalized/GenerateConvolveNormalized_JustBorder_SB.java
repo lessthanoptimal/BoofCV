@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -71,12 +71,8 @@ public class GenerateConvolveNormalized_JustBorder_SB extends CodeGeneratorBase 
 				"\n" +
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
-				"/**\n" +
-				" * <p>\n" +
-				" * Convolves a 1D kernel in the horizontal or vertical direction across an image's border only, while re-normalizing the\n" +
-				" * kernel sum to one. The kernel MUST be smaller than the image.\n" +
-				" * </p>\n" +
-				" * \n" +
+				"/// Convolves a 1D kernel in the horizontal or vertical direction across an image's border only, while re-normalizing the\n" +
+				"/// kernel sum to one. The kernel MUST be smaller than the image.\n" +
 				generateDocString("Peter Abeles") +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\",\"Duplicates\"})\n" +
 				"public class " + className + " {\n\n");

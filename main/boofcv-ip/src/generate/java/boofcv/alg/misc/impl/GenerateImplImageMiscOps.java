@@ -57,9 +57,7 @@ public class GenerateImplImageMiscOps extends CodeGeneratorBase {
 				"import java.util.Arrays;\n" +
 				"import javax.annotation.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * Implementations of functions for {@link ImageMiscOps}\n" +
-				" *\n" +
+				"/// Implementations of functions for [ImageMiscOps]\n" +
 				generateDocString() +
 				"public class " + className + " {\n\n");
 	}

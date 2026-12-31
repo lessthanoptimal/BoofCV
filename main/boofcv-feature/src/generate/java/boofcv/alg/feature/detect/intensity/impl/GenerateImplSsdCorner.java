@@ -73,11 +73,7 @@ public class GenerateImplSsdCorner extends CodeGeneratorBase {
 		out.print("import javax.annotation.Generated;\nimport java.util.Arrays;\n\n");
 		out.print("//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n\n");
 
-		out.print("/**\n" +
-				" * <p>\n" +
-				" * Implementation of {@link ImplSsdCornerBase} for {@link " + typeInput + "}.\n" +
-				" * </p>\n" +
-				" * \n" +
+		out.print("/// Implementation of [ImplSsdCornerBase] for [" + typeInput + "].\n" +
 				generateDocString("Peter Abeles") +
 				"public class " + className + " extends ImplSsdCornerBox<" + typeInput + "," + typeOutput + "> {\n" +
 				"\n" +

@@ -47,8 +47,7 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 				"import boofcv.alg.misc.impl.ImplImageStatistics_MT;\n" +
 				"import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
-				"/**\n" +
-				" * Computes statistical properties of pixels inside an image.\n" +
+				"/// Computes statistical properties of pixels inside an image.\n" +
 				generateDocString() +
 				"public class " + className + " {\n\n");
 	}

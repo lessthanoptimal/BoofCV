@@ -142,16 +142,11 @@ public class GenerateConvolvedUnrolled_SB extends CodeGeneratorBase {
 		out.println("//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;");
 
 		out.print("\n" +
-				"/**\n" +
-				" * <p>\n" +
-				" * Unrolls the convolution kernel to reduce array accessing and save often used variables to the stack.\n" +
-				" * </p>\n" +
-				" *\n" +
-				" * <p>\n" +
-				" * Unrolling the image being convolved resulting in an additional 10% performance boost on a Core i7 processor,\n" +
-				" * see commented out code below. Due to the added complexity it was decided that this performance boost was\n" +
-				" * not worth it. By comparison, unrolling the kernel causes a performance boost between 2 and 3 times.\n" +
-				" * </p>\n" +
+				"/// Unrolls the convolution kernel to reduce array accessing and save often used variables to the stack.\n" +
+				"///\n" +
+				"/// Unrolling the image being convolved resulting in an additional 10% performance boost on a Core i7 processor,\n" +
+				"/// see commented out code below. Due to the added complexity it was decided that this performance boost was\n" +
+				"/// not worth it. By comparison, unrolling the kernel causes a performance boost between 2 and 3 times.\n" +
 				generateDocString("Peter Abeles") +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\",\"Duplicates\"})\n" +
 				"public class " + className + " {\n");

@@ -61,10 +61,9 @@ public class GenerateImplConvolveBox extends CodeGeneratorBase {
 				"\n" +
 				"import javax.annotation.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * Convolves a box filter across an image. A box filter is equivalent to convolving a kernel with all 1's.\n" +
-				" * Pixels outside the image are zero. Each function also has a version for a range of rows, which\n" +
-				" * {@link ImplConvolveBox_MT} calls on each block.\n" +
+				"/// Convolves a box filter across an image. A box filter is equivalent to convolving a kernel with all 1's.\n" +
+				"/// Pixels outside the image are zero. Each function also has a version for a range of rows, which\n" +
+				"/// [ImplConvolveBox_MT] calls on each block.\n" +
 				generateDocString("Peter Abeles") +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\", \"Duplicates\"})\n" +
 				"public class " + className + " {\n\n" +

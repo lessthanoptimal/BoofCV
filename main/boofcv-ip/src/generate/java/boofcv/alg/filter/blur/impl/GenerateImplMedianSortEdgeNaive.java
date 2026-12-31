@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -45,15 +45,10 @@ public class GenerateImplMedianSortEdgeNaive extends CodeGeneratorBase {
 				"\n" +
 				"import javax.annotation.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * <p>\n" +
-				" * Median filter which process only the image edges and uses quick select find the median.\n" +
-				" * </p>\n" +
-				" *\n" +
-				" * <p>\n" +
-				" * radius: size of the filter's box.<br>\n" +
-				" * storage:  Used to store local values. If null an array will be declared.\n" +
-				" * </p>\n" +
+				"/// Median filter which process only the image edges and uses quick select find the median.\n" +
+				"///\n" +
+				"/// - radius: size of the filter's box.\n" +
+				"/// - storage: Used to store local values. If null an array will be declared.\n" +
 				generateDocString("Peter Abeles") +
 				"public class " + className + " {\n\n");
 	}

@@ -70,10 +70,7 @@ public class GenerateConvolvedUnrolled_IL extends CodeGeneratorBase {
 		out.println("//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;");
 
 		out.print("\n" +
-				"/**\n" +
-				" * <p>\n" +
-				" * Unrolls convolution kernels for interleaved images with two, three, or four bands.\n" +
-				" * </p>\n" +
+				"/// Unrolls convolution kernels for interleaved images with two, three, or four bands.\n" +
 				generateDocString() +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\",\"Duplicates\"})\n" +
 				"public class " + className + " {\n");

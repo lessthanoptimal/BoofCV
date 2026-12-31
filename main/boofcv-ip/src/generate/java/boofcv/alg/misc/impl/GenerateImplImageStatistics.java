@@ -28,9 +28,8 @@ public class GenerateImplImageStatistics extends ImageStatisticsCodeBase {
 				"import javax.annotation.Generated;\n" +
 				"import java.util.Arrays;\n" +
 				"\n" +
-				"/**\n" +
-				" * Computes statistical properties of pixels inside an image. Each function's inner loop over a row is\n" +
-				" * in a helper which {@link ImplImageStatistics_MT} shares.\n" +
+				"/// Computes statistical properties of pixels inside an image. Each function's inner loop over a row is\n" +
+				"/// in a helper which [ImplImageStatistics_MT] shares.\n" +
 				generateDocString() +
 				"public class " + className + " {\n\n");
 	}

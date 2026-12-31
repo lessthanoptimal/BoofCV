@@ -61,11 +61,8 @@ public class GenerateImplAverageDownSample extends CodeGeneratorBase {
 				"\n" +
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
-				"/**\n" +
-				" * <p> * Overlays a rectangular grid on top of the src image and computes the average value within each cell\n" +
-				" * which is then written into the dst image. The dst image must be smaller than or equal to the src image.</p>\n" +
-				" *\n" +
-				" * <p>\n" +
+				"/// Overlays a rectangular grid on top of the src image and computes the average value within each cell\n" +
+				"/// which is then written into the dst image. The dst image must be smaller than or equal to the src image.\n" +
 				generateDocString("Peter Abeles") +
 				"public class " + className + " {\n" +
 				"\n" +

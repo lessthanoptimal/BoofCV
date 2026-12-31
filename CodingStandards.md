@@ -33,8 +33,7 @@ All paths are relative to the project root. Modules are published to Maven Centr
   - Style is only: Markdown JavaDoc, no `@author`, and `@Test` on the same line as the function
   - Never rename, change behavior, or restructure code as part of a style update
   - Not required from outside contributors. A maintainer can add the commit before merging
-- Generated code is never edited to conform. Update its generator instead. `@author` is allowed until
-  `CodeGeneratorBase` is updated
+- Generated code is never edited to conform. Update its generator instead
 - Known issues in existing code are listed in [ComplianceIssues.md](docs/ComplianceIssues.md)
 
 # Java

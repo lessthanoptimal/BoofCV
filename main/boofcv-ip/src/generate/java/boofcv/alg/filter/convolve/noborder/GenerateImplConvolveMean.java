@@ -71,17 +71,16 @@ public class GenerateImplConvolveMean extends CodeGeneratorBase {
 				import javax.annotation.Generated;
 				import java.util.Arrays;
 
-				/**
-				 * Convolves a mean filter across the image. Each output pixel is the mean of 'length' pixels, starting 'offset'
-				 * pixels before it. Near the image border the mean is of the pixels inside the image, unless an
-				 * {@link boofcv.struct.border.ImageBorder} gives the pixels outside the image. Each function also has a version for
-				 * a range of rows, which {@link ImplConvolveMean_MT} calls on each block.
-				 *
-				 * <p>The vertical pass keeps the last 'length' input rows in a ring of row buffers, so every array in the inner loop
-				 * has the same index and the loop can be vectorized. S16 and U16 row buffers are double so the division can be
-				 * vectorized, since x86-64 has no vector integer division. Their sums are integers below 2^53, so double arithmetic
-				 * is exact in any order and (int)(sum/length) equals integer division. U8 divides with an exact multiply and
-				 * shift.</p>
+				/// Convolves a mean filter across the image. Each output pixel is the mean of 'length' pixels, starting 'offset'
+				/// pixels before it. Near the image border the mean is of the pixels inside the image, unless an
+				/// [boofcv.struct.border.ImageBorder] gives the pixels outside the image. Each function also has a version for
+				/// a range of rows, which [ImplConvolveMean_MT] calls on each block.
+				///
+				/// The vertical pass keeps the last 'length' input rows in a ring of row buffers, so every array in the inner loop
+				/// has the same index and the loop can be vectorized. S16 and U16 row buffers are double so the division can be
+				/// vectorized, since x86-64 has no vector integer division. Their sums are integers below 2^53, so double arithmetic
+				/// is exact in any order and (int)(sum/length) equals integer division. U8 divides with an exact multiply and
+				/// shift.
 				""" +
 				generateDocString("Peter Abeles") +
 				"""

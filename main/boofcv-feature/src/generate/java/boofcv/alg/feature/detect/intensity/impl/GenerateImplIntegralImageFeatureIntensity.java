@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -45,8 +45,7 @@ public class GenerateImplIntegralImageFeatureIntensity extends CodeGeneratorBase
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"//CONCURRENT_INLINE import static boofcv.alg.feature.detect.intensity.impl.ImplIntegralImageFeatureIntensity.computeHessian;\n" +
 				"\n" +
-				"/**\n" +
-				" * <p>Routines for computing the intensity of the fast hessian features in an image.</p>\n" +
+				"/// Routines for computing the intensity of the fast hessian features in an image.\n" +
 				generateDocString("Peter Abeles") +
 				"public class "+className+" {\n\n");
 	}

@@ -165,19 +165,11 @@ public abstract class CodeGeneratorBase {
 		initFile();
 	}
 
+	/// End of a class' Markdown JavaDoc, followed by its annotation. The description of the class goes before it
 	public String generateDocString( String... authors ) {
-		String ret = " *\n" +
-				" * <p>DO NOT MODIFY. Automatically generated code created by " + getClass().getSimpleName() + "</p>\n";
-
-		if (authors.length > 0)
-			ret += " *\n";
-		for (String author : authors) {
-			ret += " * @author " + author + "\n";
-		}
-		ret += " */\n" +
+		return "///\n" +
+				"/// DO NOT MODIFY. Automatically generated code created by " + getClass().getSimpleName() + "\n" +
 				"@Generated(\"" + getClass().getCanonicalName() + "\")\n";
-
-		return ret;
 	}
 
 	/**

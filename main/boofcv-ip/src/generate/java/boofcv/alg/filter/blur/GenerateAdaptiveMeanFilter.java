@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -49,19 +49,18 @@ public class GenerateAdaptiveMeanFilter extends CodeGeneratorBase {
 				"\n" +
 				"import javax.annotation.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * <p>Given an estimate of image noise sigma, adaptive applies a mean filter dependent on local image statistics in\n" +
-				" * order to preserve edges, see [1]. This implementation uses multiple images to store intermediate results\n" +
-				" * to fully utilize efficient implementations of mean filters.</p>\n" +
-				" *\n" +
-				" * <pre>f(x,y) = g(x,y) - (noise)/(local noise)*[ g(x,y) - mean(x,y) ]</pre>\n" +
-				" *\n" +
-				" * Where noise is the estimated variance of pixel \"noise\", \"local noise\" is the local variance inside the region, mean\n" +
-				" * is the mean of the local region at (x,y). If the ratio is more than one it is set to one.\n" +
-				" *\n" +
-				" * <ol>\n" +
-				" *      <li> Rafael C. Gonzalez and Richard E. Woods, \"Digital Image Processing\" 4nd Ed. 2018.</li>\n" +
-				" * </ol>\n" +
+				"/// Given an estimate of image noise sigma, adaptive applies a mean filter dependent on local image statistics in\n" +
+				"/// order to preserve edges, see [1]. This implementation uses multiple images to store intermediate results\n" +
+				"/// to fully utilize efficient implementations of mean filters.\n" +
+				"///\n" +
+				"/// ```\n" +
+				"/// f(x,y) = g(x,y) - (noise)/(local noise)*[ g(x,y) - mean(x,y) ]\n" +
+				"/// ```\n" +
+				"///\n" +
+				"/// Where noise is the estimated variance of pixel \"noise\", \"local noise\" is the local variance inside the region, mean\n" +
+				"/// is the mean of the local region at (x,y). If the ratio is more than one it is set to one.\n" +
+				"///\n" +
+				"/// 1. Rafael C. Gonzalez and Richard E. Woods, \"Digital Image Processing\" 4nd Ed. 2018.\n" +
 				generateDocString("Peter Abeles") +
 				"public class AdaptiveMeanFilter {\n" +
 				"\t// Note: This could be made to run WAY faster by using a histogram,\n" +
