@@ -331,40 +331,40 @@ public class QrCodeDecoderBits implements VerbosePrint {
 		return utils.decodeKanji(data, bitLocation, lengthBits);
 	}
 
-	/**
-	 * Decodes Extended Channel Interpretation (ECI) Mode. Allows character set to be changed
-	 *
-	 * @param data encoded data
-	 * @return Location it has read up to in bits
-	 */
+	/// Decodes Extended Channel Interpretation (ECI) Mode. Allows character set to be changed.
+	///
+	/// The designator is stored in 1 to 3 codewords. The first bits specify how many:
+	///
+	/// - 0xxxxxxx is 1 codeword
+	/// - 10xxxxxx is 2 codewords
+	/// - 110xxxxx is 3 codewords
+	///
+	/// @param data encoded data
+	/// @return Location it has read up to in bits
 	int decodeEci( PackedBits8 data, int bitLocation ) {
-		// NOTE: I'm having trouble testing this code. Just finding an encoding which will do ECI is difficult
-		//       almost all use UTF-8 by default and that supports a lot of characters
-
-		// number of 1 bits before first 0 define number of additional codewords
-		int firstByte = data.read(bitLocation, 8, true);
+		int designator = data.read(bitLocation, 8, true);
 		bitLocation += 8;
 
-		int numCodeWords = 1;
-		while ((firstByte & (1 << (7 - numCodeWords))) != 0) {
-			numCodeWords++;
-		}
-		// trip the bits that indicate the number of code words
-		if (numCodeWords > 1) {
-			firstByte <<= numCodeWords - 1;
-			firstByte >>= numCodeWords - 1;
+		int additionalCodewords;
+		if ((designator & 0b1000_0000) == 0) {
+			additionalCodewords = 0;
+		} else if ((designator & 0b0100_0000) == 0) {
+			additionalCodewords = 1;
+			designator &= 0b0011_1111;
+		} else if ((designator & 0b0010_0000) == 0) {
+			additionalCodewords = 2;
+			designator &= 0b0001_1111;
+		} else {
+			throw new IllegalArgumentException("Invalid ECI designator");
 		}
 
-		// read the 6-digit designator
-		int assignmentValue = firstByte;
-		for (int i = 1; i < numCodeWords; i++) {
-			assignmentValue <<= 8;
-			assignmentValue |= data.read(bitLocation, 8, true);
+		for (int i = 0; i < additionalCodewords; i++) {
+			designator = (designator << 8) | data.read(bitLocation, 8, true);
 			bitLocation += 8;
 		}
 
 		try {
-			encodingEci = getEciCharacterSet(assignmentValue);
+			encodingEci = getEciCharacterSet(designator);
 		} catch (UnsupportedCharsetException e) {
 			utils.failureCause = QrCode.Failure.STRING_ENCODING_UNAVAILABLE;
 			return -1;
