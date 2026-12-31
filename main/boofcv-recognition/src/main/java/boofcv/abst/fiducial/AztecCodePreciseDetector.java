@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -46,7 +46,7 @@ public class AztecCodePreciseDetector<T extends ImageGray<T>> implements AztecCo
 	/** Detects pyramidal finder patterns */
 	@Getter AztecFinderPatternDetector<T> detectorPyramids;
 	/** Decodes a marker given its finder pattern */
-	@Getter AztecDecoderImage<T> decoder;
+	@Getter protected AztecDecoderImage<T> decoder;
 
 	// Storage for thresholded input image
 	@Getter GrayU8 binary = new GrayU8(1, 1);

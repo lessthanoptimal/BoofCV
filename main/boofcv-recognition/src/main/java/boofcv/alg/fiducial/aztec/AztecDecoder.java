@@ -189,7 +189,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 	///
 	/// - 0 is FNC1. See [#handleFnc1]
 	/// - 1 to 6 is an ECI and the number of digits in it. Each digit has the same value as in DIGIT mode
-	/// - 7 is invalid
+	/// - 7 is invalid. See [#handleInvalidFlag]
 	///
 	/// @param location Location of the first bit after FLG(n)'s value in PUNCT mode
 	/// @return Location of the next bit to read or -1 if it failed
@@ -204,8 +204,11 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			return location;
 		}
 
-		if (n == 7 || location + n*Mode.DIGIT.wordSize > bits.size) {
-			if (verbose != null) verbose.println("Invalid FLG(n). n=" + n);
+		if (n == 7)
+			return handleInvalidFlag(marker, location);
+
+		if (location + n*Mode.DIGIT.wordSize > bits.size) {
+			if (verbose != null) verbose.println("Message ended inside an ECI designator");
 			return -1;
 		}
 
@@ -229,6 +232,16 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			return -1;
 		}
 		return location;
+	}
+
+	/// Handles FLG(7), which the standard says is invalid. By default decoding fails. To ignore it, override this
+	/// function and return 'location'.
+	///
+	/// @param location Location of the first bit after FLG(7)
+	/// @return Location of the next bit to read or -1 if it failed
+	protected int handleInvalidFlag( AztecCode marker, int location ) {
+		if (verbose != null) verbose.println("Invalid FLG(n). n=7");
+		return -1;
 	}
 
 	/// FNC1 specifies the message's format when it's before the first character, or after a single letter or two digits

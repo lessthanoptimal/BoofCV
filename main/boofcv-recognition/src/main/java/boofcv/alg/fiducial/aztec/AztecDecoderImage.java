@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -74,7 +74,7 @@ public class AztecDecoderImage<T extends ImageGray<T>> implements VerbosePrint {
 			0, 0, 2, 2, 2, 2, 2, 2, 2, 0,
 			0, 0, 2, 2, 2, 2, 2, 2, 2, 1};
 
-	AztecDecoder decodeMessage = new AztecDecoder();
+	protected AztecDecoder decodeMessage = new AztecDecoder();
 	AztecMessageModeCodec decoderMode = new AztecMessageModeCodec();
 
 	// Location of each bit in grid coordinates
