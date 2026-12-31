@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -39,6 +39,31 @@ public abstract class CommonHoughGradientChecks extends BoofStandardJUnit {
 	void obviousLines() {
 		for (Class imageType : imageTypes) {
 			obviousLines(imageType);
+		}
+	}
+
+	/// Horizontal lines, but not close to the image center
+	@Test
+	void horizontalLines() {
+		for (int y : new int[]{5, 10, 15, 25, 30, 35}) {
+			var binary = new GrayU8(width, height);
+			var derivX = new GrayF32(width, height);
+			var derivY = new GrayF32(width, height);
+
+			for (int x = 0; x < width; x++) {
+				binary.set(x, y, 1);
+				derivY.set(x, y, 20);
+			}
+
+			HoughTransformGradient alg = createAlgorithm(GrayF32.class);
+			alg.transform(derivX, derivY, binary);
+
+			List<LineParametric2D_F32> lines = alg.getLinesMerged();
+			assertEquals(1, lines.size());
+
+			LineParametric2D_F32 l = lines.get(0);
+			assertEquals(y, l.p.y, 0.5);
+			assertEquals(0, l.slope.y/l.slope.norm(), 0.1);
 		}
 	}
 

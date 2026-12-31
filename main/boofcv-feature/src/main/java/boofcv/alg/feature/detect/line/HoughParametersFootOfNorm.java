@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -52,7 +52,7 @@ public class HoughParametersFootOfNorm implements HoughTransformParameters {
 
 	@Override
 	public boolean isTransformValid( int x, int y ) {
-		return Math.abs(x - originX) >= minDistanceFromOrigin || Math.abs(y - originX) >= minDistanceFromOrigin;
+		return Math.abs(x - originX) >= minDistanceFromOrigin || Math.abs(y - originY) >= minDistanceFromOrigin;
 	}
 
 	@Override
