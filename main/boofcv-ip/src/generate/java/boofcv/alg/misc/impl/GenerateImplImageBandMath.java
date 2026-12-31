@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -49,8 +49,7 @@ public class GenerateImplImageBandMath extends CodeGeneratorBase {
 				"\n" +
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
-				"/**\n" +
-				" * Implementation of algorithms in ImageBandMath\n" +
+				"/// Implementation of algorithms in ImageBandMath\n" +
 				generateDocString("Nico Stuurman","Peter Abeles") +
 				"@SuppressWarnings(\"Duplicates\")\n" +
 				"public class " + className + " {\n\n");

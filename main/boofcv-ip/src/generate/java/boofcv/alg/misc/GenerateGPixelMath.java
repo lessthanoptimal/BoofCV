@@ -74,8 +74,7 @@ public class GenerateGPixelMath extends CodeGeneratorBase {
 				"import boofcv.alg.InputSanityCheck;\n" +
 				"import javax.annotation.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * Generalized version of {@link PixelMath}. Type checking is performed at runtime instead of at compile type.\n" +
+				"/// Generalized version of [PixelMath]. Type checking is performed at runtime instead of at compile time.\n" +
 				generateDocString("Peter Abeles") +
 				"public class " + className + " {\n" +
 				"\n");

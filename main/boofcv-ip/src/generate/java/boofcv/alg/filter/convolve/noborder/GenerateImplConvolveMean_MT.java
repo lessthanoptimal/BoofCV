@@ -54,11 +54,10 @@ public class GenerateImplConvolveMean_MT extends CodeGeneratorBase {
 
 				import javax.annotation.Generated;
 
-				/**
-				 * Concurrent implementation of {@link ImplConvolveMean}, with identical results. Each block of rows is processed
-				 * by ImplConvolveMean, border included. Floating point images split rows at the rows where ImplConvolveMean
-				 * restarts its running sums (see BoofDefaults.VERTICAL_RESTART), so the results don't depend on the number
-				 * of threads. Integer images can split rows anywhere. vertical()'s workspaces hold one set of row buffers for each block.
+				/// Concurrent implementation of [ImplConvolveMean], with identical results. Each block of rows is processed
+				/// by ImplConvolveMean, border included. Floating point images split rows at the rows where ImplConvolveMean
+				/// restarts its running sums (see BoofDefaults.VERTICAL_RESTART), so the results don't depend on the number
+				/// of threads. Integer images can split rows anywhere. vertical()'s workspaces hold one set of row buffers for each block.
 				""" + generateDocString("Peter Abeles") + "public class " + className + " {\n\n");
 	}
 

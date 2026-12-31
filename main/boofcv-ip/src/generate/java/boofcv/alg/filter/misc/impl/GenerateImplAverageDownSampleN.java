@@ -49,8 +49,7 @@ public class GenerateImplAverageDownSampleN extends CodeGeneratorBase {
 				"\n" +
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
-				"/**\n" +
-				" * <p>Implementation of {@link AverageDownSampleOps} specialized for square regions of width N.</p>\n" +
+				"/// Implementation of [AverageDownSampleOps] specialized for square regions of width N.\n" +
 				generateDocString("Peter Abeles") +
 				"public class "+className+" {\n");
 	}

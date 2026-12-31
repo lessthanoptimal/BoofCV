@@ -79,16 +79,11 @@ public class GenerateConvolveImageStandard_SB extends CodeGeneratorBase {
 
 		out.println();
 		out.println();
-		out.print("/**\n" +
-				" * <p>\n" +
-				" * Standard algorithms with no fancy optimization for convolving 1D and 2D kernels across an image.\n" +
-				" * </p>\n" +
-				" *\n" +
-				" * <p>\n" +
-				" * Explanation of <pre>divisorInv = Math.nextUp(1.0/divisor)</pre>: Multiplication by a float is faster\n" +
-				" * than integer division. However, 1.0/divisor is rounded down 49*(1.0/49) = 0.99999, which truncates\n" +
-				" * to 0 instead of 1. Rounding the reciprocal up makes every product at least the exact quotient.\n" +
-				" * </p>\n" +
+		out.print("/// Standard algorithms with no fancy optimization for convolving 1D and 2D kernels across an image.\n" +
+				"///\n" +
+				"/// Explanation of `divisorInv = Math.nextUp(1.0/divisor)`: Multiplication by a float is faster\n" +
+				"/// than integer division. However, 1.0/divisor is rounded down 49*(1.0/49) = 0.99999, which truncates\n" +
+				"/// to 0 instead of 1. Rounding the reciprocal up makes every product at least the exact quotient.\n" +
 				generateDocString("Peter Abeles") +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\",\"Duplicates\"})\n" +
 				"public class " + className + " {\n\n");

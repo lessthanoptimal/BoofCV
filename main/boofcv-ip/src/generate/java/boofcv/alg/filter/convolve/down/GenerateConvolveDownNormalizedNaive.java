@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -48,8 +48,7 @@ public class GenerateConvolveDownNormalizedNaive extends CodeGeneratorBase {
 				"\n" +
 				"import javax.annotation.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * Down convolution with kernel renormalization around image borders. Unoptimized naive implementation.\n" +
+				"/// Down convolution with kernel renormalization around image borders. Unoptimized naive implementation.\n" +
 				generateDocString("Peter Abeles") +
 				"public class "+className+" {\n\n");
 	}

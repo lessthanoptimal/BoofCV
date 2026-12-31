@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -61,8 +61,7 @@ public class GenerateImageMiscOps extends CodeGeneratorBase {
 				"\n" +
 				"import java.util.Random;\n" +
 				"\n" +
-				"/**\n" +
-				" * Basic image operations which have no place better to go.\n" +
+				"/// Basic image operations which have no place better to go.\n" +
 				generateDocString("Peter Abeles") +
 				"public class " + className + " {\n" +
 				"\t/**\n" +

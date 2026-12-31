@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -67,11 +67,8 @@ public class GenerateConvertImage extends CodeGeneratorBase {
 				"\n" +
 				"import javax.annotation.processing.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * <p>\n" +
-				" * Functions for converting between different image types. Pixel values are converted by typecasting.\n" +
-				" * When converting between signed and unsigned types, care should be taken to avoid numerical overflow.\n" +
-				" * </p>\n" +
+				"/// Functions for converting between different image types. Pixel values are converted by typecasting.\n" +
+				"/// When converting between signed and unsigned types, care should be taken to avoid numerical overflow.\n" +
 				generateDocString("Peter Abeles") +
 				"@SuppressWarnings(\"Duplicates\")\n" +
 				"public class "+className+" {\n\n");

@@ -69,9 +69,8 @@ public class GenerateBlurImageOps  extends CodeGeneratorBase {
 				"\n" +
 				"import javax.annotation.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * Catch all class for function which \"blur\" an image, typically used to \"reduce\" the amount\n" +
-				" * of noise in the image.\n" +
+				"/// Catch all class for function which \"blur\" an image, typically used to \"reduce\" the amount\n" +
+				"/// of noise in the image.\n" +
 				generateDocString("Peter Abeles") +
 				"@SuppressWarnings(\"Duplicates\")\n" +
 				"public class "+className+" {\n");

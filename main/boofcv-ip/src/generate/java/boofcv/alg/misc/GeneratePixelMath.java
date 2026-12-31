@@ -76,9 +76,8 @@ public class GeneratePixelMath extends CodeGeneratorBase {
 				"import boofcv.alg.InputSanityCheck;\n" +
 				"import javax.annotation.Generated;\n" +
 				"\n" +
-				"/**\n" +
-				" * Functions which perform basic arithmetic (e.g. addition, subtraction, multiplication, or " +
-				"division) on a pixel by pixel basis.\n" +
+				"/// Functions which perform basic arithmetic (e.g. addition, subtraction, multiplication, or division) on a pixel\n" +
+				"/// by pixel basis.\n" +
 				generateDocString("Peter Abeles") +
 				"public class " + className + " {\n" +
 				"\t/**\n" +

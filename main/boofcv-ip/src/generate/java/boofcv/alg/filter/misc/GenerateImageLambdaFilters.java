@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -49,15 +49,12 @@ public class GenerateImageLambdaFilters extends CodeGeneratorBase {
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"//CONCURRENT_INLINE import boofcv.alg.filter.misc.ImageLambdaFilters.*;\n" +
 				"\n" +
-				"/**\n" +
-				" * Image filters which have been abstracted using lambdas. In most situations the 'src' image is assumed to be\n" +
-				" * passed in directory to the lambda, along with any other input parameters. What's given to the lambda\n" +
-				" * are parameters which define the local region. For inner functions, it can be assumed that all pixel values passed\n" +
-				" * in have a region contained entirely inside the region.\n" +
-				" *\n" +
-				" * <ol>\n" +
-				" *     <li>rectangle-center: filter that's applied to a local rectangular region centered on a pixel</li>\n" +
-				" * </ol>\n" +
+				"/// Image filters which have been abstracted using lambdas. In most situations the 'src' image is assumed to be\n" +
+				"/// passed in directory to the lambda, along with any other input parameters. What's given to the lambda\n" +
+				"/// are parameters which define the local region. For inner functions, it can be assumed that all pixel values passed\n" +
+				"/// in have a region contained entirely inside the region.\n" +
+				"///\n" +
+				"/// 1. rectangle-center: filter that's applied to a local rectangular region centered on a pixel\n" +
 				generateDocString("Peter Abeles") +
 				"public class " + className + " {\n\n");
 	}
