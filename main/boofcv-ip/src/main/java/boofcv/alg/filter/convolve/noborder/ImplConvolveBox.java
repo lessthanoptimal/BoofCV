@@ -28,15 +28,11 @@ import org.ddogleg.struct.DogArray_I32;
 
 import javax.annotation.Generated;
 
-/**
- * Convolves a box filter across an image. A box filter is equivalent to convolving a kernel with all 1's.
- * Pixels outside the image are zero. Each function also has a version for a range of rows, which
- * {@link ImplConvolveBox_MT} calls on each block.
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplConvolveBox</p>
- *
- * @author Peter Abeles
- */
+/// Convolves a box filter across an image. A box filter is equivalent to convolving a kernel with all 1's.
+/// Pixels outside the image are zero. Each function also has a version for a range of rows, which
+/// [ImplConvolveBox_MT] calls on each block.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImplConvolveBox
 @Generated("boofcv.alg.filter.convolve.noborder.GenerateImplConvolveBox")
 @SuppressWarnings({"ForLoopReplaceableByForEach", "Duplicates"})
 public class ImplConvolveBox {

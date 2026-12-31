@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -26,20 +26,14 @@ import javax.annotation.Generated;
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 //CONCURRENT_INLINE import boofcv.alg.filter.misc.ImageLambdaFilters.*;
 
-/**
- * Image filters which have been abstracted using lambdas. In most situations the 'src' image is assumed to be
- * passed in directory to the lambda, along with any other input parameters. What's given to the lambda
- * are parameters which define the local region. For inner functions, it can be assumed that all pixel values passed
- * in have a region contained entirely inside the region.
- *
- * <ol>
- *     <li>rectangle-center: filter that's applied to a local rectangular region centered on a pixel</li>
- * </ol>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImageLambdaFilters</p>
- *
- * @author Peter Abeles
- */
+/// Image filters which have been abstracted using lambdas. In most situations the 'src' image is assumed to be
+/// passed in directory to the lambda, along with any other input parameters. What's given to the lambda
+/// are parameters which define the local region. For inner functions, it can be assumed that all pixel values passed
+/// in have a region contained entirely inside the region.
+///
+/// 1. rectangle-center: filter that's applied to a local rectangular region centered on a pixel
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImageLambdaFilters
 @Generated("boofcv.alg.filter.misc.GenerateImageLambdaFilters")
 public class ImageLambdaFilters {
 

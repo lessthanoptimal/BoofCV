@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -26,24 +26,20 @@ import lombok.Setter;
 
 import javax.annotation.Generated;
 
-/**
- * <p>Given an estimate of image noise sigma, adaptive applies a mean filter dependent on local image statistics in
- * order to preserve edges, see [1]. This implementation uses multiple images to store intermediate results
- * to fully utilize efficient implementations of mean filters.</p>
- *
- * <pre>f(x,y) = g(x,y) - (noise)/(local noise)*[ g(x,y) - mean(x,y) ]</pre>
- *
- * Where noise is the estimated variance of pixel "noise", "local noise" is the local variance inside the region, mean
- * is the mean of the local region at (x,y). If the ratio is more than one it is set to one.
- *
- * <ol>
- *      <li> Rafael C. Gonzalez and Richard E. Woods, "Digital Image Processing" 4nd Ed. 2018.</li>
- * </ol>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateAdaptiveMeanFilter</p>
- *
- * @author Peter Abeles
- */
+/// Given an estimate of image noise sigma, adaptive applies a mean filter dependent on local image statistics in
+/// order to preserve edges, see [1]. This implementation uses multiple images to store intermediate results
+/// to fully utilize efficient implementations of mean filters.
+///
+/// ```
+/// f(x,y) = g(x,y) - (noise)/(local noise)*[ g(x,y) - mean(x,y) ]
+/// ```
+///
+/// Where noise is the estimated variance of pixel "noise", "local noise" is the local variance inside the region, mean
+/// is the mean of the local region at (x,y). If the ratio is more than one it is set to one.
+///
+/// 1. Rafael C. Gonzalez and Richard E. Woods, "Digital Image Processing" 4nd Ed. 2018.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateAdaptiveMeanFilter
 @Generated("boofcv.alg.filter.blur.GenerateAdaptiveMeanFilter")
 public class AdaptiveMeanFilter {
 	// Note: This could be made to run WAY faster by using a histogram,

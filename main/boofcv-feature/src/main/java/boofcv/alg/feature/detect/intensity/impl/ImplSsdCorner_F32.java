@@ -27,16 +27,9 @@ import java.util.Arrays;
 
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
-/**
- * <p>
- * Implementation of {@link ImplSsdCornerBase} for {@link GrayF32}.
- * </p>
- * 
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplSsdCorner</p>
- *
- * @author Peter Abeles
- */
+/// Implementation of [ImplSsdCornerBase] for [GrayF32].
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImplSsdCorner
 @Generated("boofcv.alg.feature.detect.intensity.impl.GenerateImplSsdCorner")
 public class ImplSsdCorner_F32 extends ImplSsdCornerBox<GrayF32,GrayF32> {
 

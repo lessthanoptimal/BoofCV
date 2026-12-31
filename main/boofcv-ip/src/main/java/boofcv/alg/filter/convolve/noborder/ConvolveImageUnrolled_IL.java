@@ -25,14 +25,9 @@ import javax.annotation.Generated;
 //CONCURRENT_CLASS_NAME ConvolveImageUnrolled_IL_MT
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
-/**
- * <p>
- * Unrolls convolution kernels for interleaved images with two, three, or four bands.
- * </p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateConvolvedUnrolled_IL</p>
- *
- */
+/// Unrolls convolution kernels for interleaved images with two, three, or four bands.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateConvolvedUnrolled_IL
 @Generated("boofcv.alg.filter.convolve.noborder.GenerateConvolvedUnrolled_IL")
 @SuppressWarnings({"ForLoopReplaceableByForEach","Duplicates"})
 public class ConvolveImageUnrolled_IL {

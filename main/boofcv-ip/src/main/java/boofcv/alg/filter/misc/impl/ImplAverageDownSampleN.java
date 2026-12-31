@@ -25,13 +25,9 @@ import javax.annotation.Generated;
 
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
-/**
- * <p>Implementation of {@link AverageDownSampleOps} specialized for square regions of width N.</p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplAverageDownSampleN</p>
- *
- * @author Peter Abeles
- */
+/// Implementation of [AverageDownSampleOps] specialized for square regions of width N.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImplAverageDownSampleN
 @Generated("boofcv.alg.filter.misc.impl.GenerateImplAverageDownSampleN")
 public class ImplAverageDownSampleN {
 	public static void down( GrayU8 input , int sampleWidth , GrayI8 output ) {

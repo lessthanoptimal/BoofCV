@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -19,29 +19,19 @@
 package boofcv.alg.filter.blur.impl;
 
 import boofcv.misc.BoofMiscOps;
-import boofcv.struct.image.GrayF32;
-import boofcv.struct.image.GrayI;
+import boofcv.struct.image.*;
 import org.ddogleg.sorting.QuickSelect;
-import org.ddogleg.struct.DogArray_F32;
-import org.ddogleg.struct.DogArray_I32;
+import org.ddogleg.struct.*;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Generated;
 
-/**
- * <p>
- * Median filter which process only the image edges and uses quick select find the median.
- * </p>
- *
- * <p>
- * radius: size of the filter's box.<br>
- * storage:  Used to store local values. If null an array will be declared.
- * </p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplMedianSortEdgeNaive</p>
- *
- * @author Peter Abeles
- */
+/// Median filter which process only the image edges and uses quick select find the median.
+///
+/// - radius: size of the filter's box.
+/// - storage: Used to store local values. If null an array will be declared.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImplMedianSortEdgeNaive
 @Generated("boofcv.alg.filter.blur.impl.GenerateImplMedianSortEdgeNaive")
 public class ImplMedianSortEdgeNaive {
 
@@ -272,4 +262,6 @@ public class ImplMedianSortEdgeNaive {
 			}
 		}
 	}
+
+
 }

@@ -31,21 +31,13 @@ import java.util.Arrays;
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
 
-/**
- * <p>
- * Standard algorithms with no fancy optimization for convolving 1D and 2D kernels across an image.
- * </p>
- *
- * <p>
- * Explanation of <pre>divisorInv = Math.nextUp(1.0/divisor)</pre>: Multiplication by a float is faster
- * than integer division. However, 1.0/divisor is rounded down 49*(1.0/49) = 0.99999, which truncates
- * to 0 instead of 1. Rounding the reciprocal up makes every product at least the exact quotient.
- * </p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateConvolveImageStandard_SB</p>
- *
- * @author Peter Abeles
- */
+/// Standard algorithms with no fancy optimization for convolving 1D and 2D kernels across an image.
+///
+/// Explanation of `divisorInv = Math.nextUp(1.0/divisor)`: Multiplication by a float is faster
+/// than integer division. However, 1.0/divisor is rounded down 49*(1.0/49) = 0.99999, which truncates
+/// to 0 instead of 1. Rounding the reciprocal up makes every product at least the exact quotient.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateConvolveImageStandard_SB
 @Generated("boofcv.alg.filter.convolve.noborder.GenerateConvolveImageStandard_SB")
 @SuppressWarnings({"ForLoopReplaceableByForEach","Duplicates"})
 public class ConvolveImageStandard_SB {

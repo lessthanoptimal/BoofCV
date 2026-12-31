@@ -26,11 +26,9 @@ import boofcv.alg.misc.impl.ImplImageStatistics;
 import boofcv.alg.misc.impl.ImplImageStatistics_MT;
 import boofcv.concurrency.BoofConcurrency;
 
-/**
- * Computes statistical properties of pixels inside an image.
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImageStatistics</p>
- */
+/// Computes statistical properties of pixels inside an image.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImageStatistics
 @Generated("boofcv.alg.misc.GenerateImageStatistics")
 public class ImageStatistics {
 

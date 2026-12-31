@@ -26,13 +26,9 @@ import boofcv.struct.ConfigLength;
 
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
-/**
- * <p>Operations for thresholding images and converting them into a binary image.</p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplThresholdImageOps</p>
- *
- * @author Peter Abeles
- */
+/// Operations for thresholding images and converting them into a binary image.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImplThresholdImageOps
 @Generated("boofcv.alg.filter.binary.impl.GenerateImplThresholdImageOps")
 @SuppressWarnings("Duplicates")
 public class ImplThresholdImageOps {
