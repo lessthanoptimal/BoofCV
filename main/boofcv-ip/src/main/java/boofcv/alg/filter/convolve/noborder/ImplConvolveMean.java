@@ -18,6 +18,7 @@
 
 package boofcv.alg.filter.convolve.noborder;
 
+import boofcv.BoofDefaults;
 import boofcv.struct.border.ImageBorder_F32;
 import boofcv.struct.border.ImageBorder_F64;
 import boofcv.struct.border.ImageBorder_S32;
@@ -1029,7 +1030,7 @@ public class ImplConvolveMean {
 	}
 
 	/// vertical() of the output rows y0 to y1. The running sums start at y0 and every
-	/// ImplConvolveBox.VERTICAL_RESTART rows, see ImplConvolveBox.restartRow()
+	/// BoofDefaults.VERTICAL_RESTART rows, see ImplConvolveBox.restartRow()
 	public static void vertical( GrayF32 input, GrayF32 output, int offset, int length,
 								 @Nullable ImageBorder_F32 border, int y0, int y1, DogArray<DogArray_F32> rows ) {
 		final int width = input.width, height = input.height;
@@ -1099,7 +1100,7 @@ public class ImplConvolveMean {
 		if (inner0 >= inner1)
 			return;
 		declareRows(rows, length, input.width);
-		final int restart = ImplConvolveBox.VERTICAL_RESTART;
+		final int restart = BoofDefaults.VERTICAL_RESTART;
 		for (int start = inner0; start < inner1; ) {
 			// next multiple of 'restart' rows after the first inner row
 			int end = offset + ((start - offset)/restart + 1)*restart;
@@ -1320,7 +1321,7 @@ public class ImplConvolveMean {
 	}
 
 	/// vertical() of the output rows y0 to y1. The running sums start at y0 and every
-	/// ImplConvolveBox.VERTICAL_RESTART rows, see ImplConvolveBox.restartRow()
+	/// BoofDefaults.VERTICAL_RESTART rows, see ImplConvolveBox.restartRow()
 	public static void vertical( GrayF64 input, GrayF64 output, int offset, int length,
 								 @Nullable ImageBorder_F64 border, int y0, int y1, DogArray<DogArray_F64> rows ) {
 		final int width = input.width, height = input.height;
@@ -1390,7 +1391,7 @@ public class ImplConvolveMean {
 		if (inner0 >= inner1)
 			return;
 		declareRows(rows, length, input.width);
-		final int restart = ImplConvolveBox.VERTICAL_RESTART;
+		final int restart = BoofDefaults.VERTICAL_RESTART;
 		for (int start = inner0; start < inner1; ) {
 			// next multiple of 'restart' rows after the first inner row
 			int end = offset + ((start - offset)/restart + 1)*restart;

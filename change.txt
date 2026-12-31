@@ -35,6 +35,8 @@ Version : 1.7.0
   * histogramScaled() with GrayF32 and GrayF64 now uses all the bins. A range of 0 to 1 only used the first half
 - HistogramStatistics
   * Fixed integer overflow in mean(). Caused GThresholdImageOps.computeLi() to crash with large images
+- Unweighted Harris and Shi-Tomasi with GrayF32 derivatives
+  * Results no longer depend on the number of threads
 - BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
 
 ---------------------

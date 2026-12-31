@@ -51,7 +51,8 @@ public class GenerateImplConvolveBox extends CodeGeneratorBase {
 
 	public void printPreamble() {
 		autoSelectName();
-		out.print("import boofcv.struct.image.*;\n" +
+		out.print("import boofcv.BoofDefaults;\n" +
+				"import boofcv.struct.image.*;\n" +
 				"import org.ddogleg.struct.DogArray;\n" +
 				"import org.ddogleg.struct.DogArray_F32;\n" +
 				"import org.ddogleg.struct.DogArray_F64;\n" +
@@ -67,14 +68,9 @@ public class GenerateImplConvolveBox extends CodeGeneratorBase {
 				generateDocString("Peter Abeles") +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\", \"Duplicates\"})\n" +
 				"public class " + className + " {\n\n" +
-				"\t/// Floating point running sums along y start over every VERTICAL_RESTART rows, so the results don't depend\n" +
-				"\t/// on how rows are split between threads. Fewer rows bound the error of the running sums more tightly but\n" +
-				"\t/// recompute more sums. ImplConvolveMean uses it and the functions below too\n" +
-				"\tpublic static int VERTICAL_RESTART = 64;\n" +
-				"\n" +
 				"\t/// Number of blocks of VERTICAL_RESTART inner rows for a kernel 'length' rows long\n" +
 				"\tpublic static int restartBlocks( int height, int length ) {\n" +
-				"\t\treturn Math.max(1, (height - length + VERTICAL_RESTART)/VERTICAL_RESTART);\n" +
+				"\t\treturn Math.max(1, (height - length + BoofDefaults.VERTICAL_RESTART)/BoofDefaults.VERTICAL_RESTART);\n" +
 				"\t}\n" +
 				"\n" +
 				"\t/// First output row of the block, for a kernel that starts 'offset' rows before the output row. Block 0\n" +
@@ -84,7 +80,7 @@ public class GenerateImplConvolveBox extends CodeGeneratorBase {
 				"\t\t\treturn 0;\n" +
 				"\t\tif (block >= blocks)\n" +
 				"\t\t\treturn height;\n" +
-				"\t\treturn offset + block*VERTICAL_RESTART;\n" +
+				"\t\treturn offset + block*BoofDefaults.VERTICAL_RESTART;\n" +
 				"\t}\n\n");
 	}
 
@@ -262,7 +258,7 @@ public class GenerateImplConvolveBox extends CodeGeneratorBase {
 		else
 			out.print("\t\tfor (int start = inner0; start < inner1; ) {\n" +
 					"\t\t\t// next multiple of VERTICAL_RESTART rows after the first inner row\n" +
-					"\t\t\tint end = radius + ((start - radius)/VERTICAL_RESTART + 1)*VERTICAL_RESTART;\n" +
+					"\t\t\tint end = radius + ((start - radius)/BoofDefaults.VERTICAL_RESTART + 1)*BoofDefaults.VERTICAL_RESTART;\n" +
 					"\t\t\tend = Math.min(end, inner1);\n" +
 					"\t\t\tverticalInner(input, output, radius, start, end, rows);\n" +
 					"\t\t\tstart = end;\n" +

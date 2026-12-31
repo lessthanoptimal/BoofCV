@@ -18,10 +18,12 @@
 
 package boofcv.alg.feature.detect.intensity.impl;
 
+import boofcv.BoofDefaults;
 import boofcv.struct.image.GrayF32;
 import pabeles.concurrency.GrowArray;
 
 import javax.annotation.Generated;
+import java.util.Arrays;
 
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
@@ -29,26 +31,26 @@ import javax.annotation.Generated;
  * <p>
  * Implementation of {@link ImplSsdCornerBase} for {@link GrayF32}.
  * </p>
- *
+ * 
  *
  * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplSsdCorner</p>
  *
  * @author Peter Abeles
  */
 @Generated("boofcv.alg.feature.detect.intensity.impl.GenerateImplSsdCorner")
-public class ImplSsdCorner_F32 extends ImplSsdCornerBox<GrayF32, GrayF32> {
+public class ImplSsdCorner_F32 extends ImplSsdCornerBox<GrayF32,GrayF32> {
 
 	private GrowArray<WorkSpace> workspaces = new GrowArray<>(() -> new WorkSpace(0));
 	private CornerIntensity_F32 intensity;
 
-	public ImplSsdCorner_F32( int windowRadius, CornerIntensity_F32 intensity ) {
+	public ImplSsdCorner_F32(int windowRadius, CornerIntensity_F32 intensity) {
 		super(windowRadius, GrayF32.class, GrayF32.class);
 		this.intensity = intensity;
 	}
 
 	@Override
-	protected void setImageShape( int imageWidth, int imageHeight ) {
-		super.setImageShape(imageWidth, imageHeight);
+	protected void setImageShape(int imageWidth, int imageHeight) {
+		super.setImageShape(imageWidth,imageHeight);
 		workspaces = new GrowArray<>(() -> new WorkSpace(imageWidth));
 	}
 
@@ -125,53 +127,54 @@ public class ImplSsdCorner_F32 extends ImplSsdCornerBox<GrayF32, GrayF32> {
 		//CONCURRENT_ABOVE });
 	}
 
-	/**
-	 * Compute the derivative sum along the y-axis while taking advantage of duplicate
-	 * calculations for each window and avoiding cache misses. Then compute the eigen values
-	 */
 	@Override
 	protected void vertical( GrayF32 intensity ) {
-		float[] hXX = horizXX.data;
-		float[] hXY = horizXY.data;
-		float[] hYY = horizYY.data;
-		final float[] inten = intensity.data;
-
-		final int imgHeight = horizXX.getHeight();
-		final int imgWidth = horizXX.getWidth();
-
-		final int kernelWidth = radius*2 + 1;
-
-		final int startX = radius;
-		final int endX = imgWidth - radius;
-
-		final int backStep = kernelWidth*imgWidth;
+		final int end = horizXX.getHeight() - radius;
 
 		WorkSpace work = workspaces.grow(); //CONCURRENT_REMOVE_LINE
-		//CONCURRENT_BELOW BoofConcurrency.loopBlocks(radius,imgHeight-radius,workspaces,(work,y0,y1)->{
-		int y0 = radius, y1 = imgHeight - radius;
+		// Running sums start over at the same rows for any number of threads
+		final int restart = BoofDefaults.VERTICAL_RESTART;
+		//CONCURRENT_BELOW BoofConcurrency.loopFor(radius, end, restart, workspaces, ( work, y0 ) -> {
+		for (int y0 = radius; y0 < end; y0 += restart) {
+			vertical(work, intensity, y0, Math.min(end, y0 + restart));
+		}
+		//CONCURRENT_ABOVE });
+	}
+
+	/**
+	 * Compute the derivative sum along the y-axis while taking advantage of duplicate
+	 * calculations for each window and avoiding cache misses. Then compute the eigen values.
+	 * Only output rows y0 to y1 are computed.
+	 */
+	private void vertical( WorkSpace work, GrayF32 intensity, int y0, int y1 ) {
+		final float[] hXX = horizXX.data;
+		final float[] hXY = horizXY.data;
+		final float[] hYY = horizYY.data;
+		final float[] inten = intensity.data;
+
+		final int imgWidth = horizXX.getWidth();
+		final int startX = radius;
+		final int endX = imgWidth - radius;
+		final int backStep = (radius*2 + 1)*imgWidth;
+
 		final float[] tempXX = work.xx;
 		final float[] tempXY = work.yy;
 		final float[] tempYY = work.zz;
-		for (int x = startX; x < endX; x++) {
-			// defines the A matrix, from which the eigenvalues are computed
-			int srcIndex = x + (y0 - radius)*imgWidth;
-			int destIndex = imgWidth*y0 + x;
-			float totalXX = 0, totalXY = 0, totalYY = 0;
-
-			int indexEnd = srcIndex + imgWidth*kernelWidth;
-			for (; srcIndex < indexEnd; srcIndex += imgWidth) {
-				totalXX += hXX[srcIndex];
-				totalXY += hXY[srcIndex];
-				totalYY += hYY[srcIndex];
+		Arrays.fill(tempXX, 0);
+		Arrays.fill(tempXY, 0);
+		Arrays.fill(tempYY, 0);
+		for (int y = y0 - radius; y <= y0 + radius; y++) {
+			int srcIndex = y*imgWidth + startX;
+			for (int x = startX; x < endX; x++, srcIndex++) {
+				tempXX[x] += hXX[srcIndex];
+				tempXY[x] += hXY[srcIndex];
+				tempYY[x] += hYY[srcIndex];
 			}
+		}
 
-			tempXX[x] = totalXX;
-			tempXY[x] = totalXY;
-			tempYY[x] = totalYY;
-
-			// compute the eigen values
-			inten[destIndex] = this.intensity.compute(totalXX, totalXY, totalYY);
-			destIndex += imgWidth;
+		// defines the A matrix, from which the eigenvalues are computed
+		for (int x = startX; x < endX; x++) {
+			inten[y0*imgWidth + x] = this.intensity.compute(tempXX[x], tempXY[x], tempYY[x]);
 		}
 
 		// change the order it is processed in to reduce cache misses
@@ -190,7 +193,6 @@ public class ImplSsdCorner_F32 extends ImplSsdCornerBox<GrayF32, GrayF32> {
 				inten[destIndex] = this.intensity.compute(totalXX, totalXY, totalYY);
 			}
 		}
-		//CONCURRENT_INLINE });
 	}
 
 	@Override public float thresholdScaleByDerivative( int divisor ) {

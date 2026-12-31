@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -42,4 +42,8 @@ public class BoofDefaults {
 
 	// Use extended borders when computing image derivatives 
 	public static BorderType DERIV_BORDER_TYPE = BorderType.EXTENDED;
+
+	/// Floating point running sums along y start over every VERTICAL_RESTART rows. This limits round off error and
+	/// makes the results independent of how rows are split between threads.
+	public static int VERTICAL_RESTART = 64;
 }

@@ -18,6 +18,7 @@
 
 package boofcv.alg.filter.convolve.noborder;
 
+import boofcv.BoofDefaults;
 import boofcv.struct.image.*;
 import org.ddogleg.struct.DogArray;
 import org.ddogleg.struct.DogArray_F32;
@@ -40,14 +41,9 @@ import javax.annotation.Generated;
 @SuppressWarnings({"ForLoopReplaceableByForEach", "Duplicates"})
 public class ImplConvolveBox {
 
-	/// Floating point running sums along y start over every VERTICAL_RESTART rows, so the results don't depend
-	/// on how rows are split between threads. Fewer rows bound the error of the running sums more tightly but
-	/// recompute more sums. ImplConvolveMean uses it and the functions below too
-	public static int VERTICAL_RESTART = 64;
-
 	/// Number of blocks of VERTICAL_RESTART inner rows for a kernel 'length' rows long
 	public static int restartBlocks( int height, int length ) {
-		return Math.max(1, (height - length + VERTICAL_RESTART)/VERTICAL_RESTART);
+		return Math.max(1, (height - length + BoofDefaults.VERTICAL_RESTART)/BoofDefaults.VERTICAL_RESTART);
 	}
 
 	/// First output row of the block, for a kernel that starts 'offset' rows before the output row. Block 0
@@ -57,7 +53,7 @@ public class ImplConvolveBox {
 			return 0;
 		if (block >= blocks)
 			return height;
-		return offset + block*VERTICAL_RESTART;
+		return offset + block*BoofDefaults.VERTICAL_RESTART;
 	}
 
 	/// Box sum along x. Pixels outside the image are zero
@@ -821,7 +817,7 @@ public class ImplConvolveBox {
 		final int inner0 = Math.max(y0, radius), inner1 = Math.min(y1, height - radius);
 		for (int start = inner0; start < inner1; ) {
 			// next multiple of VERTICAL_RESTART rows after the first inner row
-			int end = radius + ((start - radius)/VERTICAL_RESTART + 1)*VERTICAL_RESTART;
+			int end = radius + ((start - radius)/BoofDefaults.VERTICAL_RESTART + 1)*BoofDefaults.VERTICAL_RESTART;
 			end = Math.min(end, inner1);
 			verticalInner(input, output, radius, start, end, rows);
 			start = end;
@@ -966,7 +962,7 @@ public class ImplConvolveBox {
 		final int inner0 = Math.max(y0, radius), inner1 = Math.min(y1, height - radius);
 		for (int start = inner0; start < inner1; ) {
 			// next multiple of VERTICAL_RESTART rows after the first inner row
-			int end = radius + ((start - radius)/VERTICAL_RESTART + 1)*VERTICAL_RESTART;
+			int end = radius + ((start - radius)/BoofDefaults.VERTICAL_RESTART + 1)*BoofDefaults.VERTICAL_RESTART;
 			end = Math.min(end, inner1);
 			verticalInner(input, output, radius, start, end, rows);
 			start = end;
