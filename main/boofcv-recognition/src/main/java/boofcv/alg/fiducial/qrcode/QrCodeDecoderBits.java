@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -26,6 +26,8 @@ import org.ddogleg.util.VerboseUtils;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.PrintStream;
+import java.nio.charset.Charset;
+import java.nio.charset.UnsupportedCharsetException;
 import java.util.Objects;
 import java.util.Set;
 
@@ -47,7 +49,7 @@ public class QrCodeDecoderBits implements VerbosePrint {
 	DogArray_I8 ecc = new DogArray_I8();
 
 	// Specified ECI encoding
-	@Nullable String encodingEci;
+	@Nullable Charset encodingEci;
 
 	final QrCodeCodecBitsUtils utils;
 
@@ -361,7 +363,12 @@ public class QrCodeDecoderBits implements VerbosePrint {
 			bitLocation += 8;
 		}
 
-		encodingEci = getEciCharacterSet(assignmentValue);
+		try {
+			encodingEci = getEciCharacterSet(assignmentValue);
+		} catch (UnsupportedCharsetException e) {
+			utils.failureCause = QrCode.Failure.STRING_ENCODING_UNAVAILABLE;
+			return -1;
+		}
 
 		return bitLocation;
 	}

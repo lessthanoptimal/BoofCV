@@ -22,6 +22,7 @@ import boofcv.testing.BoofStandardJUnit;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.nio.charset.UnsupportedCharsetException;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -107,11 +108,51 @@ public class TestEciEncoding extends BoofStandardJUnit {
 		assertFalse(EciEncoding.isClippedUTF8(new byte[0]));
 	}
 
-	private static void checkUTF8( boolean expected, int... values ) {
-		byte[] message = new byte[values.length];
-		for (int i = 0; i < values.length; i++) {
-			message[i] = (byte)values[i];
+	/// Decodes bytes with a known value, so that a wrong character set or byte order is caught
+	@Test void getEciCharacterSet() {
+		checkCharacterSet(3, "é", 0xE9);
+		checkCharacterSet(20, "木", 0x96, 0xD8);
+		checkCharacterSet(25, "木", 0x67, 0x28);
+		checkCharacterSet(26, "木", 0xE6, 0x9C, 0xA8);
+		checkCharacterSet(29, "木", 0xC4, 0xBE);
+		checkCharacterSet(31, "木", 0xC4, 0xBE);
+		// Four byte characters are in GB 18030 but not GBK
+		checkCharacterSet(32, "😀", 0x94, 0x39, 0xFC, 0x36);
+		checkCharacterSet(33, "木", 0x28, 0x67);
+		checkCharacterSet(34, "木", 0x00, 0x00, 0x67, 0x28);
+		checkCharacterSet(35, "木", 0x28, 0x67, 0x00, 0x00);
+	}
+
+	@Test void getEciCharacterSet_unknown() {
+		for (int designator : new int[]{-1, 14, 19, 36, 899}) {
+			assertThrows(IllegalArgumentException.class, () -> EciEncoding.getEciCharacterSet(designator));
 		}
-		assertEquals(expected, EciEncoding.isValidUTF8(message), () -> Arrays.toString(values));
+	}
+
+	/// Every designator has a valid name. These two are the only ones Java doesn't support
+	@Test void getEciCharacterSet_unsupported() {
+		for (int designator = 0; designator <= 35; designator++) {
+			int _designator = designator;
+			if (designator == 12 || designator == 16)
+				assertThrows(UnsupportedCharsetException.class, () -> EciEncoding.getEciCharacterSet(_designator));
+			else if (designator != 14 && designator != 19)
+				assertNotNull(EciEncoding.getEciCharacterSet(designator));
+		}
+	}
+
+	private static void checkCharacterSet( int designator, String expected, int... values ) {
+		assertEquals(expected, new String(toBytes(values), EciEncoding.getEciCharacterSet(designator)), () -> "ECI " + designator);
+	}
+
+	private static void checkUTF8( boolean expected, int... values ) {
+		assertEquals(expected, EciEncoding.isValidUTF8(toBytes(values)), () -> Arrays.toString(values));
+	}
+
+	private static byte[] toBytes( int... values ) {
+		var bytes = new byte[values.length];
+		for (int i = 0; i < values.length; i++) {
+			bytes[i] = (byte)values[i];
+		}
+		return bytes;
 	}
 }
