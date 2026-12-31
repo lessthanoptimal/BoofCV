@@ -56,6 +56,7 @@ public class GenerateImplConvolveMean extends CodeGeneratorBase {
 	public void printPreamble() {
 		autoSelectName();
 		out.print("""
+				import boofcv.BoofDefaults;
 				import boofcv.struct.border.ImageBorder_F32;
 				import boofcv.struct.border.ImageBorder_F64;
 				import boofcv.struct.border.ImageBorder_S32;
@@ -405,7 +406,7 @@ public class GenerateImplConvolveMean extends CodeGeneratorBase {
 				"""));
 		out.print(apply(floats ? """
 					/// vertical() of the output rows y0 to y1. The running sums start at y0 and every
-					/// ImplConvolveBox.VERTICAL_RESTART rows, see ImplConvolveBox.restartRow()
+					/// BoofDefaults.VERTICAL_RESTART rows, see ImplConvolveBox.restartRow()
 				""" : """
 					/// vertical() of the output rows y0 to y1. The running sums start at the block's first inner row
 				"""));
@@ -491,7 +492,7 @@ public class GenerateImplConvolveMean extends CodeGeneratorBase {
 				"""));
 		if (floats)
 			out.print("""
-							final int restart = ImplConvolveBox.VERTICAL_RESTART;
+							final int restart = BoofDefaults.VERTICAL_RESTART;
 							for (int start = inner0; start < inner1; ) {
 								// next multiple of 'restart' rows after the first inner row
 								int end = offset + ((start - offset)/restart + 1)*restart;

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -25,7 +25,6 @@ import boofcv.core.image.GeneralizedImageOps;
 import boofcv.struct.image.GrayF32;
 import boofcv.struct.image.ImageGray;
 import boofcv.testing.BoofStandardJUnit;
-import org.ejml.UtilEjml;
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;
@@ -40,10 +39,9 @@ public abstract class CompareCornerIntensity<D extends ImageGray<D>> extends Boo
 	protected GradientCornerIntensity<D> algA, algB;
 
 	protected D derivX,derivY;
-	protected double tol = UtilEjml.TEST_F64_SQ; // not sure why it isn't exact
 
 	protected CompareCornerIntensity(Class<D> imageType ) {
-		derivX = GeneralizedImageOps.createSingleBand(imageType,50,60);
+		derivX = GeneralizedImageOps.createSingleBand(imageType,50,200);
 		derivY = derivX.createSameShape();
 
 
@@ -64,6 +62,6 @@ public abstract class CompareCornerIntensity<D extends ImageGray<D>> extends Boo
 		algA.process(derivX,derivY, outputA);
 		algB.process(derivX,derivY, outputB);
 
-		BoofTesting.assertEqualsRelative(outputA,outputB,tol);
+		BoofTesting.assertEquals(outputA, outputB, 0.0);
 	}
 }

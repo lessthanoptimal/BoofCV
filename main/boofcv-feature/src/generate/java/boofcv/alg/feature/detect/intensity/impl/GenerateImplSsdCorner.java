@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -55,21 +55,22 @@ public class GenerateImplSsdCorner extends CodeGeneratorBase {
 		printPreamble();
 		printHorizontal();
 		printVertical();
+		printThresholdScale();
 		printWorkSpace();
 
 		out.println("}");
 	}
 
 	private void printPreamble() throws FileNotFoundException {
-		out.print("import pabeles.concurrency.GrowArray;\n");
-		out.print("import boofcv.struct.image." + typeInput + ";\n");
-
-		if (typeInput.compareTo(typeOutput) != 0)
+		if (typeInput.equals("GrayF32"))
+			out.print("import boofcv.BoofDefaults;\n");
+		out.print("import boofcv.struct.image.GrayF32;\n");
+		if (typeInput.compareTo("GrayF32") != 0)
+			out.print("import boofcv.struct.image." + typeInput + ";\n");
+		if (typeOutput.compareTo("GrayF32") != 0)
 			out.print("import boofcv.struct.image." + typeOutput + ";\n");
-		if (typeInput.compareTo("GrayF32") != 0 && typeOutput.compareTo("GrayF32") != 0) {
-			out.print("import boofcv.struct.image.GrayF32;\n");
-		}
-		out.print("import javax.annotation.Generated;\n\n");
+		out.print("import pabeles.concurrency.GrowArray;\n\n");
+		out.print("import javax.annotation.Generated;\nimport java.util.Arrays;\n\n");
 		out.print("//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n\n");
 
 		out.print("/**\n" +
@@ -182,57 +183,65 @@ public class GenerateImplSsdCorner extends CodeGeneratorBase {
 				"\t\t\tyy = new "+sumType+"[size];\n" +
 				"\t\t\tzz = new "+sumType+"[size];\n" +
 				"\t\t}\n" +
-				"\t}\n\n");
+				"\t}\n");
 	}
 
 	public void printVertical() {
+		boolean isFloat = typeInput.equals("GrayF32");
+
+		out.print("\t@Override\n" +
+				"\tprotected void vertical( GrayF32 intensity ) {\n" +
+				"\t\tfinal int end = horizXX.getHeight() - radius;\n" +
+				"\n" +
+				"\t\tWorkSpace work = workspaces.grow(); //CONCURRENT_REMOVE_LINE\n");
+		if (isFloat) {
+			out.print("\t\t// Running sums start over at the same rows for any number of threads\n" +
+					"\t\tfinal int restart = BoofDefaults.VERTICAL_RESTART;\n" +
+					"\t\t//CONCURRENT_BELOW BoofConcurrency.loopFor(radius, end, restart, workspaces, ( work, y0 ) -> {\n" +
+					"\t\tfor (int y0 = radius; y0 < end; y0 += restart) {\n" +
+					"\t\t\tvertical(work, intensity, y0, Math.min(end, y0 + restart));\n" +
+					"\t\t}\n" +
+					"\t\t//CONCURRENT_ABOVE });\n");
+		} else {
+			out.print("\t\t//CONCURRENT_BELOW BoofConcurrency.loopBlocks(radius, end, workspaces, ( work, y0, y1 ) -> vertical(work, intensity, y0, y1));\n" +
+					"\t\tvertical(work, intensity, radius, end);\n");
+		}
+		out.print("\t}\n\n");
+
 		out.print("\t/**\n" +
 				"\t * Compute the derivative sum along the y-axis while taking advantage of duplicate\n" +
-				"\t * calculations for each window and avoiding cache misses. Then compute the eigen values\n" +
+				"\t * calculations for each window and avoiding cache misses. Then compute the eigen values.\n" +
+				"\t * Only output rows y0 to y1 are computed.\n" +
 				"\t */\n" +
-				"\t@Override\n" +
-				"\tprotected void vertical( GrayF32 intensity ) {\n" +
-				"\t\t" + sumType + "[] hXX = horizXX.data;\n" +
-				"\t\t" + sumType + "[] hXY = horizXY.data;\n" +
-				"\t\t" + sumType + "[] hYY = horizYY.data;\n" +
+				"\tprivate void vertical( WorkSpace work, GrayF32 intensity, int y0, int y1 ) {\n" +
+				"\t\tfinal " + sumType + "[] hXX = horizXX.data;\n" +
+				"\t\tfinal " + sumType + "[] hXY = horizXY.data;\n" +
+				"\t\tfinal " + sumType + "[] hYY = horizYY.data;\n" +
 				"\t\tfinal float[] inten = intensity.data;\n" +
 				"\n" +
-				"\t\tfinal int imgHeight = horizXX.getHeight();\n" +
 				"\t\tfinal int imgWidth = horizXX.getWidth();\n" +
-				"\n" +
-				"\t\tfinal int kernelWidth = radius*2 + 1;\n" +
-				"\n" +
 				"\t\tfinal int startX = radius;\n" +
 				"\t\tfinal int endX = imgWidth - radius;\n" +
+				"\t\tfinal int backStep = (radius*2 + 1)*imgWidth;\n" +
 				"\n" +
-				"\t\tfinal int backStep = kernelWidth*imgWidth;\n" +
-				"\n" +
-				"\t\tWorkSpace work = workspaces.grow(); //CONCURRENT_REMOVE_LINE\n" +
-				"\t\t//CONCURRENT_BELOW BoofConcurrency.loopBlocks(radius,imgHeight-radius,workspaces,(work,y0,y1)->{\n" +
-				"\t\tint y0 = radius, y1 = imgHeight - radius;\n" +
 				"\t\tfinal " + dataOutput + "[] tempXX = work.xx;\n" +
 				"\t\tfinal " + dataOutput + "[] tempXY = work.yy;\n" +
 				"\t\tfinal " + dataOutput + "[] tempYY = work.zz;\n" +
-				"\t\tfor (int x = startX; x < endX; x++) {\n" +
-				"\t\t\t// defines the A matrix, from which the eigenvalues are computed\n" +
-				"\t\t\tint srcIndex = x + (y0 - radius)*imgWidth;\n" +
-				"\t\t\tint destIndex = imgWidth*y0 + x;\n" +
-				"\t\t\t" + sumType + " totalXX = 0, totalXY = 0, totalYY = 0;\n" +
-				"\n" +
-				"\t\t\tint indexEnd = srcIndex + imgWidth*kernelWidth;\n" +
-				"\t\t\tfor (; srcIndex < indexEnd; srcIndex += imgWidth) {\n" +
-				"\t\t\t\ttotalXX += hXX[srcIndex];\n" +
-				"\t\t\t\ttotalXY += hXY[srcIndex];\n" +
-				"\t\t\t\ttotalYY += hYY[srcIndex];\n" +
+				"\t\tArrays.fill(tempXX, 0);\n" +
+				"\t\tArrays.fill(tempXY, 0);\n" +
+				"\t\tArrays.fill(tempYY, 0);\n" +
+				"\t\tfor (int y = y0 - radius; y <= y0 + radius; y++) {\n" +
+				"\t\t\tint srcIndex = y*imgWidth + startX;\n" +
+				"\t\t\tfor (int x = startX; x < endX; x++, srcIndex++) {\n" +
+				"\t\t\t\ttempXX[x] += hXX[srcIndex];\n" +
+				"\t\t\t\ttempXY[x] += hXY[srcIndex];\n" +
+				"\t\t\t\ttempYY[x] += hYY[srcIndex];\n" +
 				"\t\t\t}\n" +
+				"\t\t}\n" +
 				"\n" +
-				"\t\t\ttempXX[x] = totalXX;\n" +
-				"\t\t\ttempXY[x] = totalXY;\n" +
-				"\t\t\ttempYY[x] = totalYY;\n" +
-				"\n" +
-				"\t\t\t// compute the eigen values\n" +
-				"\t\t\tinten[destIndex] = this.intensity.compute(totalXX, totalXY, totalYY);\n" +
-				"\t\t\tdestIndex += imgWidth;\n" +
+				"\t\t// defines the A matrix, from which the eigenvalues are computed\n" +
+				"\t\tfor (int x = startX; x < endX; x++) {\n" +
+				"\t\t\tinten[y0*imgWidth + x] = this.intensity.compute(tempXX[x], tempXY[x], tempYY[x]);\n" +
 				"\t\t}\n" +
 				"\n" +
 				"\t\t// change the order it is processed in to reduce cache misses\n" +
@@ -251,7 +260,14 @@ public class GenerateImplSsdCorner extends CodeGeneratorBase {
 				"\t\t\t\tinten[destIndex] = this.intensity.compute(totalXX, totalXY, totalYY);\n" +
 				"\t\t\t}\n" +
 				"\t\t}\n" +
-				"\t\t//CONCURRENT_INLINE });\n" +
+				"\t}\n");
+	}
+
+	private void printThresholdScale() {
+		String scale = typeInput.equals("GrayF32") ? "1.0f" : "divisor*divisor";
+		out.print("\n" +
+				"\t@Override public float thresholdScaleByDerivative( int divisor ) {\n" +
+				"\t\treturn " + scale + ";\n" +
 				"\t}\n");
 	}
 

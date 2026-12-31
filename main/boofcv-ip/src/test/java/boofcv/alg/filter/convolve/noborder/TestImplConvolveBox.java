@@ -18,6 +18,7 @@
 
 package boofcv.alg.filter.convolve.noborder;
 
+import boofcv.BoofDefaults;
 import boofcv.BoofTesting;
 import boofcv.alg.filter.convolve.border.ConvolveJustBorder_General_SB;
 import boofcv.alg.misc.GImageMiscOps;
@@ -85,7 +86,7 @@ public class TestImplConvolveBox extends CompareEquivalentFunctions {
 
 	@Test void restartBlocks() {
 		// length - 1 rows are border, then blocks of VERTICAL_RESTART inner rows
-		int R = ImplConvolveBox.VERTICAL_RESTART;
+		int R = BoofDefaults.VERTICAL_RESTART;
 		assertEquals(1, ImplConvolveBox.restartBlocks(10, 5));
 		assertEquals(1, ImplConvolveBox.restartBlocks(4 + R, 5));
 		assertEquals(2, ImplConvolveBox.restartBlocks(5 + R, 5));
@@ -94,7 +95,7 @@ public class TestImplConvolveBox extends CompareEquivalentFunctions {
 	}
 
 	@Test void restartRow() {
-		int R = ImplConvolveBox.VERTICAL_RESTART;
+		int R = BoofDefaults.VERTICAL_RESTART;
 		int height = 4 + 3*R;
 		assertEquals(0, ImplConvolveBox.restartRow(0, 3, height, 2));
 		assertEquals(2 + R, ImplConvolveBox.restartRow(1, 3, height, 2));
