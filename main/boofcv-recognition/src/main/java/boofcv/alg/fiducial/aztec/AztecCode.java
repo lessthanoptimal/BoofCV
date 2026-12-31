@@ -244,6 +244,10 @@ public class AztecCode {
 		/// Error correction failed when decoding the message
 		MESSAGE_ECC,
 		/// Could not parse the message
-		MESSAGE_PARSE
+		MESSAGE_PARSE,
+		/// The message has an ECI which is unknown or its character set isn't supported by Java
+		UNSUPPORTED_ECI,
+		/// The message has FLG(7), which the standard says is invalid
+		INVALID_FLAG,
 	}
 }
