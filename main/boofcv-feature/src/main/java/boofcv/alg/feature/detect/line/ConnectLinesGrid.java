@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -232,8 +232,8 @@ public class ConnectLinesGrid {
 			float xx = pt1.x - pt0.x;
 			float yy = pt1.y - pt0.y;
 
-			float distX = Math.abs(cos*xx - sin*yy);
-			float distY = Math.abs(cos*yy + sin*xx);
+			float distX = Math.abs(cos*xx + sin*yy);
+			float distY = Math.abs(cos*yy - sin*xx);
 
 			if (distX >= bestDistance ||
 					distX > parallelTol || distY > tangentTol)
@@ -270,6 +270,7 @@ public class ConnectLinesGrid {
 
 		// find the two points which are closest together and save which ones those are
 		// for future reference
+		closestIndex = 0;
 		farthestIndex = 0;
 		float closest = dist[0];
 		float farthest = dist[0];
