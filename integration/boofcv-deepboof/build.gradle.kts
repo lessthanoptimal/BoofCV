@@ -33,6 +33,7 @@ dependencies {
 			exclude(group = "org.ddogleg")
 			exclude(group = "org.georegression")
 			exclude(group = "org.ejml")
+			exclude(group = "commons-io") // brings in an older version, which causes a conflict
 		}
 	}
 }
