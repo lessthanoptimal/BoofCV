@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -55,7 +55,7 @@ public class GenerateImplIntegralImageConvolve extends CodeGeneratorBase {
 				" * Compute the integral image for different types of input images.\n" +
 				" * </p>\n" +
 				" * \n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class "+className+" {\n\n");
 	}
 

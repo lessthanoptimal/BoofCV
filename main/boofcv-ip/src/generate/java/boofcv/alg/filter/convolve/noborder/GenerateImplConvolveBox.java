@@ -64,7 +64,7 @@ public class GenerateImplConvolveBox extends CodeGeneratorBase {
 				"/// Convolves a box filter across an image. A box filter is equivalent to convolving a kernel with all 1's.\n" +
 				"/// Pixels outside the image are zero. Each function also has a version for a range of rows, which\n" +
 				"/// [ImplConvolveBox_MT] calls on each block.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\", \"Duplicates\"})\n" +
 				"public class " + className + " {\n\n" +
 				"\t/// Number of blocks of VERTICAL_RESTART inner rows for a kernel 'length' rows long\n" +

@@ -175,7 +175,7 @@ public class GenerateConvolveImageMean extends CodeGeneratorBase {
 				import javax.annotation.Generated;
 
 				/// Convolves a mean filter across the image. The mean value of all the pixels are computed inside the kernel.
-				""" + generateDocString("Peter Abeles") + "public class " + className + " {\n" + """
+				""" + generateDocString() + "public class " + className + " {\n" + """
 					/// Images with fewer pixels than this are processed single threaded by vertical(), since dispatching to
 					/// threads costs more
 					public static int CONCURRENT_MIN_PIXELS_VERTICAL = 500*500;

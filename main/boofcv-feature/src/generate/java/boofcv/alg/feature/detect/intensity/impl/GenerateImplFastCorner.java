@@ -394,7 +394,7 @@ public class GenerateImplFastCorner extends CodeGeneratorBase {
 				"\n" +
 						"/// Contains logic for detecting fast corners. Pixels are sampled such that they can eliminate the most\n" +
 						"/// number of possible corners, reducing the number of samples required.\n" +
-						generateDocString("Peter Abeles") +
+						generateDocString() +
 						"public class " + className + " extends ImplFastHelper_" + imageType.getAbbreviatedType() + " {\n" +
 						"\tpublic " + className + "(" + sumType + " pixelTol) {\n" +
 						"\t\tsuper(pixelTol);\n" +

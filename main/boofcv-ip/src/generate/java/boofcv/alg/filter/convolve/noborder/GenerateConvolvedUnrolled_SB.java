@@ -147,7 +147,7 @@ public class GenerateConvolvedUnrolled_SB extends CodeGeneratorBase {
 				"/// Unrolling the image being convolved resulting in an additional 10% performance boost on a Core i7 processor,\n" +
 				"/// see commented out code below. Due to the added complexity it was decided that this performance boost was\n" +
 				"/// not worth it. By comparison, unrolling the kernel causes a performance boost between 2 and 3 times.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\",\"Duplicates\"})\n" +
 				"public class " + className + " {\n");
 	}

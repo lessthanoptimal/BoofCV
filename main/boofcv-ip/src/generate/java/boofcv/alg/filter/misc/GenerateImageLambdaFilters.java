@@ -55,7 +55,7 @@ public class GenerateImageLambdaFilters extends CodeGeneratorBase {
 				"/// in have a region contained entirely inside the region.\n" +
 				"///\n" +
 				"/// 1. rectangle-center: filter that's applied to a local rectangular region centered on a pixel\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class " + className + " {\n\n");
 	}
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -70,7 +70,7 @@ public class GenerateImplInterpolatePixelConvolution extends CodeGeneratorBase {
 				" * re-normalizing. It is assumed that the kernel will sum up to one. This is particularly\n" +
 				" * important for the unsafe_get() function which does not re-normalize.\n" +
 				" * </p>\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class "+fileName+" implements InterpolatePixelS<"+inputType.getSingleBandName()+">  {\n" +
 				"\n" +
 				"\t// used to read outside the image border\n" +

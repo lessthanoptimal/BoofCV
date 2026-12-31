@@ -61,7 +61,7 @@ public class GenerateAdaptiveMeanFilter extends CodeGeneratorBase {
 				"/// is the mean of the local region at (x,y). If the ratio is more than one it is set to one.\n" +
 				"///\n" +
 				"/// 1. Rafael C. Gonzalez and Richard E. Woods, \"Digital Image Processing\" 4nd Ed. 2018.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class AdaptiveMeanFilter {\n" +
 				"\t// Note: This could be made to run WAY faster by using a histogram,\n" +
 				"\t//       then modifying it while sliding it across the image\n" +

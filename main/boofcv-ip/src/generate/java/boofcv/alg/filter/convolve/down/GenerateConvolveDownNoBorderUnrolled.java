@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2011-2020, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -165,7 +165,7 @@ public class GenerateConvolveDownNoBorderUnrolled extends CodeGeneratorBase {
 				" * Unrolls the convolution kernel to improve runtime performance by reducing array accesses.\n" +
 				" * </p>\n" +
 				" * \n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				" */\n" +
 				"public class " + className + " {\n");
 	}

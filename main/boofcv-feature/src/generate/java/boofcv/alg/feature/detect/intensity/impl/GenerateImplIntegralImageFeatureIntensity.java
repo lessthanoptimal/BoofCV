@@ -46,7 +46,7 @@ public class GenerateImplIntegralImageFeatureIntensity extends CodeGeneratorBase
 				"//CONCURRENT_INLINE import static boofcv.alg.feature.detect.intensity.impl.ImplIntegralImageFeatureIntensity.computeHessian;\n" +
 				"\n" +
 				"/// Routines for computing the intensity of the fast hessian features in an image.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class "+className+" {\n\n");
 	}
 

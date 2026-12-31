@@ -71,7 +71,7 @@ public class GenerateBlurImageOps  extends CodeGeneratorBase {
 				"\n" +
 				"/// Catch all class for function which \"blur\" an image, typically used to \"reduce\" the amount\n" +
 				"/// of noise in the image.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings(\"Duplicates\")\n" +
 				"public class "+className+" {\n");
 	}

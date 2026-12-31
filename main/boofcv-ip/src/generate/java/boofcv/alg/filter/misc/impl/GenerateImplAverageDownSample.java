@@ -63,7 +63,7 @@ public class GenerateImplAverageDownSample extends CodeGeneratorBase {
 				"\n" +
 				"/// Overlays a rectangular grid on top of the src image and computes the average value within each cell\n" +
 				"/// which is then written into the dst image. The dst image must be smaller than or equal to the src image.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class " + className + " {\n" +
 				"\n" +
 				"\t/// Computes the border of the upper extent for the output image for regions that are entirely contained inside\n" +

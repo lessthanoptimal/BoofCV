@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -56,7 +56,7 @@ public class GenerateImplEnhanceFilter extends CodeGeneratorBase {
 				" * Filter based functions for image enhancement.\n" +
 				" * </p>\n" +
 				" *\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class ImplEnhanceFilter {\n" +
 				"\n");
 	}

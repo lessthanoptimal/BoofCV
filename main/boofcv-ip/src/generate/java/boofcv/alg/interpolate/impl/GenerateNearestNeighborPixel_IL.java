@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -77,7 +77,7 @@ public class GenerateNearestNeighborPixel_IL extends CodeGeneratorBase {
 				" * <p>\n" +
 				" * Performs nearest neighbor interpolation to extract values between pixels in an image.\n" +
 				" * </p>\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class "+className+" extends NearestNeighborPixelMB<"+image.getInterleavedName()+"> {\n" +
 				"\n" +
 				"\tprivate "+image.getSumType()+"[] pixel = new "+image.getSumType()+"[3];" +

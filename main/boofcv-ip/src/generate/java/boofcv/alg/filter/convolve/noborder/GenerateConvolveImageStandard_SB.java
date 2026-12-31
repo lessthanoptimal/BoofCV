@@ -84,7 +84,7 @@ public class GenerateConvolveImageStandard_SB extends CodeGeneratorBase {
 				"/// Explanation of `divisorInv = Math.nextUp(1.0/divisor)`: Multiplication by a float is faster\n" +
 				"/// than integer division. However, 1.0/divisor is rounded down 49*(1.0/49) = 0.99999, which truncates\n" +
 				"/// to 0 instead of 1. Rounding the reciprocal up makes every product at least the exact quotient.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\",\"Duplicates\"})\n" +
 				"public class " + className + " {\n\n");
 	}

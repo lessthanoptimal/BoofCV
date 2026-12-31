@@ -73,7 +73,7 @@ public class GenerateConvolveNormalized_JustBorder_SB extends CodeGeneratorBase 
 				"\n" +
 				"/// Convolves a 1D kernel in the horizontal or vertical direction across an image's border only, while re-normalizing the\n" +
 				"/// kernel sum to one. The kernel MUST be smaller than the image.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\",\"Duplicates\"})\n" +
 				"public class " + className + " {\n\n");
 	}

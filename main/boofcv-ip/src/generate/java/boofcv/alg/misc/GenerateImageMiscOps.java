@@ -62,7 +62,7 @@ public class GenerateImageMiscOps extends CodeGeneratorBase {
 				"import java.util.Random;\n" +
 				"\n" +
 				"/// Basic image operations which have no place better to go.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class " + className + " {\n" +
 				"\t/**\n" +
 				"\t * If the image has fewer than this elements do not run the concurrent version of the function since it could\n" +

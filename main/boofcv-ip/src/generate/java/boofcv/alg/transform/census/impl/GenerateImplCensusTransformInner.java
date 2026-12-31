@@ -49,7 +49,7 @@ public class GenerateImplCensusTransformInner extends CodeGeneratorBase {
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
 				"/// Implementations of Census transform.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings({\"NarrowingCompoundAssignment\"})\n" +
 				"public class "+className+" {\n");
 	}

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -77,7 +77,7 @@ public class GenerateImplBilinearPixel extends CodeGeneratorBase {
 				" * <p>\n" +
 				" * Implementation of {@link BilinearPixelS} for a specific image type.\n" +
 				" * </p>\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class "+className+" extends BilinearPixelS<"+image.getSingleBandName()+"> {\n" +
 				"\n" +
 				"\tpublic "+className+"() {}\n" +
