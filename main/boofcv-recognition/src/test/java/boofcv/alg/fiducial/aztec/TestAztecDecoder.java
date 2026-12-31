@@ -270,13 +270,68 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertNull(decode(new AztecDecoder(), bits));
 	}
 
-	@Test void fnc1() {
+	/// FNC1 is a group separator when it isn't at the start of the message
+	@Test void fnc1_separator() {
 		var bits = new PackedBits8();
+		appendUpper(bits, 'A');
+		appendUpper(bits, 'B');
+		appendFlag(bits, 0);
+		appendUpper(bits, 'C');
+
+		checkFormat(bits, "AB\u001dC", AztecCode.Format.UNSPECIFIED);
+	}
+
+	/// FNC1 before the first character isn't in the message, but the ones after it are
+	@Test void fnc1_gs1() {
+		var bits = new PackedBits8();
+		appendFlag(bits, 0);
 		appendUpper(bits, 'A');
 		appendFlag(bits, 0);
 		appendUpper(bits, 'B');
 
-		assertEquals("A\u001dB", decode(new AztecDecoder(), bits));
+		checkFormat(bits, "A\u001dB", AztecCode.Format.GS1);
+	}
+
+	/// An ECI isn't a character in the message
+	@Test void fnc1_gs1_eci() {
+		var bits = new PackedBits8();
+		appendFlag(bits, 2, 2, 6);
+		appendFlag(bits, 0);
+		appendBytes(bits, "\u00e9".getBytes(UTF_8));
+
+		checkFormat(bits, "\u00e9", AztecCode.Format.GS1);
+	}
+
+	/// FNC1 after a single letter or two digits isn't in the message, but the ones after it are
+	@Test void fnc1_industry() {
+		for (String prefix : new String[]{"A", "z", "09"}) {
+			var bits = new PackedBits8();
+			appendBytes(bits, prefix.getBytes(UTF_8));
+			appendFlag(bits, 0);
+			appendUpper(bits, 'B');
+			appendFlag(bits, 0);
+			appendUpper(bits, 'C');
+
+			checkFormat(bits, prefix + "B\u001dC", AztecCode.Format.INDUSTRY);
+		}
+	}
+
+	@Test void isIndustryPrefix() {
+		for (String text : new String[]{"A", "Z", "a", "z", "00", "99"}) {
+			assertTrue(AztecDecoder.isIndustryPrefix(text), text);
+		}
+		for (String text : new String[]{"", "1", "!", "\u00e9", "AB", "A1", "1A", "123"}) {
+			assertFalse(AztecDecoder.isIndustryPrefix(text), text);
+		}
+	}
+
+	private void checkFormat( PackedBits8 bits, String message, AztecCode.Format format ) {
+		var marker = new AztecCode();
+		// the previous value should be ignored
+		marker.format = AztecCode.Format.INDUSTRY;
+		assertTrue(new AztecDecoder().bitsToMessage(marker, bits));
+		assertEquals(message, marker.message);
+		assertEquals(format, marker.format);
 	}
 
 	/// Returns the message or null if it could not be parsed

@@ -129,6 +129,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		current = Mode.UPPER;
 		charsetEci = null;
 		eciStart = 0;
+		marker.format = AztecCode.Format.UNSPECIFIED;
 
 		int location = 0;
 		while (location + current.wordSize <= bits.size) {
@@ -163,7 +164,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 						if (value != 0)
 							yield handlePunct(value);
 						// FLG(n) is the only character that's followed by additional bits
-						location = decodeFlag(bits, location);
+						location = decodeFlag(marker, bits, location);
 						yield location >= 0;
 					}
 					case DIGIT -> handleDigit(value);
@@ -190,20 +191,20 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 
 	/// Decodes what comes after FLG(n). It's a 3-bit number 'n', which can be followed by the designator of an ECI.
 	///
-	/// - 0 is FNC1 and is added to the message as a group separator, ASCII 29
+	/// - 0 is FNC1. See [#handleFnc1]
 	/// - 1 to 6 is the number of digits in the ECI designator. Each digit has the same value as in DIGIT mode
 	/// - 7 is reserved
 	///
 	/// @param location Location of the first bit after FLG(n)
 	/// @return Location of the next bit to read or -1 if it failed
-	int decodeFlag( PackedBits8 bits, int location ) {
+	int decodeFlag( AztecCode marker, PackedBits8 bits, int location ) {
 		if (location + 3 > bits.size)
 			return -1;
 		int n = bits.read(location, 3, true);
 		location += 3;
 
 		if (n == 0) {
-			workString.append((char)29);
+			handleFnc1(marker);
 			return location;
 		}
 
@@ -232,6 +233,33 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			return -1;
 		}
 		return location;
+	}
+
+	/// FNC1 specifies the message's format when it's before the first character, or after a single letter or two digits
+	/// at the start. Everywhere else it separates fields and is added to the message as a group separator, ASCII 29.
+	void handleFnc1( AztecCode marker ) {
+		if (marker.format == AztecCode.Format.UNSPECIFIED) {
+			if (workString.length() == 0) {
+				marker.format = AztecCode.Format.GS1;
+				return;
+			} else if (isIndustryPrefix(workString)) {
+				marker.format = AztecCode.Format.INDUSTRY;
+				return;
+			}
+		}
+		workString.append((char)29);
+	}
+
+	/// Returns true if it's a single letter or two digits
+	static boolean isIndustryPrefix( CharSequence text ) {
+		if (text.length() == 1) {
+			char c = text.charAt(0);
+			return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+		} else if (text.length() == 2) {
+			char a = text.charAt(0), b = text.charAt(1);
+			return a >= '0' && a <= '9' && b >= '0' && b <= '9';
+		}
+		return false;
 	}
 
 	/// Converts all characters that were read since the last ECI into its character set. Until then each character

@@ -44,6 +44,9 @@ public class AztecCode {
 	/** The decoded message */
 	public String message = "";
 
+	/// Which format the message follows. Specified by an FNC1 at the start, which isn't included in the message.
+	public Format format = Format.UNSPECIFIED;
+
 	/** Which Structure does it have. Determines shape of locator pattern and maximum number of data layers. */
 	public Structure structure = Structure.COMPACT;
 
@@ -137,6 +140,7 @@ public class AztecCode {
 		messageWordCount = 0;
 		structure = Structure.COMPACT;
 		message = "";
+		format = Format.UNSPECIFIED;
 		rawbits = null;
 		corrected = null;
 		failure = Failure.NONE;
@@ -152,6 +156,7 @@ public class AztecCode {
 		dataLayers = src.dataLayers;
 		messageWordCount = src.messageWordCount;
 		message = src.message;
+		format = src.format;
 		rawbits = src.rawbits == null ? null : src.rawbits.clone();
 		corrected = src.corrected == null ? null : src.corrected.clone();
 		failure = src.failure;
@@ -212,6 +217,16 @@ public class AztecCode {
 		}
 
 		@Getter final int wordSize;
+	}
+
+	/// Format of the message, as specified by FNC1. See 16.2 in ISO/IEC 24778:2008
+	public enum Format {
+		/// No format was specified
+		UNSPECIFIED,
+		/// GS1 Application Identifiers
+		GS1,
+		/// Another industry standard. The letter or two digits at the start of the message identify which one
+		INDUSTRY
 	}
 
 	/** At what stage did it fail at? */
