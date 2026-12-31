@@ -55,10 +55,8 @@ public class ImplSsdCorner_S16 extends ImplSsdCornerBox<GrayS16,GrayS32> {
 		workspaces = new GrowArray<>(() -> new WorkSpace(imageWidth));
 	}
 
-	/**
-	 * Compute the derivative sum along the x-axis while taking advantage of duplicate
-	 * calculations for each window.
-	 */
+	/// Compute the derivative sum along the x-axis while taking advantage of duplicate
+	/// calculations for each window.
 	@Override
 	protected void horizontal() {
 		short[] dataX = derivX.data;
@@ -137,11 +135,9 @@ public class ImplSsdCorner_S16 extends ImplSsdCornerBox<GrayS16,GrayS32> {
 		vertical(work, intensity, radius, end);
 	}
 
-	/**
-	 * Compute the derivative sum along the y-axis while taking advantage of duplicate
-	 * calculations for each window and avoiding cache misses. Then compute the eigen values.
-	 * Only output rows y0 to y1 are computed.
-	 */
+	/// Compute the derivative sum along the y-axis while taking advantage of duplicate
+	/// calculations for each window and avoiding cache misses. Then compute the eigen values.
+	/// Only output rows y0 to y1 are computed.
 	private void vertical( WorkSpace work, GrayF32 intensity, int y0, int y1 ) {
 		final int[] hXX = horizXX.data;
 		final int[] hXY = horizXY.data;
