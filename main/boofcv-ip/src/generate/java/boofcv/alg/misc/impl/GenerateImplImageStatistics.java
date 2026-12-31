@@ -143,7 +143,9 @@ public class GenerateImplImageStatistics extends ImageStatisticsCodeBase {
 			return input.isInteger() && input.getNumBits() != 64 ? v + " - minValue" : "(int)(" + v + " - minValue)";
 		// The number of bins times the range of 16-bit and 32-bit pixels can be too large for an int
 		boolean promote = input.isInteger() && (input.getNumBits() == 16 || input.getNumBits() == 32);
-		return "(int)(" + (promote ? "(long)" : "") + "histLength*(" + v + " - minValue)/rangeValue)";
+		String bin = "(int)(" + (promote ? "(long)" : "") + "histLength*(" + v + " - minValue)/rangeValue)";
+		// maxValue belongs to the last bin
+		return input.isInteger() ? bin : "Math.min(histogram.length - 1, " + bin + ")";
 	}
 
 	private void printHistogramRowHelpers() {

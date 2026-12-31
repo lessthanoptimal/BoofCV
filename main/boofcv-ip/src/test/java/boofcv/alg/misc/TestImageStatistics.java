@@ -20,6 +20,8 @@ package boofcv.alg.misc;
 
 import boofcv.concurrency.BoofConcurrency;
 import boofcv.core.image.GeneralizedImageOps;
+import boofcv.struct.image.GrayF32;
+import boofcv.struct.image.GrayF64;
 import boofcv.struct.image.GrayS16;
 import boofcv.struct.image.GrayS32;
 import boofcv.struct.image.GrayU16;
@@ -148,6 +150,22 @@ public class TestImageStatistics extends BoofStandardJUnit {
 		} finally {
 			BoofConcurrency.USE_CONCURRENT = original;
 		}
+	}
+
+	/// The range from minValue to maxValue should fill all the bins
+	@Test void histogramScaled_float() {
+		var imageF32 = new GrayF32(7, 1);
+		var imageF64 = new GrayF64(7, 1);
+		imageF32.data = new float[]{0.0f, 0.2f, 0.25f, 0.5f, 0.75f, 0.9f, 1.0f};
+		imageF64.data = new double[]{0.0, 0.2, 0.25, 0.5, 0.75, 0.9, 1.0};
+
+		int[] histogram = new int[4];
+		int[] expected = new int[]{2, 1, 1, 3};
+
+		ImageStatistics.histogramScaled(imageF32, 0.0f, 1.0f, histogram);
+		assertArrayEquals(expected, histogram);
+		ImageStatistics.histogramScaled(imageF64, 0.0, 1.0, histogram);
+		assertArrayEquals(expected, histogram);
 	}
 
 	@Test void checkAll() {
@@ -544,10 +562,11 @@ public class TestImageStatistics extends BoofStandardJUnit {
 
 		// manually compute the histogram
 		int[] expected = new int[ histogram.length ];
+		int range = maxValue - minValue + (inputA.getDataType().isInteger() ? 1 : 0);
 		for( int i = 0; i < height; i++ ) {
 			for( int j = 0; j < width; j++ ) {
 				double a = GeneralizedImageOps.get(inputA,j,i);
-				expected[ (int)(histogram.length*(a-minValue)/(maxValue-minValue+1)) ]++;
+				expected[ (int)(histogram.length*(a-minValue)/range) ]++;
 			}
 		}
 

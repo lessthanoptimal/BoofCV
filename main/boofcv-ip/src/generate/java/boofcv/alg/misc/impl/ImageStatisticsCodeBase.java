@@ -274,7 +274,7 @@ public abstract class ImageStatisticsCodeBase extends CodeGeneratorBase {
 				sumType + " minValue, " + sumType + " maxValue, int[] histogram ) {\n" +
 				"\t\tArrays.fill(histogram, 0);\n" +
 				"\t\tfinal " + sumType + " histLength = histogram.length;\n" +
-				"\t\tfinal " + sumType + " rangeValue = maxValue - minValue + 1;\n");
+				"\t\tfinal " + sumType + " rangeValue = maxValue - minValue" + (input.isInteger() ? " + 1" : "") + ";\n");
 		printHistogram(helper("histogramScaledRow") + "(input.data, input.startIndex + y*input.stride, input.width, minValue, histLength, rangeValue, HIST)");
 		out.print("\t}\n\n");
 	}
