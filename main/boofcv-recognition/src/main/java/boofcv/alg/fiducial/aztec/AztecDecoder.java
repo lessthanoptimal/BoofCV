@@ -23,6 +23,7 @@ import boofcv.alg.fiducial.qrcode.EciEncoding;
 import boofcv.alg.fiducial.qrcode.PackedBits8;
 import boofcv.misc.BoofMiscOps;
 import lombok.Getter;
+import org.ddogleg.struct.DogArray_I8;
 import org.ddogleg.struct.VerbosePrint;
 import org.ddogleg.util.VerboseUtils;
 import org.jetbrains.annotations.Nullable;
@@ -42,12 +43,12 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 	@Nullable AztecCode.Mode shiftMode = null;
 	// if lacked it won't revert to the old mode
 	boolean latched;
-	// Results of decoded
+	// Raw bytes are added until an event causes them to be decoded into `workString`
+	DogArray_I8 workBytes = new DogArray_I8();
+	// Text which has been decoded
 	StringBuilder workString = new StringBuilder();
-	// Character set specified by the most recent ECI. If null then there was no ECI and ISO 8859-1 is used
-	@Nullable Charset charsetEci = null;
-	// Index of the first character in workString that charsetEci applies to
-	int eciStart;
+	// Character set which specifies how `workBytes` is interpreted. Can be changed by an ECI
+	Charset charset = StandardCharsets.ISO_8859_1;
 
 	@Nullable PrintStream verbose = null;
 
@@ -115,10 +116,10 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		// Reset the state
 		latched = false;
 		shiftMode = null;
+		workBytes.reset();
 		workString.delete(0, workString.length());
+		charset = StandardCharsets.ISO_8859_1;
 		current = Mode.UPPER;
-		charsetEci = null;
-		eciStart = 0;
 		marker.format = AztecCode.Format.UNSPECIFIED;
 
 		int location = 0;
@@ -133,7 +134,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 				}
 				if (verbose != null) verbose.println("current=" + current + " length=" + length);
 				for (int i = 0; i < length; i++) {
-					workString.append((char)bits.read(location, 8, true));
+					workBytes.add(bits.read(location, 8, true));
 					location += 8;
 				}
 				// it always returns to the previous mode it was in before entering byte mode
@@ -153,6 +154,11 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 					case PUNCT -> {
 						if (value != 0)
 							yield handlePunct(value);
+
+						// An ECI only changes the character set of bytes that come after this point. FNC1 needs to know
+						// if it's at the start of the message
+						workBytesIntoWorkString();
+
 						// FLG(n) is the only character that's followed by additional bits
 						location = decodeFlag(marker, bits, location);
 						yield location >= 0;
@@ -173,19 +179,19 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			}
 		}
 
-		applyEci();
+		workBytesIntoWorkString();
 		marker.message = workString.toString();
 
 		return true;
 	}
 
-	/// Decodes what comes after FLG(n). It's a 3-bit number 'n', which can be followed by the designator of an ECI.
+	/// Decodes FLG(n), which is either FNC1 or an ECI. The 3-bit number 'n' specifies which one.
 	///
 	/// - 0 is FNC1. See [#handleFnc1]
-	/// - 1 to 6 is the number of digits in the ECI designator. Each digit has the same value as in DIGIT mode
-	/// - 7 is reserved
+	/// - 1 to 6 is an ECI and the number of digits in it. Each digit has the same value as in DIGIT mode
+	/// - 7 is invalid
 	///
-	/// @param location Location of the first bit after FLG(n)
+	/// @param location Location of the first bit after FLG(n)'s value in PUNCT mode
 	/// @return Location of the next bit to read or -1 if it failed
 	int decodeFlag( AztecCode marker, PackedBits8 bits, int location ) {
 		if (location + 3 > bits.size)
@@ -203,21 +209,21 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			return -1;
 		}
 
+		// Decode the ECI number that determines the character set
 		int designator = 0;
 		for (int i = 0; i < n; i++) {
 			int digit = bits.read(location, Mode.DIGIT.wordSize, true) - 2;
 			location += Mode.DIGIT.wordSize;
 			if (digit < 0 || digit > 9) {
-				if (verbose != null) verbose.println("Invalid digit in ECI designator");
+				if (verbose != null) verbose.println("Invalid digit in ECI designator. value=" + digit);
 				return -1;
 			}
 			designator = designator*10 + digit;
 		}
 
-		// The previous character set applies to everything that was read before this ECI
-		applyEci();
+		// Lookup which charset it should use now
 		try {
-			charsetEci = EciEncoding.getEciCharacterSet(designator);
+			charset = EciEncoding.getEciCharacterSet(designator);
 		} catch (IllegalArgumentException e) {
 			if (verbose != null) verbose.println("Unsupported ECI designator " + designator);
 			return -1;
@@ -237,7 +243,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 				return;
 			}
 		}
-		workString.append((char)29);
+		workBytes.add(29);
 	}
 
 	/// Returns true if it's a single letter or two digits
@@ -252,15 +258,10 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		return false;
 	}
 
-	/// Converts all characters that were read since the last ECI into its character set. Until then each character
-	/// is the value of a single byte.
-	void applyEci() {
-		if (charsetEci != null) {
-			byte[] data = workString.substring(eciStart).getBytes(StandardCharsets.ISO_8859_1);
-			workString.setLength(eciStart);
-			workString.append(new String(data, charsetEci));
-		}
-		eciStart = workString.length();
+	/// Decodes [#workBytes] using the current [#charset] and appends it to [#workString]
+	void workBytesIntoWorkString() {
+		workString.append(new String(workBytes.data, 0, workBytes.size, charset));
+		workBytes.reset();
 	}
 
 	boolean handleUpper( int value ) {
@@ -268,9 +269,9 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			current = Mode.PUNCT;
 			latched = false;
 		} else if (value == 1) {
-			workString.append(' ');
+			workBytes.add(' ');
 		} else if (value <= 27) {
-			workString.append((char)('A' + (value - 2)));
+			workBytes.add('A' + (value - 2));
 		} else {
 			switch (value) {
 				case 28 -> current = Mode.LOWER;
@@ -290,9 +291,9 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			current = Mode.PUNCT;
 			latched = false;
 		} else if (value == 1) {
-			workString.append(' ');
+			workBytes.add(' ');
 		} else if (value <= 27) {
-			workString.append((char)('a' + (value - 2)));
+			workBytes.add('a' + (value - 2));
 		} else {
 			switch (value) {
 				case 28 -> {
@@ -315,22 +316,22 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			current = Mode.PUNCT;
 			latched = false;
 		} else if (value == 1) {
-			workString.append(' ');
+			workBytes.add(' ');
 		} else if (value <= 14) {
-			workString.append((char)(value - 1));
+			workBytes.add(value - 1);
 		} else if (value <= 19) {
-			workString.append((char)(value - 15 + 27));
+			workBytes.add(value - 15 + 27);
 		} else if (value == 20) {
-			workString.append('@');
+			workBytes.add('@');
 		} else if (value == 21) {
-			workString.append('\\');
+			workBytes.add('\\');
 		} else if (value <= 24) {
-			workString.append((char)(value - 22 + 94));
+			workBytes.add(value - 22 + 94);
 		} else {
 			switch (value) {
-				case 25 -> workString.append('|');
-				case 26 -> workString.append('~');
-				case 27 -> workString.append((char)127);
+				case 25 -> workBytes.add('|');
+				case 26 -> workBytes.add('~');
+				case 27 -> workBytes.add(127);
 				case 28 -> current = Mode.LOWER;
 				case 29 -> current = Mode.UPPER;
 				case 30 -> current = Mode.PUNCT;
@@ -345,21 +346,33 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 
 	boolean handlePunct( int value ) {
 		switch (value) {
-			case 1 -> workString.append('\r');
-			case 2 -> workString.append("\r\n");
-			case 3 -> workString.append(". ");
-			case 4 -> workString.append(", ");
-			case 5 -> workString.append(": ");
-			case 27 -> workString.append('[');
-			case 28 -> workString.append(']');
-			case 29 -> workString.append('{');
-			case 30 -> workString.append('}');
+			case 1 -> workBytes.add('\r');
+			case 2 -> {
+				workBytes.add('\r');
+				workBytes.add('\n');
+			}
+			case 3 -> {
+				workBytes.add('.');
+				workBytes.add(' ');
+			}
+			case 4 -> {
+				workBytes.add(',');
+				workBytes.add(' ');
+			}
+			case 5 -> {
+				workBytes.add(':');
+				workBytes.add(' ');
+			}
+			case 27 -> workBytes.add('[');
+			case 28 -> workBytes.add(']');
+			case 29 -> workBytes.add('{');
+			case 30 -> workBytes.add('}');
 			case 31 -> current = Mode.UPPER;
 			default -> {
 				if (value <= 20) {
-					workString.append((char)(value - 6 + 33));
+					workBytes.add(value - 6 + 33);
 				} else if (value <= 26) {
-					workString.append((char)(value - 21 + 58));
+					workBytes.add(value - 21 + 58);
 				}
 			}
 		}
@@ -371,13 +384,13 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			current = Mode.PUNCT;
 			latched = false;
 		} else if (value == 1) {
-			workString.append(' ');
+			workBytes.add(' ');
 		} else if (value <= 11) {
-			workString.append((char)(value - 2 + 48));
+			workBytes.add(value - 2 + 48);
 		} else {
 			switch (value) {
-				case 12 -> workString.append(',');
-				case 13 -> workString.append('.');
+				case 12 -> workBytes.add(',');
+				case 13 -> workBytes.add('.');
 				case 14 -> current = Mode.UPPER;
 				case 15 -> {
 					current = Mode.UPPER;
@@ -385,11 +398,6 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 				}
 			}
 		}
-		return true;
-	}
-
-	boolean handleByte( int value ) {
-		workString.append((char)value);
 		return true;
 	}
 
