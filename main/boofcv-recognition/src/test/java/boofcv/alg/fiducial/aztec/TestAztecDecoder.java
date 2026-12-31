@@ -38,7 +38,7 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertEquals(0, marker.totalBitErrors);
 	}
 
-	/** Multiple punctuations need to be handled correctly */
+	/// Multiple punctuations need to be handled correctly
 	@Test void test1() {
 		AztecCode marker = new AztecEncoder().addUpper("C").addPunctuation("!!!").addDigit("0").addPunctuation("!!").fixate();
 		clearMarker(marker);
@@ -49,7 +49,7 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertEquals(0, marker.totalBitErrors);
 	}
 
-	/** Multiple punctuations need to be handled correctly */
+	/// Multiple punctuations need to be handled correctly
 	@Test void test2() {
 		AztecCode marker = new AztecEncoder().addLower("c").addPunctuation("!!").addMixed("^").addPunctuation("!!").fixate();
 
@@ -61,7 +61,7 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertEquals(0, marker.totalBitErrors);
 	}
 
-	/** A few cases where the same mode is entered twice */
+	/// A few cases where the same mode is entered twice
 	@Test void test3() {
 		AztecCode marker = new AztecEncoder().
 				addPunctuation("?").addPunctuation("?").
@@ -77,7 +77,7 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertEquals(0, marker.totalBitErrors);
 	}
 
-	/** Test encoding byte data with a length <= 31 */
+	/// Test encoding byte data with a length <= 31
 	@Test void byteSmall() {
 		AztecCode marker = new AztecEncoder().
 				addUpper("A").addBytes(new byte[]{1, 100, (byte)200}, 0, 3).addLower("a").fixate();
@@ -94,7 +94,7 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertEquals('a', marker.message.charAt(4));
 	}
 
-	/** Test encoding byte data with a length > 31, plus test their being an offset */
+	/// Test encoding byte data with a length > 31, plus test their being an offset
 	@Test void byteLarge() {
 		byte[] data = new byte[100];
 		for (int i = 0; i < data.length; i++) {
@@ -115,9 +115,7 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertEquals('a', marker.message.charAt(100));
 	}
 
-	/**
-	 * A longer message which will not have a word size of 6
-	 */
+	/// A longer message which will not have a word size of 6
 	@Test void longerMessage() {
 		String message = " ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ" +
 				" ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -128,9 +126,7 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertEquals(message, marker.message);
 	}
 
-	/**
-	 * Call the same decoder multiple times to make sure it clears correctly.
-	 */
+	/// Call the same decoder multiple times to make sure it clears correctly.
 	@Test void multipleCalls() {
 		AztecCode marker = new AztecEncoder().
 				addPunctuation("?").addPunctuation("?").
@@ -363,9 +359,7 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		}
 	}
 
-	/**
-	 * Remove ground truth data from the marker, making sure everything found has been decoded
-	 */
+	/// Remove ground truth data from the marker, making sure everything found has been decoded
 	private void clearMarker( AztecCode marker ) {
 		marker.corrected = new byte[0];
 		marker.message = "";

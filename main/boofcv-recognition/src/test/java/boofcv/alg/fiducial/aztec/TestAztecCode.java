@@ -28,7 +28,7 @@ public class TestAztecCode extends BoofStandardJUnit {
 
 	@Test void reset() throws Exception {checkReset(AztecCode.class, "reset");}
 
-	/** Compare against table in specification */
+	/// Compare against table in specification
 	@Test void getSizeSquares() {
 		var marker = new AztecCode();
 		marker.structure = AztecCode.Structure.COMPACT;
