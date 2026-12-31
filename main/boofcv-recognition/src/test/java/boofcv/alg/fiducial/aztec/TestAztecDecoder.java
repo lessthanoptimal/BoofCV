@@ -290,9 +290,25 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		appendFlag(bits, 3, 0, 2);
 		assertNull(decode(new AztecDecoder(), bits));
 
-		// reserved value
+		// invalid value
 		bits = new PackedBits8();
 		appendFlag(bits, 7);
+		assertNull(decode(new AztecDecoder(), bits));
+	}
+
+	/// The decoder can be customized to ignore FLG(7)
+	@Test void handleInvalidFlag_override() {
+		var bits = new PackedBits8();
+		appendUpper(bits, 'A');
+		appendFlag(bits, 7);
+		appendUpper(bits, 'B');
+
+		var decoder = new AztecDecoder() {
+			@Override protected int handleInvalidFlag( AztecCode marker, int location ) {
+				return location;
+			}
+		};
+		assertEquals("AB", decode(decoder, bits));
 		assertNull(decode(new AztecDecoder(), bits));
 	}
 
