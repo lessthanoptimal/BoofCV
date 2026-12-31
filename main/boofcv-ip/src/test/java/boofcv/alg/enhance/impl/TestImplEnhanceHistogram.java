@@ -20,7 +20,6 @@ package boofcv.alg.enhance.impl;
 
 import boofcv.BoofTesting;
 import boofcv.alg.enhance.EnhanceImageOps;
-import boofcv.alg.enhance.GEnhanceImageOps;
 import boofcv.alg.misc.GImageMiscOps;
 import boofcv.alg.misc.GImageStatistics;
 import boofcv.core.image.GeneralizedImageOps;
@@ -115,10 +114,11 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 
 	public void equalizeLocalNaive(GrayI input , GrayI output ) {
 
-		GrayI tmp = GeneralizedImageOps.createSingleBand(input.getClass(),input.width, input.height);
 		GrowArray<DogArray_I32> workArrays = new GrowArray<>(DogArray_I32::new);
 
 		int histogramLength = selectHistogramLength(input);
+		int[] histogram = new int[histogramLength];
+		int[] transform = new int[histogramLength];
 		GImageMiscOps.fillUniform(input,rand,0,histogramLength-1);
 
 		for( int radius = 1; radius < 11; radius++ ) {
@@ -148,15 +148,11 @@ public class TestImplEnhanceHistogram extends BoofStandardJUnit {
 					}
 
 					// use the full image algorithm
-					int[] histogram = new int[histogramLength];
-					int[] transform = new int[histogramLength];
 					GrayI subIn = (GrayI)input.subimage(x0,y0,x1,y1, null);
-					GrayI subOut = (GrayI)tmp.subimage(x0,y0,x1,y1, null);
 					GImageStatistics.histogram(subIn,0, histogram);
 					EnhanceImageOps.equalize(histogram, transform);
-					GEnhanceImageOps.applyTransform(subIn, transform, 0,subOut);
 
-					int expected = subOut.get(x-x0,y-y0);
+					int expected = transform[input.get(x,y)];
 					int found = output.get(x,y);
 
 					assertEquals(expected,found,x+" "+y);
