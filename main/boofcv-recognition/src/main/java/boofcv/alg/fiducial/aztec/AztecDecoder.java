@@ -22,7 +22,6 @@ import boofcv.alg.fiducial.aztec.AztecCode.Mode;
 import boofcv.alg.fiducial.qrcode.EciEncoding;
 import boofcv.alg.fiducial.qrcode.PackedBits8;
 import boofcv.misc.BoofMiscOps;
-import lombok.Getter;
 import org.ddogleg.struct.DogArray_I8;
 import org.ddogleg.struct.VerbosePrint;
 import org.ddogleg.util.VerboseUtils;
@@ -52,10 +51,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 
 	@Nullable PrintStream verbose = null;
 
-	/// True if it failed when doing error correction
-	@Getter boolean failedECC;
-
-	/// Extracts the message from this marker.
+	/// Extracts the message from this marker. If it fails then [AztecCode#failure] specifies the reason.
 	///
 	/// @param marker Marker which is to be decoded
 	/// @return true if successful
@@ -65,12 +61,14 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		Objects.requireNonNull(marker.rawbits);
 
 		// Apply error correction to the message
-		failedECC = false;
 		if (!applyErrorCorrection(marker)) {
-			failedECC = true;
+			marker.failure = AztecCode.Failure.MESSAGE_ECC;
 			if (verbose != null) verbose.println("ECC failed");
 			return false;
 		}
+
+		// Assume it fails until the entire message has been read. A more specific reason can replace this
+		marker.failure = AztecCode.Failure.MESSAGE_PARSE;
 
 		// Remove padding from the encoded bits
 		PackedBits8 paddedBits = PackedBits8.wrap(marker.corrected, marker.messageWordCount*marker.getWordBitCount());
@@ -78,7 +76,11 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		if (!removeExtraBits(marker.getWordBitCount(), marker.messageWordCount, paddedBits, bits))
 			return false;
 
-		return bitsToMessage(marker, bits);
+		if (!bitsToMessage(marker, bits))
+			return false;
+
+		marker.failure = AztecCode.Failure.NONE;
+		return true;
 	}
 
 	/// Removes extra bits in raw stream caused by padding being added to avoid a word that's all zero or ones.
@@ -229,6 +231,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 			charset = EciEncoding.getEciCharacterSet(designator);
 		} catch (IllegalArgumentException e) {
 			if (verbose != null) verbose.println("Unsupported ECI designator " + designator);
+			marker.failure = AztecCode.Failure.UNSUPPORTED_ECI;
 			return -1;
 		}
 		return location;
@@ -241,6 +244,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 	/// @return Location of the next bit to read or -1 if it failed
 	protected int handleInvalidFlag( AztecCode marker, int location ) {
 		if (verbose != null) verbose.println("Invalid FLG(n). n=7");
+		marker.failure = AztecCode.Failure.INVALID_FLAG;
 		return -1;
 	}
 

@@ -207,6 +207,21 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertEquals(message.toString(), marker.message);
 	}
 
+	/// The failure is set by the decoder and doesn't depend on its previous value
+	@Test void process_failure() {
+		AztecCode marker = new AztecEncoder().addUpper("TEST").fixate();
+		marker.failure = AztecCode.Failure.MESSAGE_PARSE;
+		assertTrue(new AztecDecoder().process(marker));
+		assertEquals(AztecCode.Failure.NONE, marker.failure);
+
+		// Too many errors to correct
+		for (int i = 0; i < marker.rawbits.length; i++) {
+			marker.rawbits[i] ^= (byte)0xFF;
+		}
+		assertFalse(new AztecDecoder().process(marker));
+		assertEquals(AztecCode.Failure.MESSAGE_ECC, marker.failure);
+	}
+
 	/// Characters from all modes are converted using the character set in the ECI
 	@Test void eci() {
 		var bits = new PackedBits8();
@@ -278,22 +293,27 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		// designator isn't assigned to a character set
 		var bits = new PackedBits8();
 		appendFlag(bits, 3, 8, 9, 9);
-		assertNull(decode(new AztecDecoder(), bits));
+		checkFailure(bits, AztecCode.Failure.UNSUPPORTED_ECI);
+
+		// ISO 8859-10 isn't supported by Java
+		bits = new PackedBits8();
+		appendFlag(bits, 2, 1, 2);
+		checkFailure(bits, AztecCode.Failure.UNSUPPORTED_ECI);
 
 		// not a digit
 		bits = new PackedBits8();
 		appendFlag(bits, 2, 2, 10);
-		assertNull(decode(new AztecDecoder(), bits));
+		checkFailure(bits, AztecCode.Failure.MESSAGE_PARSE);
 
 		// message ends inside the designator
 		bits = new PackedBits8();
 		appendFlag(bits, 3, 0, 2);
-		assertNull(decode(new AztecDecoder(), bits));
+		checkFailure(bits, AztecCode.Failure.MESSAGE_PARSE);
 
 		// invalid value
 		bits = new PackedBits8();
 		appendFlag(bits, 7);
-		assertNull(decode(new AztecDecoder(), bits));
+		checkFailure(bits, AztecCode.Failure.INVALID_FLAG);
 	}
 
 	/// The decoder can be customized to ignore FLG(7)
@@ -308,8 +328,10 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 				return location;
 			}
 		};
-		assertEquals("AB", decode(decoder, bits));
-		assertNull(decode(new AztecDecoder(), bits));
+		AztecCode marker = createMarker(bits);
+		assertTrue(decoder.process(marker));
+		assertEquals("AB", marker.message);
+		assertEquals(AztecCode.Failure.NONE, marker.failure);
 	}
 
 	/// FNC1 is a group separator when it isn't at the start of the message
@@ -374,6 +396,21 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertTrue(new AztecDecoder().bitsToMessage(marker, bits));
 		assertEquals(message, marker.message);
 		assertEquals(format, marker.format);
+	}
+
+	private void checkFailure( PackedBits8 bits, AztecCode.Failure expected ) {
+		AztecCode marker = createMarker(bits);
+		assertFalse(new AztecDecoder().process(marker));
+		assertEquals(expected, marker.failure);
+	}
+
+	/// Creates a marker, with error correction, from a message that has already been encoded
+	private AztecCode createMarker( PackedBits8 bits ) {
+		var encoder = new AztecEncoder();
+		for (int i = 0; i < bits.size; i++) {
+			encoder.bits.append(bits.get(i), 1, false);
+		}
+		return encoder.fixate();
 	}
 
 	/// Returns the message or null if it could not be parsed

@@ -43,6 +43,8 @@ Version : 1.7.0
   * Decoder supports ECI and FNC1. Before it would fail to decode the marker
   * AztecCode.format specifies if the message is GS1 or another industry format
   * AztecCode.getSymbologyIdentifier() returns the identifier that scanners add to the message, e.g. "]z1" for GS1
+  * AztecCode.Failure has UNSUPPORTED_ECI and INVALID_FLAG
+  * AztecDecoder.process() sets AztecCode.failure. Removed isFailedECC(), check for MESSAGE_ECC instead
 - QR Code and Aztec Code
   * Added ECI character sets GBK, GB 18030, UTF-16LE, UTF-32BE, and UTF-32LE
   * EciEncoding.getEciCharacterSet() returns a Charset

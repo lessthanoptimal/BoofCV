@@ -328,11 +328,7 @@ public class AztecDecoderImage<T extends ImageGray<T>> implements VerbosePrint {
 
 		// Decode the raw data
 		if (!decodeMessage.process(marker)) {
-			if (decodeMessage.failedECC)
-				marker.failure = AztecCode.Failure.MESSAGE_ECC;
-			else
-				marker.failure = AztecCode.Failure.MESSAGE_PARSE;
-			if (verbose != null) verbose.println("Could not decode the message. ecc=" + decodeMessage.failedECC);
+			if (verbose != null) verbose.println("Could not decode the message. failure=" + marker.failure);
 			return false;
 		}
 		return true;
