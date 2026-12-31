@@ -83,12 +83,12 @@ public class HistogramStatistics {
 	}
 
 	public static double mean( int[] histogram, int counts, int N ) {
-		double sum = 0.0;
+		long sum = 0;
 		for (int i = 0; i < N; i++) {
-			sum += (histogram[i]*i);
+			sum += (long)histogram[i]*i;
 		}
 
-		return sum/counts;
+		return sum/(double)counts;
 	}
 
 	public static int percentile( int[] histogram, double fraction, int N ) {
