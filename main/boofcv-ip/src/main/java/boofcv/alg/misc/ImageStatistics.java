@@ -315,13 +315,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the
+	/// largest pixel value.
 	public static void histogram( GrayU8 input, int minValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -331,13 +330,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image while scaling the range to match the histogram.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value   
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param maxValue (input) Maximum possible intensity value, inclusive
+	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
 	public static void histogramScaled( GrayU8 input, int minValue, int maxValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -640,13 +638,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the
+	/// largest pixel value.
 	public static void histogram( GrayS8 input, int minValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -656,13 +653,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image while scaling the range to match the histogram.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value   
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param maxValue (input) Maximum possible intensity value, inclusive
+	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
 	public static void histogramScaled( GrayS8 input, int minValue, int maxValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -953,13 +949,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the
+	/// largest pixel value.
 	public static void histogram( GrayU16 input, int minValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -969,13 +964,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image while scaling the range to match the histogram.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value   
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param maxValue (input) Maximum possible intensity value, inclusive
+	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
 	public static void histogramScaled( GrayU16 input, int minValue, int maxValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -1278,13 +1272,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the
+	/// largest pixel value.
 	public static void histogram( GrayS16 input, int minValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -1294,13 +1287,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image while scaling the range to match the histogram.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value   
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param maxValue (input) Maximum possible intensity value, inclusive
+	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
 	public static void histogramScaled( GrayS16 input, int minValue, int maxValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -1603,13 +1595,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the
+	/// largest pixel value.
 	public static void histogram( GrayS32 input, int minValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -1619,13 +1610,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image while scaling the range to match the histogram.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value   
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param maxValue (input) Maximum possible intensity value, inclusive
+	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
 	public static void histogramScaled( GrayS32 input, int minValue, int maxValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -1928,13 +1918,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the
+	/// largest pixel value.
 	public static void histogram( GrayS64 input, long minValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -1944,13 +1933,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image while scaling the range to match the histogram.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value   
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param maxValue (input) Maximum possible intensity value, inclusive
+	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
 	public static void histogramScaled( GrayS64 input, long minValue, long maxValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -2253,13 +2241,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the
+	/// largest pixel value.
 	public static void histogram( GrayF32 input, float minValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -2269,13 +2256,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image while scaling the range to match the histogram.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value   
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param maxValue (input) Maximum possible intensity value, inclusive
+	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
 	public static void histogramScaled( GrayF32 input, float minValue, float maxValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -2578,13 +2564,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the
+	/// largest pixel value.
 	public static void histogram( GrayF64 input, double minValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {
@@ -2594,13 +2579,12 @@ public class ImageStatistics {
 		}
 	}
 
-	/**
-	 * Computes the histogram of intensity values for the image while scaling the range to match the histogram.
-	 *
-	 * @param input (input) Image.
-	 * @param minValue (input) Minimum possible intensity value   
-	 * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	 */
+	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
+	///
+	/// @param input (input) Image.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param maxValue (input) Maximum possible intensity value, inclusive
+	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
 	public static void histogramScaled( GrayF64 input, double minValue, double maxValue, int[] histogram ) {
 		int N = input.width*input.height;
 		if (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {

@@ -30,6 +30,8 @@ Version : 1.7.0
   * Fixed integer overflow in equalize(). Affected GrayU8 over 8.4 megapixels and smaller GrayU16 images
   * equalizeLocal() with GrayU16 was wrong along the image border for pixel values above 255
   * Fixed integer overflow in equalizeLocal(). Affected GrayU16 with a large radius
+- ImageStatistics
+  * Fixed integer overflow in histogramScaled() for GrayU16, GrayS16, and GrayS32
 - BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
 
 ---------------------
