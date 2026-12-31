@@ -18,6 +18,7 @@
 
 plugins {
     id("io.github.gradle-nexus.publish-plugin")
+    id("jvm-toolchains")
 }
 
 // Native platforms published by boofcv-ffmpeg and boofcv-javacv. Override from the command
@@ -153,6 +154,12 @@ tasks.register<Javadoc>("alljavadoc") {
     // Only include source in src/ to avoid pulling in third party code some modules vendor
     source(aggregateModules.map { it.mainSourceSet().allJava })
     classpath = libraryJavadoc
+
+    // Markdown JavaDoc requires Java 23 or newer
+    javadocTool.set(javaToolchains.javadocToolFor {
+        languageVersion.set(JavaLanguageVersion.of(25))
+        vendor.set(JvmVendorSpec.AZUL)
+    })
 
     setDestinationDir(file("docs/api"))
 
