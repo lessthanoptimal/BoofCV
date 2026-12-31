@@ -97,10 +97,8 @@ public class GenerateImplSsdCorner extends CodeGeneratorBase {
 	}
 
 	protected void printHorizontal() {
-		out.print("\t/**\n" +
-				"\t * Compute the derivative sum along the x-axis while taking advantage of duplicate\n" +
-				"\t * calculations for each window.\n" +
-				"\t */\n" +
+		out.print("\t/// Compute the derivative sum along the x-axis while taking advantage of duplicate\n" +
+				"\t/// calculations for each window.\n" +
 				"\t@Override\n" +
 				"\tprotected void horizontal() {\n" +
 				"\t\t" + dataInput + "[] dataX = derivX.data;\n" +
@@ -208,11 +206,9 @@ public class GenerateImplSsdCorner extends CodeGeneratorBase {
 		}
 		out.print("\t}\n\n");
 
-		out.print("\t/**\n" +
-				"\t * Compute the derivative sum along the y-axis while taking advantage of duplicate\n" +
-				"\t * calculations for each window and avoiding cache misses. Then compute the eigen values.\n" +
-				"\t * Only output rows y0 to y1 are computed.\n" +
-				"\t */\n" +
+		out.print("\t/// Compute the derivative sum along the y-axis while taking advantage of duplicate\n" +
+				"\t/// calculations for each window and avoiding cache misses. Then compute the eigen values.\n" +
+				"\t/// Only output rows y0 to y1 are computed.\n" +
 				"\tprivate void vertical( WorkSpace work, GrayF32 intensity, int y0, int y1 ) {\n" +
 				"\t\tfinal " + sumType + "[] hXX = horizXX.data;\n" +
 				"\t\tfinal " + sumType + "[] hXY = horizXY.data;\n" +

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -18,34 +18,25 @@
 
 package boofcv.alg.misc;
 
-/**
- * Operations related to computing statistics from histograms.
- *
- * @author Peter Abeles
- * @author Marius Orfgen
- */
+/// Operations related to computing statistics from histograms.
 public class HistogramStatistics {
-	/**
-	 * Computes the variance of pixel intensity values for a GrayU8 image represented by the given histogram.
-	 *
-	 * @param histogram Histogram with N bins
-	 * @param mean Mean of the image.
-	 * @param N number of bins in the histogram.
-	 * @return variance
-	 */
+	/// Computes the variance of pixel intensity values for a GrayU8 image represented by the given histogram.
+	///
+	/// @param histogram Histogram with N bins
+	/// @param mean Mean of the image.
+	/// @param N number of bins in the histogram.
+	/// @return variance
 	public static double variance( int[] histogram, double mean, int N ) {
 		return variance(histogram, mean, count(histogram, N), N);
 	}
 
-	/**
-	 * Computes the variance of elements in the histogram
-	 *
-	 * @param histogram Histogram with N bins
-	 * @param mean Histogram's mean.
-	 * @param counts Sum of all bins in the histogram.
-	 * @param N number of bins in the histogram.
-	 * @return variance of values inside the histogram
-	 */
+	/// Computes the variance of elements in the histogram
+	///
+	/// @param histogram Histogram with N bins
+	/// @param mean Histogram's mean.
+	/// @param counts Sum of all bins in the histogram.
+	/// @param N number of bins in the histogram.
+	/// @return variance of values inside the histogram
 	public static double variance( int[] histogram, double mean, int counts, int N ) {
 		double sum = 0.0;
 		for (int i = 0; i < N; i++) {
@@ -56,13 +47,11 @@ public class HistogramStatistics {
 		return sum/counts;
 	}
 
-	/**
-	 * Counts sum of all the bins inside the histogram
-	 *
-	 * @param histogram Histogram with N bins
-	 * @param N number of bins in the histogram.
-	 * @return Sum of all values in the histogram array.
-	 */
+	/// Counts sum of all the bins inside the histogram
+	///
+	/// @param histogram Histogram with N bins
+	/// @param N number of bins in the histogram.
+	/// @return Sum of all values in the histogram array.
 	public static int count( int[] histogram, int N ) {
 		int counts = 0;
 		for (int i = 0; i < N; i++) {
@@ -71,17 +60,21 @@ public class HistogramStatistics {
 		return counts;
 	}
 
-	/**
-	 * Returns the mean value of the histogram
-	 *
-	 * @param histogram Histogram with N bins
-	 * @param N number of bins in the histogram.
-	 * @return Mean pixel intensity value
-	 */
+	/// Returns the mean value of the histogram
+	///
+	/// @param histogram Histogram with N bins
+	/// @param N number of bins in the histogram.
+	/// @return Mean pixel intensity value
 	public static double mean( int[] histogram, int N ) {
 		return mean(histogram, count(histogram, N), N);
 	}
 
+	/// Returns the mean value of the histogram
+	///
+	/// @param histogram Histogram with N bins
+	/// @param counts Sum of all bins in the histogram.
+	/// @param N number of bins in the histogram.
+	/// @return Mean pixel intensity value
 	public static double mean( int[] histogram, int counts, int N ) {
 		long sum = 0;
 		for (int i = 0; i < N; i++) {
@@ -91,10 +84,23 @@ public class HistogramStatistics {
 		return sum/(double)counts;
 	}
 
+	/// Finds the first bin where the sum of it and all bins before it is at least the specified fraction of the total
+	///
+	/// @param histogram Histogram with N bins
+	/// @param fraction Fraction of the total count. 0 to 1.0
+	/// @param N number of bins in the histogram.
+	/// @return Index of the bin
 	public static int percentile( int[] histogram, double fraction, int N ) {
 		return percentile(histogram, count(histogram, N), fraction, N);
 	}
 
+	/// Finds the first bin where the sum of it and all bins before it is at least the specified fraction of the total
+	///
+	/// @param histogram Histogram with N bins
+	/// @param counts Sum of all bins in the histogram.
+	/// @param fraction Fraction of the total count. 0 to 1.0
+	/// @param N number of bins in the histogram.
+	/// @return Index of the bin
 	public static int percentile( int[] histogram, int counts, double fraction, int N ) {
 		int target = (int)(counts*fraction + 0.5);
 		int count = 0;

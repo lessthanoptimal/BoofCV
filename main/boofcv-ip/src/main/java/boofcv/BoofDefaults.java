@@ -20,20 +20,11 @@ package boofcv;
 
 import boofcv.struct.border.BorderType;
 
-
-/**
- * Grab bag of different default values used throughout BoofCV.
- *
- * @author Peter Abeles
- */
+/// Grab bag of different default values used throughout BoofCV.
 public class BoofDefaults {
-	/**
-	 * Default tolerance for floats
-	 */
+	/// Default tolerance for floats
 	public static final float TEST_FLOAT_TOL = 1e-4f;
-	/**
-	 * Default tolerance for doubles
-	 */
+	/// Default tolerance for doubles
 	public static final double TEST_DOUBLE_TOL = 1e-8;
 
 	public static final double SURF_SCALE_TO_RADIUS = 2.0;
