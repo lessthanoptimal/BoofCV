@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -45,6 +45,16 @@ public class TestHistogramStatistics extends BoofStandardJUnit {
 
 		double found = HistogramStatistics.mean(histogram,4);
 		assertEquals((3+10*2+3*3)/(16.0),found, UtilEjml.TEST_F64);
+	}
+
+	/// A bin's count times its value is larger than an integer
+	@Test void mean_overflow() {
+		int[] histogram = new int[256];
+		histogram[100] = 1_000_000;
+		histogram[200] = 20_000_000;
+
+		double expected = (100.0*1_000_000 + 200.0*20_000_000)/21_000_000;
+		assertEquals(expected, HistogramStatistics.mean(histogram, 256), UtilEjml.TEST_F64);
 	}
 
 	@Test void percentile() {

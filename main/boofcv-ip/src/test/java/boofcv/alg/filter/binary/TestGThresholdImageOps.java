@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -164,6 +164,18 @@ public class TestGThresholdImageOps extends BoofStandardJUnit {
 		int threshold = GThresholdImageOps.computeLi(histogram, histogram.length);
 		final int expected = 30 + 25; // this is a cheat, since I have no independent method
 		assertEquals(expected, threshold);
+	}
+
+	/// Scaling the histogram up to a large image should not change the threshold
+	@Test void computeLi_largePixelCount() {
+		int[] histogram = new int[256];
+		histogram[50] = 1;
+		histogram[250] = 3;
+		int expected = GThresholdImageOps.computeLi(histogram, histogram.length);
+
+		histogram[50] = 3_000_000;
+		histogram[250] = 9_000_000;
+		assertEquals(expected, GThresholdImageOps.computeLi(histogram, histogram.length));
 	}
 
 	private int[] createSawToothHistogram() {
