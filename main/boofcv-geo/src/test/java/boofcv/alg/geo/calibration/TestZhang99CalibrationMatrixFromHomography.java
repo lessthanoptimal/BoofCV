@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -20,11 +20,13 @@ package boofcv.alg.geo.calibration;
 
 import boofcv.testing.BoofStandardJUnit;
 import org.ejml.data.DMatrixRMaj;
+import org.ejml.dense.row.MatrixFeatures_DDRM;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestZhang99CalibrationMatrixFromHomography extends BoofStandardJUnit {
 
@@ -47,6 +49,16 @@ public class TestZhang99CalibrationMatrixFromHomography extends BoofStandardJUni
 
 			checkK(K,K_found);
 		}
+	}
+
+	@Test void withLargeSkew() {
+		var K = new DMatrixRMaj(new double[][]{{400, 20, 320}, {0, 600, 240}, {0, 0, 1}});
+		homographies = GenericCalibrationGrid.createHomographies(K, 6, rand);
+
+		var alg = new Zhang99CalibrationMatrixFromHomographies(false);
+		alg.process(homographies);
+
+		assertTrue(MatrixFeatures_DDRM.isIdentical(K, alg.getCalibrationMatrix(), 1e-3));
 	}
 
 	@Test void withNoSkew() {

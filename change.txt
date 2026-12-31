@@ -42,6 +42,10 @@ Version : 1.7.0
   * Fixed lines not being connected because of an unrelated line
 - HoughParametersFootOfNorm
   * Fixed which lines are ignored when the image isn't square. It could skip valid lines and return lines with a slope of zero
+- BundlePinholeBrown and BundleUniversalOmni
+  * Fixed intrinsic Jacobian when t2 isn't zero
+- Zhang99CalibrationMatrixFromHomographies
+  * Fixed x-coordinate of the principal point when there's skew
 - BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
 - Aztec Code
   * Decoder returned the wrong value for control characters 27 to 31

@@ -266,7 +266,7 @@ public class BundlePinholeBrown implements BundleAdjustmentCamera {
 
 		// compute distorted normalized image coordinates
 		double x = nx + nx*sum + (tangential ? 2*t1*nx*ny + t2*(r2 + 2*nx*nx) : 0);
-		double y = ny + ny*sum + (tangential ? t1*(r2 + 2*ny*ny) + 2*t2*ny*ny : 0);
+		double y = ny + ny*sum + (tangential ? t1*(r2 + 2*ny*ny) + 2*t2*nx*ny : 0);
 
 		if (calibX != null && calibY != null)
 			jacobianIntrinsic(calibX, calibY, nx, ny, x, y);

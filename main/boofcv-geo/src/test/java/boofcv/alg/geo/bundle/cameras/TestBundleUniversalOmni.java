@@ -110,6 +110,13 @@ public class TestBundleUniversalOmni extends BoofStandardJUnit {
 		}
 	}
 
+	@Test void largeTangential() throws Exception {
+		var parameters = new double[][]{{300, 200, 400, 400, 0.01, 0.015, -0.05, 0.05, 0.1, 0.9}};
+		new GenericChecksBundleAdjustmentCamera(new BundleUniversalOmni(false, 2, true, false), 0.02) {}
+				.setParameters(parameters)
+				.checkAll();
+	}
+
 	@Test void zeroTangential() throws Exception {
 		CameraUniversalOmni cam = new CameraUniversalOmni(1);
 		cam.fx = 300;

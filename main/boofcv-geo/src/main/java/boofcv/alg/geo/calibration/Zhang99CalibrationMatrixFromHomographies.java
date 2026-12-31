@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -279,7 +279,8 @@ public class Zhang99CalibrationMatrixFromHomographies {
 		double a = Math.sqrt(Math.abs(lambda/B11));
 		double b = Math.sqrt(Math.abs(lambda*B11/temp1));
 		double c = -B12*b/B11;
-		double u0 = c*v0/a - B13/B11;
+		// The original version of Zhang's tech report, MSR-TR-98-71, has a typo and divides by a. Corrected in 2002
+		double u0 = c*v0/b - B13/B11;
 
 		K.set(0, 0, a);
 		K.set(0, 1, c);
