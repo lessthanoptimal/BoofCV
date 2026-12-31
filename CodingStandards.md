@@ -35,6 +35,7 @@ All paths are relative to the project root. Modules are published to Maven Centr
   - Not required from outside contributors. A maintainer can add the commit before merging
 - Generated code is never edited to conform. Update its generator instead. `@author` is allowed until
   `CodeGeneratorBase` is updated
+- Known issues in existing code are listed in [ComplianceIssues.md](docs/ComplianceIssues.md)
 
 # Java
 
@@ -62,14 +63,14 @@ All paths are relative to the project root. Modules are published to Maven Centr
 - Gradle is the preferred build system for Java
   - Use Gradle wrapper with automatic JDK install
 
-# Repeatability
+# Concurrent and Platform Repeatability
 
 The same input and configuration must produce identical output, bit for bit, when run on the same machine and JVM.
 This applies to all math algorithms, e.g. computer vision, linear algebra, and geometry.
 
-- Output can't depend on the code path taken, e.g. number of threads, sub-images, or an optimized variant
+- Output can't depend on the number of threads or on whether an image is a sub-image
 - Single threaded code is the ground truth for multithreaded code
-- Tests that compare equivalent code paths use a tolerance of zero
+- Tests that compare single threaded to multithreaded code use a tolerance of zero
 - Exceptions must be stated in the class or function's JavaDoc, along with what differs and why
 - Results can vary slightly between platforms and JVMs because `java.lang.Math` allows it for functions such as
   `sin()`, `exp()`, and `pow()`
