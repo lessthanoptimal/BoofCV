@@ -33,11 +33,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.Set;
 
-/**
- * Converts a raw binary stream read from the image and converts it into a String message.
- *
- * @author Peter Abeles
- */
+/// Converts a raw binary stream read from the image and converts it into a String message.
 public class AztecDecoder extends AztecMessageErrorCorrection implements VerbosePrint {
 	//------------------ state of decoder -----------------
 	// Specifies the encoding mode for the active character set
@@ -55,15 +51,13 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 
 	@Nullable PrintStream verbose = null;
 
-	/** True if it failed when doing error correction */
+	/// True if it failed when doing error correction
 	@Getter boolean failedECC;
 
-	/**
-	 * Extracts the message from this marker.
-	 *
-	 * @param marker Marker which is to be decoded
-	 * @return true if successful
-	 */
+	/// Extracts the message from this marker.
+	///
+	/// @param marker Marker which is to be decoded
+	/// @return true if successful
 	public boolean process( AztecCode marker ) {
 		// Sanity check that the marker has been set up correctly
 		BoofMiscOps.checkTrue(marker.dataLayers >= 1);
@@ -86,9 +80,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		return bitsToMessage(marker, bits);
 	}
 
-	/**
-	 * Removes extra bits in raw stream caused by padding being added to avoid a word that's all zero or ones.
-	 */
+	/// Removes extra bits in raw stream caused by padding being added to avoid a word that's all zero or ones.
 	boolean removeExtraBits( int wordBitCount, int messageWordCount, PackedBits8 bitsExtras, PackedBits8 bits ) {
 		// sanity check to make sure only whole words are inside the input bit array
 		BoofMiscOps.checkTrue(bitsExtras.size%wordBitCount == 0);
@@ -116,11 +108,9 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		return true;
 	}
 
-	/**
-	 * Converts the corrected bits into a message.
-	 *
-	 * @return true if successful
-	 */
+	/// Converts the corrected bits into a message.
+	///
+	/// @return true if successful
 	boolean bitsToMessage( AztecCode marker, PackedBits8 bits ) {
 		// Reset the state
 		latched = false;

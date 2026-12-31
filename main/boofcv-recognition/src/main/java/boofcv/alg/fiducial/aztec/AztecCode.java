@@ -22,61 +22,53 @@ import georegression.struct.homography.Homography2D_F64;
 import georegression.struct.shapes.Polygon2D_F64;
 import lombok.Getter;
 
-/**
- * Information on a detected Aztec Code
- *
- * @author Peter Abeles
- */
+/// Information on a detected Aztec Code
 @SuppressWarnings({"NullAway.Init"})
 public class AztecCode {
-	/** Number of layers or rings outside the locator pattern that data is encoded on */
+	/// Number of layers or rings outside the locator pattern that data is encoded on
 	public int dataLayers = 0;
 
-	/** Number of code words used to encode the message. Code words have variable bit count. */
+	/// Number of code words used to encode the message. Code words have variable bit count.
 	public int messageWordCount = 0;
 
-	/** The raw byte data encoded into the QR Code. data + ecc */
+	/// The raw byte data encoded into the QR Code. data + ecc
 	public byte[] rawbits;
 
-	/** Raw byte data after error correction has been applied to it. Only contains the data portion */
+	/// Raw byte data after error correction has been applied to it. Only contains the data portion
 	public byte[] corrected;
 
-	/** The decoded message */
+	/// The decoded message
 	public String message = "";
 
 	/// Which format the message follows. Specified by an FNC1 at the start, which isn't included in the message.
 	public Format format = Format.UNSPECIFIED;
 
-	/** Which Structure does it have. Determines shape of locator pattern and maximum number of data layers. */
+	/// Which Structure does it have. Determines shape of locator pattern and maximum number of data layers.
 	public Structure structure = Structure.COMPACT;
 
-	/** At what stage did decoding fail at */
+	/// At what stage did decoding fail at
 	public Failure failure = Failure.NONE;
 
-	/**
-	 * True if the marker was incorrectly encoded or is being viewed in a mirror because the bits locations are
-	 * transposed.
-	 */
+	/// True if the marker was incorrectly encoded or is being viewed in a mirror because the bits locations are
+	/// transposed.
 	public boolean transposed;
 
-	/** Number of bit errors detected when apply error correction to the message */
+	/// Number of bit errors detected when apply error correction to the message
 	public int totalBitErrors;
 
-	/** Locations of extern contours around the squares in a locator pattern. */
+	/// Locations of extern contours around the squares in a locator pattern.
 	public final AztecPyramid locator = new AztecPyramid();
 
-	/**
-	 * Approximate bounding box of the marker. Note that the corners are not directly measured but have to be
-	 * inferred from other fixed structures.
-	 *
-	 * Order: top-left = 0. Top-right = 1, Bottom-Right = 2, Bottom-Left = 3.
-	 */
+	/// Approximate bounding box of the marker. Note that the corners are not directly measured but have to be
+	/// inferred from other fixed structures.
+	///
+	/// Order: top-left = 0. Top-right = 1, Bottom-Right = 2, Bottom-Left = 3.
 	public Polygon2D_F64 bounds = new Polygon2D_F64(4);
 
-	/** A homography transform from grid bit coordinates into image pixels. */
+	/// A homography transform from grid bit coordinates into image pixels.
 	public Homography2D_F64 Hinv = new Homography2D_F64();
 
-	/** Number of squares (data bits) wide the marker is */
+	/// Number of squares (data bits) wide the marker is
 	public int getMarkerWidthSquares() {
 		int withoutGrid = getLocatorWidthSquares() + 6 + dataLayers*4;
 		if (structure == Structure.COMPACT || dataLayers <= 4)
@@ -87,7 +79,7 @@ public class AztecCode {
 		return withoutGrid + 1 + gridRingCount*2 - 1;
 	}
 
-	/** Number of rings in the locator pattern */
+	/// Number of rings in the locator pattern
 	public int getLocatorRingCount() {
 		return switch (structure) {
 			case COMPACT -> 2;
@@ -95,22 +87,22 @@ public class AztecCode {
 		};
 	}
 
-	/** Number of squares in locator pattern */
+	/// Number of squares in locator pattern
 	public int getLocatorWidthSquares() {
 		return (getLocatorRingCount() - 1)*4 + 1;
 	}
 
-	/** Returns the maximum number of bits that can be encoded. Data and ECC combined */
+	/// Returns the maximum number of bits that can be encoded. Data and ECC combined
 	public int getCapacityBits() {
 		return getCapacityWords()*getWordBitCount();
 	}
 
-	/** Returns the maximum number of codewords that can be stored in the marker. */
+	/// Returns the maximum number of codewords that can be stored in the marker.
 	public int getCapacityWords() {
 		return structure.getCodewords(dataLayers);
 	}
 
-	/** Returns number bits in a code word */
+	/// Returns number bits in a code word
 	public int getWordBitCount() {
 		return getWordBitCount(dataLayers);
 	}
@@ -128,7 +120,7 @@ public class AztecCode {
 			return 12;
 	}
 
-	/** Returns ratio of words used for error correction over words used to store data */
+	/// Returns ratio of words used for error correction over words used to store data
 	public double getCorrectionLevel() {
 		int wordsErrorCorrection = getCapacityWords() - messageWordCount;
 		return wordsErrorCorrection/(double)messageWordCount;
@@ -173,7 +165,7 @@ public class AztecCode {
 		return new AztecCode().setTo(this);
 	}
 
-	/** Which symbol structure is used */
+	/// Which symbol structure is used
 	public enum Structure {
 		COMPACT(new int[]{17, 40, 51, 76}),
 		FULL(new int[]{21, 48, 60, 88, 120, 156, 196, 240, 230, 272,
@@ -185,13 +177,13 @@ public class AztecCode {
 			this.codewords = codewords;
 		}
 
-		/** Maximum number of data layers */
+		/// Maximum number of data layers
 		@Getter final int maxDataLayers;
 
 		// stores number of codewords that can be saved in a marker with this many layers-1.
 		private final int[] codewords;
 
-		/** Returns number of codewords available at this level */
+		/// Returns number of codewords available at this level
 		public int getCodewords( int level ) {
 			return codewords[level - 1];
 		}
@@ -201,7 +193,7 @@ public class AztecCode {
 		}
 	}
 
-	/** Specifies which encoding is currently active in the data stream. */
+	/// Specifies which encoding is currently active in the data stream.
 	public enum Mode {
 		UPPER(5),
 		LOWER(5),
@@ -229,19 +221,19 @@ public class AztecCode {
 		INDUSTRY
 	}
 
-	/** At what stage did it fail at? */
+	/// At what stage did it fail at?
 	public enum Failure {
-		/** No failure */
+		/// No failure
 		NONE,
-		/** Reconstruction resulted in a very odd shape and this is most likely noise */
+		/// Reconstruction resulted in a very odd shape and this is most likely noise
 		IMPROBABLE,
-		/** Orientation could not be determined */
+		/// Orientation could not be determined
 		ORIENTATION,
-		/** Error correction failed when decoding the mode */
+		/// Error correction failed when decoding the mode
 		MODE_ECC,
-		/** Error correction failed when decoding the message */
+		/// Error correction failed when decoding the message
 		MESSAGE_ECC,
-		/** Could not parse the message */
+		/// Could not parse the message
 		MESSAGE_PARSE
 	}
 }
