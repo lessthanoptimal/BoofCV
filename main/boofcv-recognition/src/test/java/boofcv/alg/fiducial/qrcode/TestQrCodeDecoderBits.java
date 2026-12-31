@@ -22,6 +22,7 @@ import boofcv.testing.BoofStandardJUnit;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.Charset;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -109,6 +110,71 @@ public class TestQrCodeDecoderBits extends BoofStandardJUnit {
 		int newBit = alg.decodeEci(bits, 0);
 		assertEquals(Charset.forName("ISO-8859-7"), alg.encodingEci);
 		assertEquals(8, newBit);
+	}
+
+	/// The same designator can be stored in 1, 2, or 3 codewords
+	@Test void decodeEci_codewords() {
+		checkDecodeEci("ISO-8859-5", 0b0000_0111);
+		checkDecodeEci("ISO-8859-5", 0b1000_0000, 7);
+		checkDecodeEci("ISO-8859-5", 0b1100_0000, 0, 7);
+
+		// This one needs 2 codewords
+		checkDecodeEci("US-ASCII", 0b1000_0000, 170);
+	}
+
+	private void checkDecodeEci( String expected, int... codewords ) {
+		var bits = new PackedBits8();
+		for (int codeword : codewords) {
+			bits.append(codeword, 8, false);
+		}
+		// Data after the designator shouldn't be read
+		bits.append(0xFF, 8, false);
+
+		var alg = new QrCodeDecoderBits(null, EciEncoding.ISO8859_1);
+		assertEquals(codewords.length*8, alg.decodeEci(bits, 0));
+		assertEquals(Charset.forName(expected), alg.encodingEci);
+	}
+
+	@Test void decodeEci_invalid() {
+		// Largest designator for each number of codewords. None of them are assigned
+		checkInvalidEci("Unknown ECI designator 127", 0x7F);
+		checkInvalidEci("Unknown ECI designator 16383", 0xBF, 0xFF);
+		checkInvalidEci("Unknown ECI designator 2097151", 0xDF, 0xFF, 0xFF);
+
+		// The first bits don't match any number of codewords
+		checkInvalidEci("Invalid ECI designator", 0b1110_0000);
+	}
+
+	private void checkInvalidEci( String expected, int... codewords ) {
+		var bits = new PackedBits8();
+		for (int codeword : codewords) {
+			bits.append(codeword, 8, false);
+		}
+		var alg = new QrCodeDecoderBits(null, EciEncoding.ISO8859_1);
+		var e = assertThrows(IllegalArgumentException.class, () -> alg.decodeEci(bits, 0));
+		assertEquals(expected, e.getMessage());
+	}
+
+	/// Decodes an entire message where the ECI has a different number of codewords
+	@Test void decodeMessage_eci() {
+		for (int[] codewords : new int[][]{{7}, {0b1000_0000, 7}, {0b1100_0000, 0, 7}}) {
+			var bits = new PackedBits8();
+			bits.append(QrCode.Mode.ECI.bits, 4, false);
+			for (int codeword : codewords) {
+				bits.append(codeword, 8, false);
+			}
+			bits.append(QrCode.Mode.BYTE.bits, 4, false);
+			bits.append(1, 8, false);
+			bits.append(0xB6, 8, false);
+
+			var qr = new QrCode();
+			qr.version = 1;
+			qr.corrected = Arrays.copyOf(bits.data, bits.arrayLength());
+
+			assertTrue(new QrCodeDecoderBits(null, EciEncoding.ISO8859_1).decodeMessage(qr));
+			assertEquals("\u0416", qr.message);
+			assertEquals("ISO-8859-5", qr.byteEncoding);
+		}
 	}
 
 	/// ISO 8859-10 is a valid ECI but isn't supported by Java
