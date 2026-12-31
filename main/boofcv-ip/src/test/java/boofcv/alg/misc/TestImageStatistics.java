@@ -119,17 +119,19 @@ public class TestImageStatistics extends BoofStandardJUnit {
 		}
 	}
 
-	/// The histogram's length times the range of pixel values is too large for an int
+	/// The histogram's length times the range of pixel values, or the range itself, is too large for an int
 	@Test void histogramScaled_overflow() {
 		var imageU16 = new GrayU16(256, 256);
 		var imageS16 = new GrayS16(256, 256);
 		var imageS32 = new GrayS32(256, 256);
+		var imageRangeS32 = new GrayS32(256, 256);
 
 		// One pixel in each bin
 		for (int i = 0; i < 65536; i++) {
 			imageU16.data[i] = (short)i;
 			imageS16.data[i] = (short)i;
 			imageS32.data[i] = i*1000;
+			imageRangeS32.data[i] = i << 16;
 		}
 
 		boolean original = BoofConcurrency.USE_CONCURRENT;
@@ -145,6 +147,8 @@ public class TestImageStatistics extends BoofStandardJUnit {
 				ImageStatistics.histogramScaled(imageS16, Short.MIN_VALUE, Short.MAX_VALUE, histogram);
 				assertArrayEquals(expected, histogram);
 				ImageStatistics.histogramScaled(imageS32, 0, 65536*1000 - 1, histogram);
+				assertArrayEquals(expected, histogram);
+				ImageStatistics.histogramScaled(imageRangeS32, Integer.MIN_VALUE, Integer.MAX_VALUE, histogram);
 				assertArrayEquals(expected, histogram);
 			}
 		} finally {
