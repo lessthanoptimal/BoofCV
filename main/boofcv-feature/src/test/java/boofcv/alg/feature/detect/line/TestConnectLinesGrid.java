@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -24,6 +24,7 @@ import georegression.struct.line.LineSegment2D_F32;
 import georegression.struct.point.Point2D_F32;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -146,6 +147,41 @@ public class TestConnectLinesGrid extends BoofStandardJUnit {
 		app = new ConnectLinesGrid(2,2,1.1);
 		app.process(grid);
 		assertEquals(1,grid.createSingleList().size());
+	}
+
+	/// A line which can't be connected shouldn't change how the other lines are connected
+	@Test void ignoreUnrelatedLine() {
+		var a = new LineSegment2D_F32(10, 0, 20, 0);
+		var unrelated = new LineSegment2D_F32(30, 50, 40, 50);
+		var b = new LineSegment2D_F32(9, 0, 0, 0);
+
+		assertEquals(2, countConnected(new ConnectLinesGrid(0.03, 1, 8), a, unrelated, b));
+	}
+
+	/// The tolerances are relative to the line's direction and not the image's axes
+	@Test void toleranceAtDifferentAngles() {
+		for (int degrees = 0; degrees < 180; degrees += 15) {
+			float c = (float)Math.cos(Math.toRadians(degrees));
+			float s = (float)Math.sin(Math.toRadians(degrees));
+
+			// Second line is 3 pixels past the end of the first
+			assertEquals(1, countConnected(new ConnectLinesGrid(0.03, 1, 8),
+					new LineSegment2D_F32(0, 0, 20*c, 20*s),
+					new LineSegment2D_F32(23*c, 23*s, 43*c, 43*s)));
+
+			// Second line starts at the end of the first, but is 3 pixels to the side
+			assertEquals(2, countConnected(new ConnectLinesGrid(0.2, 1, 8),
+					new LineSegment2D_F32(0, 0, 20*c, 20*s),
+					new LineSegment2D_F32(20*c - 3*s, 20*s + 3*c, 40*c - 3*s, 40*s + 3*c)));
+		}
+	}
+
+	/// Returns the number of lines after connecting lines that are all in the same region
+	private int countConnected( ConnectLinesGrid alg, LineSegment2D_F32... lines ) {
+		var grid = new MatrixOfList<LineSegment2D_F32>(1, 1);
+		grid.get(0, 0).addAll(Arrays.asList(lines));
+		alg.process(grid);
+		return grid.createSingleList().size();
 	}
 
 	private void checkConnectNeighbor( int x , int y ) {

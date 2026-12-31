@@ -37,6 +37,9 @@ Version : 1.7.0
   * Fixed integer overflow in mean(). Caused GThresholdImageOps.computeLi() to crash with large images
 - Unweighted Harris and Shi-Tomasi with GrayF32 derivatives
   * Results no longer depend on the number of threads
+- ConnectLinesGrid
+  * Fixed distance between lines. Was only correct for horizontal and vertical lines
+  * Fixed lines not being connected because of an unrelated line
 - BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
 - Aztec Code
   * Decoder returned the wrong value for control characters 27 to 31
