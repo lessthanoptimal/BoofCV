@@ -554,12 +554,12 @@ public class GImageStatistics {
 		}
 	}
 
-	/// Computes the histogram of intensity values for the image. For floating point images it is rounded
-	/// to the nearest integer using "(int)value".
+	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
 	///
 	/// @param input (input) Image.
-	/// @param minValue (input) Minimum possible intensity value   Ignored for unsigned images.
-	/// @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param maxValue (input) Maximum possible intensity value, inclusive
+	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
 	public static void histogramScaled( ImageGray input, double minValue, double maxValue, int histogram[] ) {
 		if (GrayU8.class == input.getClass()) {
 			ImageStatistics.histogramScaled((GrayU8)input, (int)minValue, (int)maxValue, histogram);

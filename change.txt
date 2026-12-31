@@ -32,6 +32,7 @@ Version : 1.7.0
   * Fixed integer overflow in equalizeLocal(). Affected GrayU16 with a large radius
 - ImageStatistics
   * Fixed integer overflow in histogramScaled() for GrayU16, GrayS16, and GrayS32
+  * histogramScaled() with GrayF32 and GrayF64 now uses all the bins. A range of 0 to 1 only used the first half
 - HistogramStatistics
   * Fixed integer overflow in mean(). Caused GThresholdImageOps.computeLi() to crash with large images
 - BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
