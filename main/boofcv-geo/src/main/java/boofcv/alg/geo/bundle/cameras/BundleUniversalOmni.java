@@ -311,7 +311,7 @@ public class BundleUniversalOmni implements BundleAdjustmentCamera {
 
 		// compute distorted normalized image coordinates
 		double dx = nx + nx*sum + (tangential ? 2*t1*nx*ny + t2*(r2 + 2*nx*nx) : 0);
-		double dy = ny + ny*sum + (tangential ? t1*(r2 + 2*ny*ny) + 2*t2*ny*ny : 0);
+		double dy = ny + ny*sum + (tangential ? t1*(r2 + 2*ny*ny) + 2*t2*nx*ny : 0);
 
 		jacobianIntrinsic(calibX, calibY, Z, nx, ny, dx, dy);
 	}
