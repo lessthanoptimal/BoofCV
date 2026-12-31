@@ -23,7 +23,6 @@ import boofcv.struct.image.ImageBase;
 import boofcv.struct.image.ImageGray;
 import boofcv.struct.image.ImageInterleaved;
 import boofcv.struct.image.Planar;
-import org.ejml.UtilEjml;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.Method;
@@ -32,17 +31,19 @@ import java.lang.reflect.Method;
  * Provides common implementations of functions in CompareEquivalentFunctions. Images and primitive arrays
  * are copied for the validation function, then compared, along with returned values.
  *
+ * Results must be identical by default. Tests which need a tolerance should override it.
+ *
  * @author Peter Abeles
  */
 public abstract class CompareIdenticalFunctions extends CompareEquivalentFunctions {
 	/// Tolerance for float[] parameters
-	protected float tolArrayF32 = UtilEjml.TEST_F32;
+	protected float tolArrayF32 = 0;
 	/// Tolerance for double[] parameters
-	protected double tolArrayF64 = UtilEjml.TEST_F64;
+	protected double tolArrayF64 = 0;
 	/// Relative tolerance for image parameters
-	protected double tolImageRelative = 1e-4;
+	protected double tolImageRelative = 0;
 	/// Tolerance for a returned number
-	protected double tolResult = 1e-3;
+	protected double tolResult = 0;
 
 	/**
 	 *

@@ -46,7 +46,7 @@ class TestImplPyramidOps_MT extends BoofStandardJUnit {
 		ImplPyramidOps.scaleImageUp(input,output1,2,interp);
 		ImplPyramidOps_MT.scaleImageUp(input,output2,2,interp);
 
-		BoofTesting.assertEquals(output1,output2,1e-4);
+		BoofTesting.assertEquals(output1,output2, 0.0);
 	}
 
 	@Test
@@ -60,7 +60,7 @@ class TestImplPyramidOps_MT extends BoofStandardJUnit {
 		ImplPyramidOps.scaleDown2(input,output1);
 		ImplPyramidOps_MT.scaleDown2(input,output2);
 
-		BoofTesting.assertEquals(output1,output2,1e-4);
+		BoofTesting.assertEquals(output1,output2, 0.0);
 	}
 
 	@Test
@@ -77,7 +77,7 @@ class TestImplPyramidOps_MT extends BoofStandardJUnit {
 		ImplPyramidOps.scaleImageUp(input,output1,2,interp);
 		ImplPyramidOps_MT.scaleImageUp(input,output2,2,interp);
 
-		BoofTesting.assertEquals(output1,output2,1e-4);
+		BoofTesting.assertEquals(output1,output2, 0.0);
 	}
 
 	@Test
@@ -91,7 +91,7 @@ class TestImplPyramidOps_MT extends BoofStandardJUnit {
 		ImplPyramidOps.scaleDown2(input,output1);
 		ImplPyramidOps_MT.scaleDown2(input,output2);
 
-		BoofTesting.assertEquals(output1,output2,1e-4);
+		BoofTesting.assertEquals(output1,output2, 0.0);
 	}
 }
 

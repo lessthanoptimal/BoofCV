@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -44,6 +44,8 @@ public class CompareToStandardConvolutionNormalized extends CompareIdenticalFunc
 
 	public CompareToStandardConvolutionNormalized( Class<?> targetClass ) {
 		super(targetClass, ConvolveNormalizedNaive_SB.class, ConvolveNormalizedNaive_IL.class);
+		// The order of floating point operations is different
+		tolImageRelative = 1e-6;
 	}
 
 	public void setImageDimension( int width, int height ) {

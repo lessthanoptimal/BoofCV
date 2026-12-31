@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -43,6 +43,8 @@ public class CompareToStandardConvolution extends CompareIdenticalFunctions
 
 	public CompareToStandardConvolution( Class<?> targetClass ) {
 		super(targetClass, ConvolveImageStandard_SB.class, ConvolveImageStandard_IL.class);
+		// The order of floating point operations is different
+		tolImageRelative = 1e-6;
 	}
 
 	public void compareMethod( Method target , String validationName , int radius ) {
