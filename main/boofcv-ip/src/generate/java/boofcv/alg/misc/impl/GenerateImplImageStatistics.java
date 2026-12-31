@@ -141,7 +141,9 @@ public class GenerateImplImageStatistics extends ImageStatisticsCodeBase {
 		String v = input.isInteger() && input.getNumBits() != 64 ? value("data", "index") : "data[index]";
 		if (scale.isEmpty())
 			return input.isInteger() && input.getNumBits() != 64 ? v + " - minValue" : "(int)(" + v + " - minValue)";
-		return "(int)(histLength*(" + v + " - minValue)/rangeValue)";
+		// The number of bins times the range of 16-bit and 32-bit pixels can be too large for an int
+		boolean promote = input.isInteger() && (input.getNumBits() == 16 || input.getNumBits() == 32);
+		return "(int)(" + (promote ? "(long)" : "") + "histLength*(" + v + " - minValue)/rangeValue)";
 	}
 
 	private void printHistogramRowHelpers() {

@@ -89,13 +89,12 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	public void printHistogram() {
 		String sumType = input.getSumType();
 
-		out.print("\t/**\n" +
-				"\t * Computes the histogram of intensity values for the image.\n" +
-				"\t *\n" +
-				"\t * @param input (input) Image.\n" +
-				"\t * @param minValue (input) Minimum possible intensity value\n" +
-				"\t * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.\n" +
-				"\t */\n" +
+		out.print("\t/// Computes the histogram of intensity values for the image.\n" +
+				"\t///\n" +
+				"\t/// @param input (input) Image.\n" +
+				"\t/// @param minValue (input) Minimum possible intensity value\n" +
+				"\t/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the\n" +
+				"\t/// largest pixel value.\n" +
 				"\tpublic static void histogram( " + input.getSingleBandName() + " input, " + sumType + " minValue, int[] histogram ) {\n" +
 				"\t\tint N = input.width*input.height;\n" +
 				"\t\tif (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {\n" +
@@ -109,13 +108,12 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	public void printHistogramScaled() {
 		String sumType = input.getSumType();
 
-		out.print("\t/**\n" +
-				"\t * Computes the histogram of intensity values for the image while scaling the range to match the histogram.\n" +
-				"\t *\n" +
-				"\t * @param input (input) Image.\n" +
-				"\t * @param minValue (input) Minimum possible intensity value   \n" +
-				"\t * @param histogram (output) Storage for histogram. Number of elements must be equal to max value.\n" +
-				"\t */\n" +
+		out.print("\t/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.\n" +
+				"\t///\n" +
+				"\t/// @param input (input) Image.\n" +
+				"\t/// @param minValue (input) Minimum possible intensity value\n" +
+				"\t/// @param maxValue (input) Maximum possible intensity value, inclusive\n" +
+				"\t/// @param histogram (output) Storage for histogram. Its length is the number of bins.\n" +
 				"\tpublic static void histogramScaled( " + input.getSingleBandName() + " input, " + sumType + " minValue, " + sumType + " maxValue, int[] histogram ) {\n" +
 				"\t\tint N = input.width*input.height;\n" +
 				"\t\tif (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {\n" +
