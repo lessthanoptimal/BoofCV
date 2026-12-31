@@ -30,7 +30,6 @@ import boofcv.struct.image.ImageType;
 import boofcv.struct.image.InterleavedF32;
 import boofcv.testing.BoofStandardJUnit;
 import georegression.struct.point.Point2D_F32;
-import org.ejml.UtilEjml;
 import org.junit.jupiter.api.Test;
 
 public class TestImageDistortBasic_IL_MT extends BoofStandardJUnit {
@@ -56,7 +55,7 @@ public class TestImageDistortBasic_IL_MT extends BoofStandardJUnit {
 		alg_MT.setModel(new Transform());
 		alg_MT.apply(input,output_MT);
 
-		BoofTesting.assertEquals(output_ST,output_MT, UtilEjml.TEST_F32);
+		BoofTesting.assertEquals(output_ST,output_MT, 0.0);
 	}
 
 	@Test
@@ -81,7 +80,7 @@ public class TestImageDistortBasic_IL_MT extends BoofStandardJUnit {
 		alg_MT.setModel(new TestImageDistortBasic_IL_MT.Transform());
 		alg_MT.apply(input,output_MT,mask);
 
-		BoofTesting.assertEquals(output_ST,output_MT, UtilEjml.TEST_F32);
+		BoofTesting.assertEquals(output_ST,output_MT, 0.0);
 	}
 
 	public static class Transform implements PixelTransform<Point2D_F32> {

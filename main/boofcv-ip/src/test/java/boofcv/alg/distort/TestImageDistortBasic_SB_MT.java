@@ -27,7 +27,6 @@ import boofcv.struct.border.BorderType;
 import boofcv.struct.image.GrayF32;
 import boofcv.struct.image.GrayU8;
 import boofcv.testing.BoofStandardJUnit;
-import org.ejml.UtilEjml;
 import org.junit.jupiter.api.Test;
 
 public class TestImageDistortBasic_SB_MT extends BoofStandardJUnit {
@@ -53,7 +52,7 @@ public class TestImageDistortBasic_SB_MT extends BoofStandardJUnit {
 		alg_MT.setModel(new TestImageDistortBasic_IL_MT.Transform());
 		alg_MT.apply(input,output_MT);
 
-		BoofTesting.assertEquals(output_ST,output_MT, UtilEjml.TEST_F32);
+		BoofTesting.assertEquals(output_ST,output_MT, 0.0);
 	}
 
 	@Test
@@ -78,6 +77,6 @@ public class TestImageDistortBasic_SB_MT extends BoofStandardJUnit {
 		alg_MT.setModel(new TestImageDistortBasic_IL_MT.Transform());
 		alg_MT.apply(input,output_MT,mask);
 
-		BoofTesting.assertEquals(output_ST,output_MT, UtilEjml.TEST_F32);
+		BoofTesting.assertEquals(output_ST,output_MT, 0.0);
 	}
 }

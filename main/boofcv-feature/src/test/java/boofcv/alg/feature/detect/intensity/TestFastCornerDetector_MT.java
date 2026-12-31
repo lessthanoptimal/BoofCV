@@ -62,7 +62,7 @@ class TestFastCornerDetector_MT extends BoofStandardJUnit {
 		compare(single.candidatesLow, concurrent.candidatesLow);
 		compare(single.candidatesHigh, concurrent.candidatesHigh);
 
-		BoofTesting.assertEquals(expected, found, 1e-8);
+		BoofTesting.assertEquals(expected, found, 0.0);
 	}
 
 	void compare( ListIntPoint2D a , ListIntPoint2D b ) {

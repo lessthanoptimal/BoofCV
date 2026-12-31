@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -41,6 +41,8 @@ public class CompareToStandardConvolveDownNoBorder extends CompareIdenticalFunct
 
 	public CompareToStandardConvolveDownNoBorder( Class<?> targetClass ) {
 		super(targetClass, ConvolveDownNoBorderStandard.class);
+		// The order of floating point operations is different
+		tolImageRelative = 1e-6;
 	}
 
 	public void compareMethod( Method target , String validationName , int radius ) {

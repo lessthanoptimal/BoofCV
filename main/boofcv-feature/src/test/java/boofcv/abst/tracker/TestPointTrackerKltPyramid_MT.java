@@ -28,7 +28,6 @@ import boofcv.alg.tracker.klt.PyramidKltFeature;
 import boofcv.concurrency.BoofConcurrency;
 import boofcv.factory.tracker.FactoryPointTracker;
 import boofcv.struct.image.GrayF32;
-import org.ejml.UtilEjml;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -107,15 +106,15 @@ public class TestPointTrackerKltPyramid_MT extends GenericChecksPointTracker<Gra
 
 		for (int i = 0; i < trackerA.active.size(); i++) {
 			PyramidKltFeature a = trackerA.active.get(i);
-			PyramidKltFeature b = trackerA.active.get(i);
+			PyramidKltFeature b = trackerB.active.get(i);
 
 			PointTrackMod pa = a.getCookie();
 			PointTrackMod pb = b.getCookie();
 
 			assertEquals(pa.featureId, pb.featureId);
-			assertEquals(a.x, b.x, UtilEjml.TEST_F64);
-			assertEquals(a.y, b.y, UtilEjml.TEST_F64);
-			assertEquals(a.desc[0].Gxx, b.desc[0].Gxx, UtilEjml.TEST_F64);
+			assertEquals(a.x, b.x);
+			assertEquals(a.y, b.y);
+			assertEquals(a.desc[0].Gxx, b.desc[0].Gxx);
 		}
 	}
 }

@@ -54,7 +54,7 @@ abstract class GeneralTemplateIntensityImage_MT <T extends ImageGray<T>> extends
 		alg_MT.setInputImage(image);
 		alg_MT.process(template);
 
-		BoofTesting.assertEquals(alg_ST.getIntensity(),alg_MT.getIntensity(),1e-4);
+		BoofTesting.assertEquals(alg_ST.getIntensity(),alg_MT.getIntensity(), 0.0);
 	}
 
 
@@ -66,7 +66,7 @@ abstract class GeneralTemplateIntensityImage_MT <T extends ImageGray<T>> extends
 		alg_MT.setInputImage(image);
 		alg_MT.process(template,mask);
 
-		BoofTesting.assertEquals(alg_ST.getIntensity(),alg_MT.getIntensity(),1e-4);
+		BoofTesting.assertEquals(alg_ST.getIntensity(),alg_MT.getIntensity(), 0.0);
 	}
 
 }

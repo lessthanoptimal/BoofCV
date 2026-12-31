@@ -42,6 +42,6 @@ class TestImplXCornerAbeles2019Intensity_MT extends BoofStandardJUnit {
 		ImplXCornerAbeles2019Intensity.process(input,expected);
 		ImplXCornerAbeles2019Intensity_MT.process(input,found);
 
-		BoofTesting.assertEquals(expected,found, 1e-8);
+		BoofTesting.assertEquals(expected,found, 0.0);
 	}
 }
