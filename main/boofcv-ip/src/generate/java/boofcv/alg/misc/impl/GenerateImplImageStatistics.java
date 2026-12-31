@@ -18,6 +18,8 @@
 
 package boofcv.alg.misc.impl;
 
+import boofcv.generate.AutoTypeImage;
+
 import java.io.FileNotFoundException;
 
 /// Generates ImplImageStatistics, which has the row helpers that ImplImageStatistics_MT also uses
@@ -39,7 +41,7 @@ public class GenerateImplImageStatistics extends ImageStatisticsCodeBase {
 			printSelectRowHelper(s);
 		}
 		for (String name : DIFFERENCES) {
-			printDifferenceRowHelper(name, isSquared(name));
+			printDifferenceRowHelper(name, name.equals("meanDiffSq"));
 		}
 		printSumRowHelper("sumRow", value("data", "index"));
 		if (input.isSigned())
@@ -140,8 +142,8 @@ public class GenerateImplImageStatistics extends ImageStatisticsCodeBase {
 		String v = input.isInteger() && input.getNumBits() != 64 ? value("data", "index") : "data[index]";
 		if (scale.isEmpty())
 			return input.isInteger() && input.getNumBits() != 64 ? v + " - minValue" : "(int)(" + v + " - minValue)";
-		// The number of bins times the range of 16-bit and 32-bit pixels can be too large for an int
-		boolean promote = input.isInteger() && (input.getNumBits() == 16 || input.getNumBits() == 32);
+		// The number of bins times the range of 16-bit pixels can be too large for an int
+		boolean promote = input.isInteger() && input.getNumBits() == 16;
 		String bin = "(int)(" + (promote ? "(long)" : "") + "histLength*(" + v + " - minValue)/rangeValue)";
 		// maxValue belongs to the last bin
 		return input.isInteger() ? bin : "Math.min(histogram.length - 1, " + bin + ")";
@@ -150,14 +152,16 @@ public class GenerateImplImageStatistics extends ImageStatisticsCodeBase {
 	private void printHistogramRowHelpers() {
 		String sumType = input.getSumType();
 		String dataType = input.getDataType();
+		// The range of GrayS32 pixels can be too large for an int
+		String scaledType = input == AutoTypeImage.S32 ? "long" : sumType;
 		out.print("\tstatic void " + helper("histogramRow") + "( " + dataType + "[] data, int index, int columns, " + sumType + " minValue, int[] histogram ) {\n" +
 				"\t\tfinal int end = index + columns;\n" +
 				"\t\tfor (; index < end; index++) {\n" +
 				"\t\t\thistogram[" + histogramBin("") + "]++;\n" +
 				"\t\t}\n" +
 				"\t}\n\n");
-		out.print("\tstatic void " + helper("histogramScaledRow") + "( " + dataType + "[] data, int index, int columns, " + sumType + " minValue,\n" +
-				"\t\t\t\t\t\t\t\t\t\t" + sumType + " histLength, " + sumType + " rangeValue, int[] histogram ) {\n" +
+		out.print("\tstatic void " + helper("histogramScaledRow") + "( " + dataType + "[] data, int index, int columns, " + scaledType + " minValue,\n" +
+				"\t\t\t\t\t\t\t\t\t\t" + scaledType + " histLength, " + scaledType + " rangeValue, int[] histogram ) {\n" +
 				"\t\tfinal int end = index + columns;\n" +
 				"\t\tfor (; index < end; index++) {\n" +
 				"\t\t\thistogram[" + histogramBin("scaled") + "]++;\n" +

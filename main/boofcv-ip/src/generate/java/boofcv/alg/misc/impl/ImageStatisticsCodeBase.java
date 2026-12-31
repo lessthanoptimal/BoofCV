@@ -54,10 +54,6 @@ public abstract class ImageStatisticsCodeBase extends CodeGeneratorBase {
 	/// Mean of the squared or absolute differences between two images
 	protected static final String[] DIFFERENCES = new String[]{"meanDiffSq", "meanDiffAbs"};
 
-	protected static boolean isSquared( String difference ) {
-		return difference.equals("meanDiffSq");
-	}
-
 	protected static final String[] IMAGE_ROW = new String[]{"int index = img.startIndex + y*img.stride;"};
 
 	@Override public void generateCode() throws FileNotFoundException {
@@ -264,6 +260,8 @@ public abstract class ImageStatisticsCodeBase extends CodeGeneratorBase {
 
 	private void printHistogramFunctions() {
 		String sumType = input.getSumType();
+		// The range of GrayS32 pixels can be too large for an int
+		String scaledType = input == AutoTypeImage.S32 ? "long" : sumType;
 		out.print("\tpublic static void histogram( " + input.getSingleBandName() + " input, " + sumType +
 				" minValue, int[] histogram ) {\n" +
 				"\t\tArrays.fill(histogram, 0);\n");
@@ -273,8 +271,8 @@ public abstract class ImageStatisticsCodeBase extends CodeGeneratorBase {
 		out.print("\tpublic static void histogramScaled( " + input.getSingleBandName() + " input, " +
 				sumType + " minValue, " + sumType + " maxValue, int[] histogram ) {\n" +
 				"\t\tArrays.fill(histogram, 0);\n" +
-				"\t\tfinal " + sumType + " histLength = histogram.length;\n" +
-				"\t\tfinal " + sumType + " rangeValue = maxValue - minValue" + (input.isInteger() ? " + 1" : "") + ";\n");
+				"\t\tfinal " + scaledType + " histLength = histogram.length;\n" +
+				"\t\tfinal " + scaledType + " rangeValue = " + (input == AutoTypeImage.S32 ? "(long)" : "") + "maxValue - minValue" + (input.isInteger() ? " + 1" : "") + ";\n");
 		printHistogram(helper("histogramScaledRow") + "(input.data, input.startIndex + y*input.stride, input.width, minValue, histLength, rangeValue, HIST)");
 		out.print("\t}\n\n");
 	}
