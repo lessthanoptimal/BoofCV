@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -56,7 +56,7 @@ public class TestMicroQrCodeEncoder extends BoofStandardJUnit {
 		assertTrue(decoder.applyErrorCorrection(qr));
 		assertTrue(decoder.decodeMessage(qr));
 		assertEquals(QrCode.Mode.MIXED, qr.mode);
-		assertEquals("UTF8", qr.byteEncoding);
+		assertEquals(EciEncoding.UTF8, qr.byteEncoding);
 
 		encoder.reset();
 		qr = encoder.addAutomatic("123ASDdf").fixate();
@@ -64,7 +64,7 @@ public class TestMicroQrCodeEncoder extends BoofStandardJUnit {
 		assertTrue(decoder.applyErrorCorrection(qr));
 		assertTrue(decoder.decodeMessage(qr));
 		assertEquals(QrCode.Mode.BYTE, qr.mode);
-		assertEquals("UTF8", qr.byteEncoding);
+		assertEquals(EciEncoding.UTF8, qr.byteEncoding);
 
 		encoder.reset();
 		qr = encoder.addAutomatic("123ASD").fixate();

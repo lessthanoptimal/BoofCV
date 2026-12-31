@@ -18,6 +18,8 @@
 
 package boofcv.alg.fiducial.qrcode;
 
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
 /// Information on different character encodings and ECI character sets
@@ -26,8 +28,8 @@ public class EciEncoding {
 	public static final String BINARY = "binary";
 
 	// Standard QR Code string encodings
-	public static final String UTF8 = "UTF8";
-	public static final String ISO8859_1 = "ISO8859_1";
+	public static final String UTF8 = "UTF-8";
+	public static final String ISO8859_1 = "ISO-8859-1";
 	public static final String JIS = "JIS";
 
 	/// Returns true if the message is well-formed UTF-8. Overlong encodings and values larger than U+10FFFF are not
@@ -121,39 +123,57 @@ public class EciEncoding {
 		return multibyte && isValidUTF8(Arrays.copyOf(message, start));
 	}
 
-	/// ECI designator to character set. Take from ZXing. The easily available, and out of date, QR Code specification
-	/// is missing this information as far as I can tell. The latest ISO is available for $50 on ISO's website.
-	public static String getEciCharacterSet( int designator ) {
+	/// ECI designator to character set. Designators are assigned by AIM and listed in
+	/// [Extended Channel Interpretations, Part 3: Register](https://web.aimglobal.org/external/wcpages/wcecommerce/eComItemDetailsPage.aspx?ItemID=805).
+	/// This table is based on ZXing, zxing-cpp, and Wikipedia. It hasn't been checked against the register.
+	///
+	/// @param designator ECI designator
+	/// @return The character set
+	/// @throws IllegalArgumentException If the designator is unknown
+	/// @throws java.nio.charset.UnsupportedCharsetException If Java doesn't support it, e.g. ISO 8859-10 and 8859-14.
+	/// A library such as ICU4J can add them, see [java.nio.charset.spi.CharsetProvider]
+	public static Charset getEciCharacterSet( int designator ) {
 		return switch (designator) {
-			case 0, 2 -> "Cp437";
-			case 1, 3 -> "ISO8859_1";
-			case 4 -> "ISO8859_2";
-			case 5 -> "ISO8859_3";
-			case 6 -> "ISO8859_4";
-			case 7 -> "ISO8859_5";
-			case 8 -> "ISO8859_6";
-			case 9 -> "ISO8859_7";
-			case 10 -> "ISO8859_8";
-			case 11 -> "ISO8859_9";
-			case 12 -> "ISO8859_10";
-			case 13 -> "ISO8859_11";
-			case 14 -> "ISO8859_12";
-			case 15 -> "ISO8859_13";
-			case 16 -> "ISO8859_14";
-			case 17 -> "ISO8859_15";
-			case 18 -> "ISO8859_16";
-			case 20 -> "SJIS";
-			case 21 -> "Cp1250";
-			case 22 -> "Cp1251";
-			case 23 -> "Cp1252";
-			case 24 -> "Cp1256";
-			case 25 -> "UnicodeBigUnmarked";
-			case 26 -> "UTF8";
-			case 27, 170 -> "ASCII";
-			case 28 -> "Big5";
-			case 29 -> "GB18030";
-			case 30 -> "EUC_KR";
-			default -> throw new IllegalArgumentException("Unknown ECI designator " + designator);
+			// Built into every version of Java
+			case 1, 3 -> StandardCharsets.ISO_8859_1;
+			case 25 -> StandardCharsets.UTF_16BE;
+			case 26 -> StandardCharsets.UTF_8;
+			case 27, 170 -> StandardCharsets.US_ASCII;
+			case 33 -> StandardCharsets.UTF_16LE;
+
+			// The rest are looked up by name and might not be supported
+			default -> {
+				String name = switch (designator) {
+					case 0, 2 -> "Cp437";
+					case 4 -> "ISO-8859-2";
+					case 5 -> "ISO-8859-3";
+					case 6 -> "ISO-8859-4";
+					case 7 -> "ISO-8859-5";
+					case 8 -> "ISO-8859-6";
+					case 9 -> "ISO-8859-7";
+					case 10 -> "ISO-8859-8";
+					case 11 -> "ISO-8859-9";
+					case 12 -> "ISO-8859-10";
+					case 13 -> "ISO-8859-11";
+					case 15 -> "ISO-8859-13";
+					case 16 -> "ISO-8859-14";
+					case 17 -> "ISO-8859-15";
+					case 18 -> "ISO-8859-16";
+					case 20 -> "Shift_JIS";
+					case 21 -> "windows-1250";
+					case 22 -> "windows-1251";
+					case 23 -> "windows-1252";
+					case 24 -> "windows-1256";
+					case 28 -> "Big5";
+					case 29, 32 -> "GB18030";
+					case 30 -> "EUC-KR";
+					case 31 -> "GBK";
+					case 34 -> "UTF-32BE";
+					case 35 -> "UTF-32LE";
+					default -> throw new IllegalArgumentException("Unknown ECI designator " + designator);
+				};
+				yield Charset.forName(name);
+			}
 		};
 	}
 }

@@ -226,7 +226,7 @@ public class AztecDecoder extends AztecMessageErrorCorrection implements Verbose
 		// The previous character set applies to everything that was read before this ECI
 		applyEci();
 		try {
-			charsetEci = Charset.forName(EciEncoding.getEciCharacterSet(designator));
+			charsetEci = EciEncoding.getEciCharacterSet(designator);
 		} catch (IllegalArgumentException e) {
 			if (verbose != null) verbose.println("Unsupported ECI designator " + designator);
 			return -1;

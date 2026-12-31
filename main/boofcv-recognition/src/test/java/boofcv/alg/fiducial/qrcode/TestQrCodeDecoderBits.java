@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -20,6 +20,8 @@ package boofcv.alg.fiducial.qrcode;
 
 import boofcv.testing.BoofStandardJUnit;
 import org.junit.jupiter.api.Test;
+
+import java.nio.charset.Charset;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -105,10 +107,19 @@ public class TestQrCodeDecoderBits extends BoofStandardJUnit {
 		var alg = new QrCodeDecoderBits(EciEncoding.UTF8, EciEncoding.BINARY);
 
 		int newBit = alg.decodeEci(bits, 0);
-		assertEquals("ISO8859_7", alg.encodingEci);
+		assertEquals(Charset.forName("ISO-8859-7"), alg.encodingEci);
 		assertEquals(8, newBit);
 	}
 
+	/// ISO 8859-10 is a valid ECI but isn't supported by Java
+	@Test void decodeEci_unsupported() {
+		var bits = new PackedBits8();
+		bits.append(12, 8, false);
+
+		var alg = new QrCodeDecoderBits(null, EciEncoding.ISO8859_1);
+		assertEquals(-1, alg.decodeEci(bits, 0));
+		assertEquals(QrCode.Failure.STRING_ENCODING_UNAVAILABLE, alg.utils.failureCause);
+	}
 
 	/**
 	 * Feed in a message which isn't encoded correctly and should cause an exception. It shouldn't

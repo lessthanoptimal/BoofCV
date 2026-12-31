@@ -48,7 +48,7 @@ public class QrCodeCodecBitsUtils implements VerbosePrint {
 	@Nullable String forceEncoding;
 
 	// Specified ECI encoding
-	@Nullable String encodingEci;
+	@Nullable Charset encodingEci;
 
 	// When automatically detecting the encoding, if it isn't UTF-8 it will use this encoding
 	public String defaultEncoding = EciEncoding.ISO8859_1;
@@ -201,7 +201,7 @@ public class QrCodeCodecBitsUtils implements VerbosePrint {
 	/// Selects which encoding to use for a BYTE mode message
 	private String selectByteEncoding( byte[] rawData ) {
 		if (encodingEci != null)
-			return encodingEci;
+			return encodingEci.name();
 
 		if (forceEncoding != null)
 			return forceEncoding;
