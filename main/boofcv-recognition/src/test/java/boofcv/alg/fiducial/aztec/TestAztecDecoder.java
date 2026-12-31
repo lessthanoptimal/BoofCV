@@ -23,6 +23,7 @@ import boofcv.testing.BoofStandardJUnit;
 import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
+import static java.nio.charset.StandardCharsets.UTF_16LE;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -217,6 +218,16 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 		assertEquals("A\u00e9\u20acB", decode(new AztecDecoder(), bits));
 	}
 
+	/// Example from section 16.5 in ISO/IEC 24778:2008
+	@Test void eci_standard() {
+		var bits = new PackedBits8();
+		appendBytes(bits, new byte[]{(byte)182});
+		appendFlag(bits, 1, 7);
+		appendBytes(bits, new byte[]{(byte)182});
+
+		assertEquals("\u00b6\u0416", decode(new AztecDecoder(), bits));
+	}
+
 	/// Each ECI only changes how the characters after it are converted
 	@Test void eci_multiple() {
 		var bits = new PackedBits8();
@@ -228,6 +239,25 @@ public class TestAztecDecoder extends BoofStandardJUnit {
 
 		// 0xA4 is a currency sign in ISO 8859-1 and a euro sign in ISO 8859-15
 		assertEquals("\u00a4\u20ac\u00e9", decode(new AztecDecoder(), bits));
+	}
+
+	/// ASCII characters also have multiple bytes in this character set
+	@Test void eci_utf16() {
+		var bits = new PackedBits8();
+		appendFlag(bits, 2, 3, 3);
+		appendBytes(bits, "A\u6728".getBytes(UTF_16LE));
+
+		assertEquals("A\u6728", decode(new AztecDecoder(), bits));
+	}
+
+	/// A character's bytes can be split across multiple BYTE segments
+	@Test void eci_splitCharacter() {
+		var bits = new PackedBits8();
+		appendFlag(bits, 2, 2, 6);
+		appendBytes(bits, new byte[]{(byte)0xC3});
+		appendBytes(bits, new byte[]{(byte)0xA9});
+
+		assertEquals("\u00e9", decode(new AztecDecoder(), bits));
 	}
 
 	/// The character set from an ECI must not be applied to the next marker
