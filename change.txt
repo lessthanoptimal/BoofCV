@@ -40,6 +40,8 @@ Version : 1.7.0
 - ConnectLinesGrid
   * Fixed distance between lines. Was only correct for horizontal and vertical lines
   * Fixed lines not being connected because of an unrelated line
+- HoughParametersFootOfNorm
+  * Fixed which lines are ignored when the image isn't square. It could skip valid lines and return lines with a slope of zero
 - BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
 - Aztec Code
   * Decoder returned the wrong value for control characters 27 to 31

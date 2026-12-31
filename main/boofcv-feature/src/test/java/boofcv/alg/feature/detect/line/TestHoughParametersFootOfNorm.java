@@ -21,10 +21,27 @@ package boofcv.alg.feature.detect.line;
 import boofcv.abst.feature.detect.extract.ConfigExtract;
 import boofcv.abst.feature.detect.extract.NonMaxSuppression;
 import boofcv.factory.feature.detect.extract.FactoryFeatureExtractor;
+import boofcv.struct.image.GrayF32;
 import boofcv.testing.BoofStandardJUnit;
 import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TestHoughParametersFootOfNorm extends BoofStandardJUnit {
+	/// Only points close to the image center are invalid
+	@Test void isTransformValid() {
+		var alg = new HoughParametersFootOfNorm(5);
+		alg.initialize(100, 200, new GrayF32(1, 1));
+
+		assertFalse(alg.isTransformValid(50, 100));
+		assertFalse(alg.isTransformValid(54, 96));
+		assertTrue(alg.isTransformValid(55, 100));
+		assertTrue(alg.isTransformValid(50, 95));
+		assertTrue(alg.isTransformValid(50, 50));
+	}
+
 	@Nested
 	class Gradient extends CommonHoughGradientChecks {
 		@Override
