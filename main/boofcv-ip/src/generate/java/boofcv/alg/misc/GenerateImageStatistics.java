@@ -88,12 +88,7 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	public void printHistogram() {
 		String sumType = input.getSumType();
 
-		out.print("\t/// Computes the histogram of intensity values for the image.\n" +
-				"\t///\n" +
-				"\t/// @param input (input) Image.\n" +
-				"\t/// @param minValue (input) Minimum possible intensity value\n" +
-				"\t/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the\n" +
-				"\t/// largest pixel value.\n" +
+		out.print("\t/// Computes the histogram of intensity values for the image. See [GImageStatistics#histogram] for details.\n" +
 				"\tpublic static void histogram( " + input.getSingleBandName() + " input, " + sumType + " minValue, int[] histogram ) {\n" +
 				"\t\tint N = input.width*input.height;\n" +
 				"\t\tif (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {\n" +
@@ -107,12 +102,8 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	public void printHistogramScaled() {
 		String sumType = input.getSumType();
 
-		out.print("\t/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.\n" +
-				"\t///\n" +
-				"\t/// @param input (input) Image.\n" +
-				"\t/// @param minValue (input) Minimum possible intensity value\n" +
-				"\t/// @param maxValue (input) Maximum possible intensity value, inclusive\n" +
-				"\t/// @param histogram (output) Storage for histogram. Its length is the number of bins.\n" +
+		out.print("\t/// Computes a histogram with image intensity rescaled into equally spaced bins. See\n" +
+				"\t/// [GImageStatistics#histogramScaled] for details.\n" +
 				"\tpublic static void histogramScaled( " + input.getSingleBandName() + " input, " + sumType + " minValue, " + sumType + " maxValue, int[] histogram ) {\n" +
 				"\t\tint N = input.width*input.height;\n" +
 				"\t\tif (BoofConcurrency.USE_CONCURRENT && N >= BoofConcurrency.SMALL_IMAGE) {\n" +
@@ -128,9 +119,7 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	}
 
 	public void printSum( ImageFamily family ) {
-		out.print("\t/// Returns the sum of all the pixels in the image.\n" +
-				"\t///\n" +
-				"\t/// @param input Input image. Not modified.\n" +
+		out.print("\t/// Returns the sum of all the pixels in the image. See [GImageStatistics#sum] for details.\n" +
 				"\tpublic static " + totalType() + " sum( " + input.getImageName(family) + " input ) {\n" +
 				"\n" +
 				"\t\tint N = input.width*input.height;\n" +
@@ -165,10 +154,7 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 		String columns = family == ImageFamily.INTERLEAVED ? "*img.numBands" : "";
 		String sumType = input.isInteger() ? "double" : input.getSumType();
 
-		out.print("\t/// Returns the mean pixel intensity value.\n" +
-				"\t///\n" +
-				"\t/// @param img Input image. Not modified.\n" +
-				"\t/// @return Mean pixel intensity value\n" +
+		out.print("\t/// Returns the mean pixel intensity value. See [GImageStatistics#mean] for details.\n" +
 				"\tpublic static " + sumType + " mean( " + input.getImageName(family) + " img ) {\n" +
 				"\t\treturn sum(img)/(" + sumType + ")(img.width*img.height" + columns + ");\n" +
 				"\t}\n\n");
@@ -178,11 +164,7 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 
 		String sumType = input.isInteger() ? "double" : input.getSumType();
 
-		out.print("\t/// Computes the variance of pixel intensity values inside the image.\n" +
-				"\t///\n" +
-				"\t/// @param img Input image. Not modified.\n" +
-				"\t/// @param mean Mean pixel intensity value.\n" +
-				"\t/// @return Pixel variance\n" +
+		out.print("\t/// Computes the variance of pixel intensity values inside the image. See [GImageStatistics#variance] for details.\n" +
 				"\tpublic static " + sumType + " variance( " + input.getSingleBandName() + " img, " + sumType + " mean ) {\n" +
 				"\n" +
 				"\t\tint N = img.width*img.height;\n" +
@@ -197,10 +179,7 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	private class GenerateMin extends InitValue {
 		public GenerateMin() {
 			super("min", "v < output",
-					"\t/// Returns the minimum element value.\n" +
-							"\t///\n" +
-							"\t/// @param input Input image. Not modified.\n" +
-							"\t/// @return Minimum pixel value."
+					"\t/// Returns the minimum element value. See [GImageStatistics#min] for details."
 			);
 		}
 
@@ -210,10 +189,7 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	private class GenerateMax extends InitValue {
 		public GenerateMax() {
 			super("max", "v > output",
-					"\t/// Returns the maximum element value.\n" +
-							"\t///\n" +
-							"\t/// @param input Input image. Not modified.\n" +
-							"\t/// @return Maximum pixel value."
+					"\t/// Returns the maximum element value. See [GImageStatistics#max] for details."
 			);
 		}
 
@@ -223,10 +199,7 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	private class GenerateMinAbs extends InitValue {
 		public GenerateMinAbs() {
 			super("minAbs", "v < output",
-					"\t/// Returns the minimum absolute value of all the elements.\n" +
-							"\t///\n" +
-							"\t/// @param input Input image. Not modified.\n" +
-							"\t/// @return Minimum absolute pixel value."
+					"\t/// Returns the minimum absolute value of all the elements. See [GImageStatistics#minAbs] for details."
 			);
 		}
 
@@ -241,10 +214,7 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	private class GenerateMaxAbs extends InitValue {
 		public GenerateMaxAbs() {
 			super("maxAbs", "v > output",
-					"\t/// Returns the maximum absolute value of all the elements.\n" +
-							"\t///\n" +
-							"\t/// @param input Input image. Not modified.\n" +
-							"\t/// @return Maximum absolute pixel value."
+					"\t/// Returns the maximum absolute value of all the elements. See [GImageStatistics#maxAbs] for details."
 			);
 		}
 
@@ -259,22 +229,14 @@ public class GenerateImageStatistics extends CodeGeneratorBase {
 	private class GenerateMeanDiffSq extends GenerateDifference {
 		public GenerateMeanDiffSq() {
 			super("meanDiffSq", "difference*difference",
-					"\t/// Computes the mean squared error (MSE) between the two images.\n" +
-							"\t///\n" +
-							"\t/// @param imgA first image. Not modified.\n" +
-							"\t/// @param imgB second image. Not modified.\n" +
-							"\t/// @return error between the two images.");
+					"\t/// Computes the mean squared error (MSE) between the two images. See [GImageStatistics#meanDiffSq] for details.");
 		}
 	}
 
 	private class GenerateMeanDiffAbs extends GenerateDifference {
 		public GenerateMeanDiffAbs() {
 			super("meanDiffAbs", "Math.abs(difference)",
-					"\t/// Computes the mean of absolute value error between the two images.\n" +
-							"\t///\n" +
-							"\t/// @param imgA first image. Not modified.\n" +
-							"\t/// @param imgB second image. Not modified.\n" +
-							"\t/// @return error between the two images.");
+					"\t/// Computes the mean absolute error (MAE) between the two images. See [GImageStatistics#meanDiffAbs] for details.");
 		}
 	}
 
