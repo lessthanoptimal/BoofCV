@@ -126,6 +126,16 @@ public class AztecCode {
 		return wordsErrorCorrection/(double)messageWordCount;
 	}
 
+	/// Symbology identifier from Table F.1 in ISO/IEC 24778:2008. Scanners add it to the front of the message when
+	/// they transmit it. ECIs aren't included since [#message] has already been converted into text.
+	public String getSymbologyIdentifier() {
+		return switch (format) {
+			case UNSPECIFIED -> "]z0";
+			case GS1 -> "]z1";
+			case INDUSTRY -> "]z2";
+		};
+	}
+
 	@SuppressWarnings({"NullAway"})
 	public void reset() {
 		dataLayers = 0;
