@@ -67,6 +67,16 @@ public class TestAztecCode extends BoofStandardJUnit {
 		assertEquals(expected, marker.getMarkerWidthSquares());
 	}
 
+	/// Compare against Table F.1 in ISO/IEC 24778:2008
+	@Test void getSymbologyIdentifier() {
+		var marker = new AztecCode();
+		assertEquals("]z0", marker.getSymbologyIdentifier());
+		marker.format = AztecCode.Format.GS1;
+		assertEquals("]z1", marker.getSymbologyIdentifier());
+		marker.format = AztecCode.Format.INDUSTRY;
+		assertEquals("]z2", marker.getSymbologyIdentifier());
+	}
+
 	@Test void getLocatorRingCount() {
 		var marker = new AztecCode();
 		marker.dataLayers = 10; // distraction. Shouldn't change results
