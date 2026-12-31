@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -24,6 +24,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestAztecCode extends BoofStandardJUnit {
+	@Test void setTo() {checkSetTo(AztecCode.class, true);}
+
+	@Test void reset() throws Exception {checkReset(AztecCode.class, "reset");}
+
 	/** Compare against table in specification */
 	@Test void getSizeSquares() {
 		var marker = new AztecCode();

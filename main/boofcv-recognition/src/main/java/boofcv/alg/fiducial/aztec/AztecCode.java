@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -134,6 +134,7 @@ public class AztecCode {
 	@SuppressWarnings({"NullAway"})
 	public void reset() {
 		dataLayers = 0;
+		messageWordCount = 0;
 		structure = Structure.COMPACT;
 		message = "";
 		rawbits = null;
