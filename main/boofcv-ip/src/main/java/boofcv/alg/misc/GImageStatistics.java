@@ -20,7 +20,8 @@ package boofcv.alg.misc;
 
 import boofcv.struct.image.*;
 
-/// Generalized version of [ImageStatistics]. Type checking is performed at runtime instead of at compile type.
+/// Generalized version of [ImageStatistics]. Type checking is performed at runtime instead of at compile time.
+@SuppressWarnings({"rawtypes", "unchecked"})
 public class GImageStatistics {
 	/// Returns the absolute value of the element with the smallest absolute value, across all bands
 	///
@@ -67,8 +68,7 @@ public class GImageStatistics {
 			} else {
 				throw new IllegalArgumentException("Unknown Image Type: " + input.getClass().getSimpleName());
 			}
-		} else if (input instanceof Planar) {
-			Planar pl = (Planar)input;
+		} else if (input instanceof Planar pl) {
 			int N = pl.getNumBands();
 			if (N == 0)
 				throw new IllegalArgumentException("Must have at least one band");
@@ -127,8 +127,7 @@ public class GImageStatistics {
 			} else {
 				throw new IllegalArgumentException("Unknown Image Type: " + input.getClass().getSimpleName());
 			}
-		} else if (input instanceof Planar) {
-			Planar pl = (Planar)input;
+		} else if (input instanceof Planar pl) {
 			int N = pl.getNumBands();
 			if (N == 0)
 				throw new IllegalArgumentException("Must have at least one band");
@@ -187,8 +186,7 @@ public class GImageStatistics {
 			} else {
 				throw new IllegalArgumentException("Unknown Image Type");
 			}
-		} else if (input instanceof Planar) {
-			Planar pl = (Planar)input;
+		} else if (input instanceof Planar pl) {
 			int N = pl.getNumBands();
 			if (N == 0)
 				throw new IllegalArgumentException("Must have at least one band");
@@ -247,8 +245,7 @@ public class GImageStatistics {
 			} else {
 				throw new IllegalArgumentException("Unknown Image Type: " + input.getClass().getSimpleName());
 			}
-		} else if (input instanceof Planar) {
-			Planar pl = (Planar)input;
+		} else if (input instanceof Planar pl) {
 			int N = pl.getNumBands();
 			if (N == 0)
 				throw new IllegalArgumentException("Must have at least one band");
@@ -308,9 +305,8 @@ public class GImageStatistics {
 			} else {
 				throw new IllegalArgumentException("Unknown image Type");
 			}
-		} else if (input instanceof Planar) {
+		} else if (input instanceof Planar in) {
 			double sum = 0;
-			Planar in = (Planar)input;
 			for (int i = 0; i < in.getNumBands(); i++) {
 				sum += sum(in.getBand(i));
 			}
@@ -366,9 +362,8 @@ public class GImageStatistics {
 			} else {
 				throw new IllegalArgumentException("Unknown image Type");
 			}
-		} else if (input instanceof Planar) {
+		} else if (input instanceof Planar in) {
 			double mean = 0;
-			Planar in = (Planar)input;
 			for (int i = 0; i < in.getNumBands(); i++) {
 				mean += mean(in.getBand(i));
 			}
@@ -453,10 +448,9 @@ public class GImageStatistics {
 			} else {
 				throw new IllegalArgumentException("Unknown image Type");
 			}
-		} else if (inputA instanceof Planar) {
+		} else if (inputA instanceof Planar inA) {
 			double mean = 0;
-			Planar inA = (Planar)inputA;
-			Planar inB = (Planar)inputB;
+			var inB = (Planar)inputB;
 			for (int i = 0; i < inA.getNumBands(); i++) {
 				mean += meanDiffSq(inA.getBand(i), inB.getBand(i));
 			}
@@ -513,10 +507,9 @@ public class GImageStatistics {
 			} else {
 				throw new IllegalArgumentException("Unknown image Type");
 			}
-		} else if (inputA instanceof Planar) {
+		} else if (inputA instanceof Planar inA) {
 			double mean = 0;
-			Planar inA = (Planar)inputA;
-			Planar inB = (Planar)inputB;
+			var inB = (Planar)inputB;
 			for (int i = 0; i < inA.getNumBands(); i++) {
 				mean += meanDiffAbs(inA.getBand(i), inB.getBand(i));
 			}
@@ -526,13 +519,14 @@ public class GImageStatistics {
 		}
 	}
 
-	/// Computes the histogram of intensity values for the image. For floating point images it is rounded
-	/// to the nearest integer using "(int)value".
+	/// Computes the histogram of intensity values for the image. Each bin is one intensity value and the first bin is
+	/// minValue. Floating point images are truncated to an integer using "(int)(value - minValue)".
 	///
 	/// @param input (input) Image.
-	/// @param minValue (input) Minimum possible intensity value   Ignored for unsigned images.
-	/// @param histogram (output) Storage for histogram. Number of elements must be equal to max value.
-	public static void histogram( ImageGray input, double minValue, int histogram[] ) {
+	/// @param minValue (input) Minimum possible intensity value
+	/// @param histogram (output) Storage for histogram. Must have an element for every value from minValue to the
+	/// largest pixel value.
+	public static void histogram( ImageGray input, double minValue, int[] histogram ) {
 		if (GrayU8.class == input.getClass()) {
 			ImageStatistics.histogram((GrayU8)input, (int)minValue, histogram);
 		} else if (GrayS8.class == input.getClass()) {
@@ -554,13 +548,15 @@ public class GImageStatistics {
 		}
 	}
 
-	/// Computes the histogram of intensity values for the image while scaling the range to match the histogram.
+	/// Computes the histogram after rescaling intensity values to fit inside `histogram`. All bins cover an equal range
+	/// of values. This is useful when the range of values is large and a bin for each value would be too sparse to show
+	/// the shape of the distribution. E.g. GrayU16 with pixel values from 0 to 65535 could instead use 200 bins.
 	///
-	/// @param input (input) Image.
+	/// @param input (input) Image. All pixels must have a value from minValue to maxValue.
 	/// @param minValue (input) Minimum possible intensity value
 	/// @param maxValue (input) Maximum possible intensity value, inclusive
-	/// @param histogram (output) Storage for histogram. Its length is the number of bins.
-	public static void histogramScaled( ImageGray input, double minValue, double maxValue, int histogram[] ) {
+	/// @param histogram (output) Storage for histogram. Its length specifies the number of bins.
+	public static void histogramScaled( ImageGray input, double minValue, double maxValue, int[] histogram ) {
 		if (GrayU8.class == input.getClass()) {
 			ImageStatistics.histogramScaled((GrayU8)input, (int)minValue, (int)maxValue, histogram);
 		} else if (GrayS8.class == input.getClass()) {
