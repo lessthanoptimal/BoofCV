@@ -18,23 +18,17 @@
 
 package boofcv.alg.interpolate.impl;
 
-import boofcv.alg.interpolate.InterpolateRectangle;
-import boofcv.struct.image.GrayF32;
-import boofcv.struct.image.GrayS16;
-import boofcv.struct.image.ImageType;
 
+import boofcv.alg.interpolate.InterpolateRectangle;
+import boofcv.struct.image.GrayS16;
+import boofcv.struct.image.GrayF32;
+import boofcv.struct.image.ImageType;
 import javax.annotation.Generated;
 
-/**
- * <p>
- * Performs bilinear interpolation to extract values between pixels in an image.
- * Image borders are detected and handled appropriately.
- * </p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateBilinearRectangle</p>
- *
- * @author Peter Abeles
- */
+/// Performs bilinear interpolation to extract values between pixels in an image.
+/// Image borders are detected and handled appropriately.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateBilinearRectangle
 @Generated("boofcv.alg.interpolate.impl.GenerateBilinearRectangle")
 public class BilinearRectangle_S16 implements InterpolateRectangle<GrayS16> {
 

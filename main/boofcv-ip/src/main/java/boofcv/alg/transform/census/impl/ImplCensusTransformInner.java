@@ -25,13 +25,9 @@ import javax.annotation.Generated;
 
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
-/**
- * Implementations of Census transform.
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplCensusTransformInner</p>
- *
- * @author Peter Abeles
- */
+/// Implementations of Census transform.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImplCensusTransformInner
 @Generated("boofcv.alg.transform.census.impl.GenerateImplCensusTransformInner")
 @SuppressWarnings({"NarrowingCompoundAssignment"})
 public class ImplCensusTransformInner {

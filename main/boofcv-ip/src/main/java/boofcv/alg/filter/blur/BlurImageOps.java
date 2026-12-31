@@ -42,14 +42,10 @@ import pabeles.concurrency.GrowArray;
 
 import javax.annotation.Generated;
 
-/**
- * Catch all class for function which "blur" an image, typically used to "reduce" the amount
- * of noise in the image.
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateBlurImageOps</p>
- *
- * @author Peter Abeles
- */
+/// Catch all class for function which "blur" an image, typically used to "reduce" the amount
+/// of noise in the image.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateBlurImageOps
 @Generated("boofcv.alg.filter.blur.GenerateBlurImageOps")
 @SuppressWarnings("Duplicates")
 public class BlurImageOps {

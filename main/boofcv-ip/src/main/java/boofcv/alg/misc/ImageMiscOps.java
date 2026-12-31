@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -18,28 +18,24 @@
 
 package boofcv.alg.misc;
 
+import boofcv.misc.BoofLambdas;
+import boofcv.struct.image.*;
 import boofcv.alg.InputSanityCheck;
+import boofcv.concurrency.BoofConcurrency;
 import boofcv.alg.misc.impl.ImplImageMiscOps;
 import boofcv.alg.misc.impl.ImplImageMiscOps_MT;
-import boofcv.concurrency.BoofConcurrency;
-import boofcv.misc.BoofLambdas;
 import boofcv.struct.border.ImageBorder_F32;
 import boofcv.struct.border.ImageBorder_F64;
 import boofcv.struct.border.ImageBorder_S32;
 import boofcv.struct.border.ImageBorder_S64;
-import boofcv.struct.image.*;
 import org.jetbrains.annotations.Nullable;
-
 import javax.annotation.Generated;
+
 import java.util.Random;
 
-/**
- * Basic image operations which have no place better to go.
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImageMiscOps</p>
- *
- * @author Peter Abeles
- */
+/// Basic image operations which have no place better to go.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImageMiscOps
 @Generated("boofcv.alg.misc.GenerateImageMiscOps")
 public class ImageMiscOps {
 	/**

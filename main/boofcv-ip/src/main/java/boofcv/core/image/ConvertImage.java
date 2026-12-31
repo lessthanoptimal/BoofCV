@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -19,21 +19,20 @@
 package boofcv.core.image;
 
 import boofcv.concurrency.BoofConcurrency;
-import boofcv.core.image.impl.*;
+import boofcv.core.image.impl.ImplConvertImage;
+import boofcv.core.image.impl.ImplConvertImage_MT;
+import boofcv.core.image.impl.ImplConvertPlanarToGray;
+import boofcv.core.image.impl.ImplConvertPlanarToGray_MT;
+import boofcv.core.image.impl.ConvertInterleavedToSingle;
+import boofcv.core.image.impl.ConvertInterleavedToSingle_MT;
 import boofcv.struct.image.*;
 
 import javax.annotation.processing.Generated;
 
-/**
- * <p>
- * Functions for converting between different image types. Pixel values are converted by typecasting.
- * When converting between signed and unsigned types, care should be taken to avoid numerical overflow.
- * </p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateConvertImage</p>
- *
- * @author Peter Abeles
- */
+/// Functions for converting between different image types. Pixel values are converted by typecasting.
+/// When converting between signed and unsigned types, care should be taken to avoid numerical overflow.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateConvertImage
 @Generated("boofcv.core.image.GenerateConvertImage")
 @SuppressWarnings("Duplicates")
 public class ConvertImage {
@@ -349,7 +348,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link Planar} into a {@link ImageGray} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input Input Planar image that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -396,7 +395,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link InterleavedU8} into a {@link GrayU8} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input (Input) The ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -419,7 +418,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedU8} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -441,7 +440,7 @@ public class ConvertImage {
 	}
 
 	/**
-	 * Converts pixel values in the input image into an integer values from 0 to numValues.
+	 * Converts pixel values in the input image into an integer values from 0 to numValues. 
 	 * @param input Input image
 	 * @param min minimum input pixel value, inclusive
 	 * @param max maximum input pixel value, inclusive
@@ -784,7 +783,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link Planar} into a {@link ImageGray} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input Input Planar image that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -831,7 +830,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link InterleavedS8} into a {@link GrayS8} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input (Input) The ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -854,7 +853,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedS8} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -876,7 +875,7 @@ public class ConvertImage {
 	}
 
 	/**
-	 * Converts pixel values in the input image into an integer values from 0 to numValues.
+	 * Converts pixel values in the input image into an integer values from 0 to numValues. 
 	 * @param input Input image
 	 * @param min minimum input pixel value, inclusive
 	 * @param max maximum input pixel value, inclusive
@@ -1219,7 +1218,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link Planar} into a {@link ImageGray} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input Input Planar image that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -1266,7 +1265,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link InterleavedU16} into a {@link GrayU16} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input (Input) The ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -1289,7 +1288,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedU16} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -1311,7 +1310,7 @@ public class ConvertImage {
 	}
 
 	/**
-	 * Converts pixel values in the input image into an integer values from 0 to numValues.
+	 * Converts pixel values in the input image into an integer values from 0 to numValues. 
 	 * @param input Input image
 	 * @param min minimum input pixel value, inclusive
 	 * @param max maximum input pixel value, inclusive
@@ -1654,7 +1653,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link Planar} into a {@link ImageGray} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input Input Planar image that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -1701,7 +1700,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link InterleavedS16} into a {@link GrayS16} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input (Input) The ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -1724,7 +1723,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedS16} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -1746,7 +1745,7 @@ public class ConvertImage {
 	}
 
 	/**
-	 * Converts pixel values in the input image into an integer values from 0 to numValues.
+	 * Converts pixel values in the input image into an integer values from 0 to numValues. 
 	 * @param input Input image
 	 * @param min minimum input pixel value, inclusive
 	 * @param max maximum input pixel value, inclusive
@@ -2089,7 +2088,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link Planar} into a {@link ImageGray} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input Input Planar image that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -2136,7 +2135,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link InterleavedS32} into a {@link GrayS32} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input (Input) The ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -2159,7 +2158,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedS32} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -2181,7 +2180,7 @@ public class ConvertImage {
 	}
 
 	/**
-	 * Converts pixel values in the input image into an integer values from 0 to numValues.
+	 * Converts pixel values in the input image into an integer values from 0 to numValues. 
 	 * @param input Input image
 	 * @param min minimum input pixel value, inclusive
 	 * @param max maximum input pixel value, inclusive
@@ -2524,7 +2523,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link Planar} into a {@link ImageGray} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input Input Planar image that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -2571,7 +2570,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link InterleavedS64} into a {@link GrayS64} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input (Input) The ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -2594,7 +2593,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedS64} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -2616,7 +2615,7 @@ public class ConvertImage {
 	}
 
 	/**
-	 * Converts pixel values in the input image into an integer values from 0 to numValues.
+	 * Converts pixel values in the input image into an integer values from 0 to numValues. 
 	 * @param input Input image
 	 * @param min minimum input pixel value, inclusive
 	 * @param max maximum input pixel value, inclusive
@@ -2959,7 +2958,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link Planar} into a {@link ImageGray} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input Input Planar image that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -3006,7 +3005,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link InterleavedF32} into a {@link GrayF32} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input (Input) The ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -3029,7 +3028,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedF32} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -3051,7 +3050,7 @@ public class ConvertImage {
 	}
 
 	/**
-	 * Converts pixel values in the input image into an integer values from 0 to numValues.
+	 * Converts pixel values in the input image into an integer values from 0 to numValues. 
 	 * @param input Input image
 	 * @param min minimum input pixel value, inclusive
 	 * @param max maximum input pixel value, inclusive
@@ -3394,7 +3393,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link Planar} into a {@link ImageGray} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input Input Planar image that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -3441,7 +3440,7 @@ public class ConvertImage {
 	/**
 	 * Converts a {@link InterleavedF64} into a {@link GrayF64} by computing the average value of each pixel
 	 * across all the bands.
-	 *
+	 * 
 	 * @param input (Input) The ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The single band output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -3464,7 +3463,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedF64} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -3486,7 +3485,7 @@ public class ConvertImage {
 	}
 
 	/**
-	 * Converts pixel values in the input image into an integer values from 0 to numValues.
+	 * Converts pixel values in the input image into an integer values from 0 to numValues. 
 	 * @param input Input image
 	 * @param min minimum input pixel value, inclusive
 	 * @param max maximum input pixel value, inclusive
@@ -3520,7 +3519,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedU8} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.
@@ -3543,7 +3542,7 @@ public class ConvertImage {
 
 	/**
 	 * Converts a {@link InterleavedF32} into the equivalent {@link Planar}
-	 *
+	 * 
 	 * @param input (Input) ImageInterleaved that is being converted. Not modified.
 	 * @param output (Optional) The output image. If null a new image is created. Modified.
 	 * @return Converted image.

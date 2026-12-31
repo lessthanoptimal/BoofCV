@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -26,13 +26,9 @@ import boofcv.struct.image.*;
 
 import javax.annotation.Generated;
 
-/**
- * Down convolution with kernel renormalization around image borders. Unoptimized naive implementation.
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateConvolveDownNormalizedNaive</p>
- *
- * @author Peter Abeles
- */
+/// Down convolution with kernel renormalization around image borders. Unoptimized naive implementation.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateConvolveDownNormalizedNaive
 @Generated("boofcv.alg.filter.convolve.down.GenerateConvolveDownNormalizedNaive")
 public class ConvolveDownNormalizedNaive {
 

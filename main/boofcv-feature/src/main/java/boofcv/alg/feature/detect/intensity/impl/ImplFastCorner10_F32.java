@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -22,16 +22,10 @@ import boofcv.struct.image.GrayF32;
 
 import javax.annotation.Generated;
 
-/**
- * <p>
- * Contains logic for detecting fast corners. Pixels are sampled such that they can eliminate the most
- * number of possible corners, reducing the number of samples required.
- * </p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplFastCorner</p>
- *
- * @author Peter Abeles
- */
+/// Contains logic for detecting fast corners. Pixels are sampled such that they can eliminate the most
+/// number of possible corners, reducing the number of samples required.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImplFastCorner
 @Generated("boofcv.alg.feature.detect.intensity.impl.GenerateImplFastCorner")
 public class ImplFastCorner10_F32 extends ImplFastHelper_F32 {
 	public ImplFastCorner10_F32(float pixelTol) {

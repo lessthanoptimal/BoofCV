@@ -34,13 +34,9 @@ import pabeles.concurrency.GrowArray;
 
 import javax.annotation.Generated;
 
-/**
- * <p>Convolves a mean filter across the image. The mean value of all the pixels are computed inside the kernel.</p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateConvolveImageMean</p>
- *
- * @author Peter Abeles
- */
+/// Convolves a mean filter across the image. The mean value of all the pixels are computed inside the kernel.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateConvolveImageMean
 @Generated("boofcv.alg.filter.convolve.GenerateConvolveImageMean")
 public class ConvolveImageMean {
 	/// Images with fewer pixels than this are processed single threaded by vertical(), since dispatching to

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -18,30 +18,26 @@
 
 package boofcv.alg.filter.convolve.noborder;
 
-import boofcv.struct.convolve.Kernel1D_S32;
-import boofcv.struct.convolve.Kernel2D_S32;
+import boofcv.misc.BoofMiscOps;
+import boofcv.struct.convolve.*;
+import pabeles.concurrency.GrowArray;
+import org.jetbrains.annotations.Nullable;
 import boofcv.struct.image.GrayS32;
-
+import org.ddogleg.struct.DogArray_I32;
 import javax.annotation.Generated;
+import boofcv.concurrency.*;
+import java.util.Arrays;
 
 //CONCURRENT_CLASS_NAME ConvolveImageUnrolled_SB_MT_S32_S32
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
-/**
- * <p>
- * Unrolls the convolution kernel to reduce array accessing and save often used variables to the stack.
- * </p>
- *
- * <p>
- * Unrolling the image being convolved resulting in an additional 10% performance boost on a Core i7 processor,
- * see commented out code below. Due to the added complexity it was decided that this performance boost was
- * not worth it. By comparison, unrolling the kernel causes a performance boost between 2 and 3 times.
- * </p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateConvolvedUnrolled_SB</p>
- *
- * @author Peter Abeles
- */
+/// Unrolls the convolution kernel to reduce array accessing and save often used variables to the stack.
+///
+/// Unrolling the image being convolved resulting in an additional 10% performance boost on a Core i7 processor,
+/// see commented out code below. Due to the added complexity it was decided that this performance boost was
+/// not worth it. By comparison, unrolling the kernel causes a performance boost between 2 and 3 times.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateConvolvedUnrolled_SB
 @Generated("boofcv.alg.filter.convolve.noborder.GenerateConvolvedUnrolled_SB")
 @SuppressWarnings({"ForLoopReplaceableByForEach","Duplicates"})
 public class ConvolveImageUnrolled_SB_S32_S32 {

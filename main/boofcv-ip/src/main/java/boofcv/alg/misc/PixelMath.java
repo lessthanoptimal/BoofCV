@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -18,22 +18,19 @@
 
 package boofcv.alg.misc;
 
-import boofcv.alg.InputSanityCheck;
-import boofcv.alg.misc.PixelMathLambdas.*;
-import boofcv.alg.misc.impl.ImplPixelMath;
-import boofcv.alg.misc.impl.ImplPixelMath_MT;
-import boofcv.concurrency.BoofConcurrency;
 import boofcv.struct.image.*;
 
+import boofcv.alg.misc.PixelMathLambdas.*;
+import boofcv.alg.misc.impl.ImplPixelMath_MT;
+import boofcv.alg.misc.impl.ImplPixelMath;
+import boofcv.concurrency.BoofConcurrency;
+import boofcv.alg.InputSanityCheck;
 import javax.annotation.Generated;
 
-/**
- * Functions which perform basic arithmetic (e.g. addition, subtraction, multiplication, or division) on a pixel by pixel basis.
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GeneratePixelMath</p>
- *
- * @author Peter Abeles
- */
+/// Functions which perform basic arithmetic (e.g. addition, subtraction, multiplication, or division) on a pixel
+/// by pixel basis.
+///
+/// DO NOT MODIFY. Automatically generated code created by GeneratePixelMath
 @Generated("boofcv.alg.misc.GeneratePixelMath")
 public class PixelMath {
 	/**

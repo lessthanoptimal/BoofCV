@@ -18,18 +18,18 @@
 
 package boofcv.alg.misc;
 
-import boofcv.alg.misc.PixelMathLambdas.*;
 import boofcv.struct.image.*;
 
+import boofcv.alg.misc.PixelMathLambdas.*;
+import boofcv.alg.misc.impl.ImplPixelMath_MT;
+import boofcv.alg.misc.impl.ImplPixelMath;
+import boofcv.concurrency.BoofConcurrency;
+import boofcv.alg.InputSanityCheck;
 import javax.annotation.Generated;
 
-/**
- * Generalized version of {@link PixelMath}. Type checking is performed at runtime instead of at compile type.
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateGPixelMath</p>
-
- * @author Peter Abeles
- */
+/// Generalized version of [PixelMath]. Type checking is performed at runtime instead of at compile time.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateGPixelMath
 @Generated("boofcv.alg.misc.GenerateGPixelMath")
 public class GPixelMath {
 

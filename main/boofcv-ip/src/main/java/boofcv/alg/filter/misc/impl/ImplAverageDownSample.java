@@ -27,16 +27,10 @@ import javax.annotation.Generated;
 
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
-/**
- * <p> * Overlays a rectangular grid on top of the src image and computes the average value within each cell
- * which is then written into the dst image. The dst image must be smaller than or equal to the src image.</p>
- *
- * <p>
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateImplAverageDownSample</p>
- *
- * @author Peter Abeles
- */
+/// Overlays a rectangular grid on top of the src image and computes the average value within each cell
+/// which is then written into the dst image. The dst image must be smaller than or equal to the src image.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateImplAverageDownSample
 @Generated("boofcv.alg.filter.misc.impl.GenerateImplAverageDownSample")
 public class ImplAverageDownSample {
 

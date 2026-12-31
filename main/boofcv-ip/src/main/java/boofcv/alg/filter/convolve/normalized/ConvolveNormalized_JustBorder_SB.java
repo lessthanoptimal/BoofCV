@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -22,6 +22,8 @@ import boofcv.misc.BoofMiscOps;
 import boofcv.struct.convolve.*;
 import boofcv.struct.image.*;
 import org.ddogleg.struct.DogArray_I32;
+import org.ddogleg.struct.DogArray_F32;
+import org.ddogleg.struct.DogArray_F64;
 import org.jetbrains.annotations.Nullable;
 import pabeles.concurrency.GrowArray;
 
@@ -29,17 +31,10 @@ import javax.annotation.Generated;
 
 //CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;
 
-/**
- * <p>
- * Convolves a 1D kernel in the horizontal or vertical direction across an image's border only, while re-normalizing the
- * kernel sum to one. The kernel MUST be smaller than the image.
- * </p>
- * 
- *
- * <p>DO NOT MODIFY. Automatically generated code created by GenerateConvolveNormalized_JustBorder_SB</p>
- *
- * @author Peter Abeles
- */
+/// Convolves a 1D kernel in the horizontal or vertical direction across an image's border only, while re-normalizing the
+/// kernel sum to one. The kernel MUST be smaller than the image.
+///
+/// DO NOT MODIFY. Automatically generated code created by GenerateConvolveNormalized_JustBorder_SB
 @Generated("boofcv.alg.filter.convolve.normalized.GenerateConvolveNormalized_JustBorder_SB")
 @SuppressWarnings({"ForLoopReplaceableByForEach","Duplicates"})
 public class ConvolveNormalized_JustBorder_SB {
