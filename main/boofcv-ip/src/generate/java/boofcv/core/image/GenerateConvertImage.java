@@ -69,7 +69,7 @@ public class GenerateConvertImage extends CodeGeneratorBase {
 				"\n" +
 				"/// Functions for converting between different image types. Pixel values are converted by typecasting.\n" +
 				"/// When converting between signed and unsigned types, care should be taken to avoid numerical overflow.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings(\"Duplicates\")\n" +
 				"public class "+className+" {\n\n");
 	}

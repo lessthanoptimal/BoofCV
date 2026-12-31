@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -61,7 +61,7 @@ public class GenerateImageBandMath extends CodeGeneratorBase {
 				" * a single image. Can be used to perform projections such as\n" +
 				" * minimum, maximum, average, median, standard Deviation.\n" +
 				" */\n" +
-				generateDocString("Nico Stuurman","Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings(\"Duplicates\")\n" +
 				"public class " + className + " {\n\n");
 	}

@@ -74,7 +74,7 @@ public class GenerateImplSsdCorner extends CodeGeneratorBase {
 		out.print("//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n\n");
 
 		out.print("/// Implementation of [ImplSsdCornerBase] for [" + typeInput + "].\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class " + className + " extends ImplSsdCornerBox<" + typeInput + "," + typeOutput + "> {\n" +
 				"\n" +
 				"\tprivate GrowArray<WorkSpace> workspaces = new GrowArray<>(() -> new WorkSpace(0));\n" +

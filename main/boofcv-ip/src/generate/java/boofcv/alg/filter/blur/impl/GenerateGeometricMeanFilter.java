@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -60,7 +60,7 @@ public class GenerateGeometricMeanFilter extends CodeGeneratorBase {
 				" * <ol>\n" +
 				" *      <li> Rafael C. Gonzalez and Richard E. Woods, \"Digital Image Processing\" 4nd Ed. 2018.</li>\n" +
 				" * </ol>\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class " + className + " {\n");
 	}
 

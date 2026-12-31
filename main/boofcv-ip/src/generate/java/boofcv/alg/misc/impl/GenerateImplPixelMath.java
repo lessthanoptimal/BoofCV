@@ -72,7 +72,7 @@ public class GenerateImplPixelMath extends CodeGeneratorBase {
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
 				"/// Implementation of algorithms in PixelMath\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings(\"Duplicates\")\n" +
 				"public class " + className + " {\n\n");
 	}

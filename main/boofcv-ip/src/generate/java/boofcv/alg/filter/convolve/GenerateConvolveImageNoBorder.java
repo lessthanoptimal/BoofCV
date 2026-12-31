@@ -81,7 +81,7 @@ public class GenerateConvolveImageNoBorder extends CodeGeneratorBase {
 				"/// Image Edges: There is no general purpose way for handling convolutions along the image edges. Therefore unless\n" +
 				"/// the whole kernel can be convolved image borders are skipped. In special cases where there is a clear way to\n" +
 				"/// handle image edges specialized functions are provided.\n" +
-				generateDocString("Peter Abekes") +
+				generateDocString() +
 				"@SuppressWarnings({\"ForLoopReplaceableByForEach\", \"rawtypes\"})\n" +
 				"public class "+className+" {\n\n");
 	}

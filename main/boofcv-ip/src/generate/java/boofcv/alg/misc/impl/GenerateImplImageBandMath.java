@@ -50,7 +50,7 @@ public class GenerateImplImageBandMath extends CodeGeneratorBase {
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
 				"/// Implementation of algorithms in ImageBandMath\n" +
-				generateDocString("Nico Stuurman","Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings(\"Duplicates\")\n" +
 				"public class " + className + " {\n\n");
 	}

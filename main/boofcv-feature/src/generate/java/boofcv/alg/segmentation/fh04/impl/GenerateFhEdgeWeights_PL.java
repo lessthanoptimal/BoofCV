@@ -67,7 +67,7 @@ public class GenerateFhEdgeWeights_PL extends CodeGeneratorBase {
 				" * <p>Computes edge weight as the F-norm different in pixel value for {@link Planar} images.\n" +
 				" * A "+ruleName+"-connect neighborhood is considered.</p>\n" +
 				" *\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class "+className+" implements FhEdgeWeights<Planar<"+imageName+">> {\n\n");
 	}
 

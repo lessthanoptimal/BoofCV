@@ -55,7 +55,7 @@ public class GenerateImplThresholdImageOps extends CodeGeneratorBase {
 				"//CONCURRENT_INLINE import boofcv.concurrency.BoofConcurrency;\n" +
 				"\n" +
 				"/// Operations for thresholding images and converting them into a binary image.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"@SuppressWarnings(\"Duplicates\")\n" +
 				"public class "+className+" {\n\n");
 

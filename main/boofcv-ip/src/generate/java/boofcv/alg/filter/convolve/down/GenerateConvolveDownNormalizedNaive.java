@@ -49,7 +49,7 @@ public class GenerateConvolveDownNormalizedNaive extends CodeGeneratorBase {
 				"import javax.annotation.Generated;\n" +
 				"\n" +
 				"/// Down convolution with kernel renormalization around image borders. Unoptimized naive implementation.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class "+className+" {\n\n");
 	}
 

@@ -78,7 +78,7 @@ public class GeneratePixelMath extends CodeGeneratorBase {
 				"\n" +
 				"/// Functions which perform basic arithmetic (e.g. addition, subtraction, multiplication, or division) on a pixel\n" +
 				"/// by pixel basis.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class " + className + " {\n" +
 				"\t/**\n" +
 				"\t * If an image has fewer pixels than this it will not run a concurrent algorithm. The overhead makes it slower.\n" +

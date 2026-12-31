@@ -59,7 +59,7 @@ public class GenerateImplConvolveBox_MT extends CodeGeneratorBase {
 				"/// by ImplConvolveBox. Floating point images split rows at the rows where ImplConvolveBox restarts its running\n" +
 				"/// sums (see BoofDefaults.VERTICAL_RESTART), so the results don't depend on the number of threads. Integer images\n" +
 				"/// can split rows anywhere. vertical()'s workspaces hold one set of row buffers for each block.\n" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"public class " + className + " {\n\n");
 	}
 

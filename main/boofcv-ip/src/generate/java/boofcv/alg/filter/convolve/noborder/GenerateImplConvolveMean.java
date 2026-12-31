@@ -82,7 +82,7 @@ public class GenerateImplConvolveMean extends CodeGeneratorBase {
 				/// is exact in any order and (int)(sum/length) equals integer division. U8 divides with an exact multiply and
 				/// shift.
 				""" +
-				generateDocString("Peter Abeles") +
+				generateDocString() +
 				"""
 				@SuppressWarnings({"ForLoopReplaceableByForEach", "Duplicates"})
 				public class CLASS_NAME {
