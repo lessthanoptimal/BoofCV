@@ -7,7 +7,7 @@ Version Meaning: <compatible>.<feature>.<bug fix>
 - Last digit always indicates a bug fix and other minor changes
 
 ---------------------
-Date    : 2026/XXX/YY
+Date    : 2027/Jan/01
 Version : 1.7.0
 
 - External Contributions:
