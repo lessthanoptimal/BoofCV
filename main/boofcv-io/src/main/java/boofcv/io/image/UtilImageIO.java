@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -323,7 +323,7 @@ public class UtilImageIO {
 		int length = w*h*3;
 		byte[] data = new byte[length];
 
-		read(in, data, length);
+		in.readFully(data, 0, length);
 
 		boolean useFailSafe = storage.getType() != BufferedImage.TYPE_INT_RGB;
 		// try using the internal array for better performance
@@ -376,7 +376,7 @@ public class UtilImageIO {
 		int length = w*h;
 		byte[] data = new byte[length];
 
-		read(in, data, length);
+		in.readFully(data, 0, length);
 
 		boolean useFailSafe = storage.getType() != BufferedImage.TYPE_BYTE_GRAY;
 		// try using the internal array for better performance
@@ -452,7 +452,7 @@ public class UtilImageIO {
 		temp.resize(length);
 
 		byte[] data = temp.data;
-		read(in, data, length);
+		in.readFully(data, 0, length);
 
 		GrayU8 band0 = storage.getBand(0);
 		GrayU8 band1 = storage.getBand(1);
@@ -504,7 +504,7 @@ public class UtilImageIO {
 		if (storage == null)
 			storage = new GrayU8(w, h);
 
-		read(in, storage.data, w*h);
+		in.readFully(storage.data, 0, w*h);
 
 		return storage;
 	}
@@ -600,13 +600,11 @@ public class UtilImageIO {
 		return labeled;
 	}
 
-	/**
-	 * Reads a Netpbm header: magic number, width, height, and maximum value. Fields can be separated by any
-	 * whitespace and comments start with '#'. Exactly one whitespace character follows the maximum value.
-	 *
-	 * @return width and height
-	 */
-	private static int[] readNetpbmHeader( DataInputStream in ) throws IOException {
+	/// Reads a Netpbm header: magic number, width, height, and maximum value. Fields can be separated by any
+	/// whitespace and comments start with '#'. Exactly one whitespace character follows the maximum value.
+	///
+	/// @return width and height
+	static int[] readNetpbmHeader( DataInputStream in ) throws IOException {
 		readToken(in);
 		int w = Integer.parseInt(readToken(in));
 		int h = Integer.parseInt(readToken(in));
@@ -614,9 +612,7 @@ public class UtilImageIO {
 		return new int[]{w, h};
 	}
 
-	/**
-	 * Reads a whitespace separated token, skipping comments. The delimiter after the token is consumed.
-	 */
+	/// Reads a whitespace separated token, skipping comments. The delimiter after the token is consumed.
 	private static String readToken( DataInputStream in ) throws IOException {
 		var builder = new StringBuilder();
 		while (true) {
@@ -636,16 +632,6 @@ public class UtilImageIO {
 			} else {
 				builder.append((char)b);
 			}
-		}
-	}
-
-	private static void read( DataInputStream in, byte[] data, int length ) throws IOException {
-		int total = 0;
-		while (total < length) {
-			int n = in.read(data, total, length - total);
-			if (n < 0)
-				throw new IOException("Unexpected end of stream. Read " + total + " of " + length + " bytes");
-			total += n;
 		}
 	}
 
