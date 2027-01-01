@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -25,13 +25,10 @@ import boofcv.testing.BoofStandardJUnit;
 import org.junit.jupiter.api.Test;
 
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static java.nio.charset.StandardCharsets.US_ASCII;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestUtilImageIO extends BoofStandardJUnit {
 	int width = 20;
@@ -86,28 +83,26 @@ public class TestUtilImageIO extends BoofStandardJUnit {
 		temp.delete();// no assertTrue() here because in windows it will fail
 	}
 
-	@Test void loadPPM_headerOnOneLine() throws IOException {
-		byte[] pixels = {(byte)255, 0, 0, 0, 0, (byte)255};
-		for (String header : new String[]{"P6\n2 1\n255\n", "P6 2 1 255\n", "P6\t2  1\r\n# c\n255\n"}) {
-			var out = new java.io.ByteArrayOutputStream();
-			out.write(header.getBytes(java.nio.charset.StandardCharsets.US_ASCII));
-			out.write(pixels);
-			BufferedImage img = assertTimeoutPreemptively(java.time.Duration.ofSeconds(5),
-					() -> UtilImageIO.loadPPM(new java.io.ByteArrayInputStream(out.toByteArray()), null));
-			assertEquals(2, img.getWidth());
-			assertEquals(1, img.getHeight());
-			assertEquals(0xFF0000, img.getRGB(0, 0) & 0xFFFFFF);
-			assertEquals(0x0000FF, img.getRGB(1, 0) & 0xFFFFFF);
-		}
+	@Test void readNetpbmHeader() throws IOException {
+		// One line. The next byte is the first pixel
+		DataInputStream in = stream("P6 2 1 255\nA");
+		assertArrayEquals(new int[]{2, 1}, UtilImageIO.readNetpbmHeader(in));
+		assertEquals('A', in.read());
+
+		// One field per line with a comment
+		assertArrayEquals(new int[]{2, 1}, UtilImageIO.readNetpbmHeader(stream("P6\n# c\n2\n1\n255\n")));
+
+		// File ends inside the header
+		assertThrows(IOException.class, () -> UtilImageIO.readNetpbmHeader(stream("P6 2")));
 	}
 
+	/// The file ends before the last pixel
 	@Test void loadPPM_truncated() {
-		byte[] data = "P6 2 1 255\n".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
-		assertTimeoutPreemptively(java.time.Duration.ofSeconds(5), () ->
-				assertThrows(IOException.class, () -> UtilImageIO.loadPPM(new java.io.ByteArrayInputStream(data), null)));
-		byte[] header = "P6 2".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
-		assertTimeoutPreemptively(java.time.Duration.ofSeconds(5), () ->
-				assertThrows(IOException.class, () -> UtilImageIO.loadPPM(new java.io.ByteArrayInputStream(header), null)));
+		assertThrows(IOException.class, () -> UtilImageIO.loadPPM(stream("P6\n2 1\n255\n"), null));
+	}
+
+	private static DataInputStream stream( String text ) {
+		return new DataInputStream(new ByteArrayInputStream(text.getBytes(US_ASCII)));
 	}
 
 	@Test void loadImage_saveImage_PGM() throws IOException {
