@@ -10,20 +10,35 @@ Version Meaning: <compatible>.<feature>.<bug fix>
 Date    : 2026/XXX/YY
 Version : 1.7.0
 
+- External Contributions:
+  * Bernd Engelhardt (Aztec and QR), Jan Jakub Rusak (EnhanceImageOps), MineKing (AverageDownSample),
+    Rob Sayre (line and calibration bugs), Duc Nguyen Tien (PPM and PGM fix),
+    and José Antonio Zamudio Amaya (reported PPM and PGM bug)
 - Build: Doesn't require Android SDK to build anymore
-- AverageDownSample: Fixed width being used when height should have
+- BOverride
+  * New Hooks: StereoDisparity, gradients, census, average down sampling, and local NICK threshold
+  * Updated Hooks: blur and convolution take BorderType
+  * Non-max suppression hooks use handle() instead of process()
+  * An override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
 - StereoDisparity
-  * BOverride added for native implementations
-  * single and multi-thread produce identical results. BM and BM5
+  * Rename SgmStereoDisparity -> StereoDisparitySgmAlg. Same for Census, Error, and Hmi
+  * Single and multi-thread produce identical results. BM and BM5
   * CENSUS fixed bug for >= 32-bit errors
   * CENSUS border is part of a Config and not a global variable
   * CENSUS BLOCK_13_5 samples a 13x5 block. It was 11x5, even though it had 64 bits
+  * CENSUS fixed for images smaller than the sampled region
+  * FactoryStereoDisparity: sgm() and sparseRectifiedBM() reject invalid configs
 - Border
   * Reflect and wrap will both cycle
   * ZERO works with GrayS64
 - ConvolveImageStandard_SB: Fixed division rounding issue for kernels wider than 11.
-- Box Filter: Faster and concurrent results do not depend on thread count
-- AverageDownSample: 2x faster
+- ConvolveImageBox: > 2x faster, no workspace, concurrent results match single thread
+- ConvolveImageMean: > 2x faster, no workspace, concurrent results match single thread
+- AverageDownSample
+  * Fixed width being used when height should have
+  * Fixed vertical() with GrayU8 and GrayU16 output
+  * Signed images round half away from zero
+  * ~2x faster
 - BoofConcurrency: Thread local workspace, primitive sum and select
 - ImageStatistics: Faster and concurrent results do not depend on thread count
 - EnhanceImageOps
@@ -33,6 +48,8 @@ Version : 1.7.0
 - ImageStatistics
   * Fixed integer overflow in histogramScaled() for GrayU16, GrayS16, and GrayS32
   * histogramScaled() with GrayF32 and GrayF64 now uses all the bins. A range of 0 to 1 only used the first half
+  * sum() and sumAbs() return long for integer images to avoid numerical issues
+  * Fixed concurrent variance being truncated for integer images
 - HistogramStatistics
   * Fixed integer overflow in mean(). Caused GThresholdImageOps.computeLi() to crash with large images
 - Unweighted Harris and Shi-Tomasi with GrayF32 derivatives
@@ -46,7 +63,8 @@ Version : 1.7.0
   * Fixed intrinsic Jacobian when t2 isn't zero
 - Zhang99CalibrationMatrixFromHomographies
   * Fixed x-coordinate of the principal point when there's skew
-- BOverride: an override declines with BOverrideUnsupportedException. Other exceptions are passed to the caller
+- UtilImageIO
+  * Fixed PPM and PGM loading never finishing if the header is on one line or the file is cut off
 - Aztec Code
   * Decoder returned the wrong value for control characters 27 to 31
   * Decoder supports ECI and FNC1. Before it would fail to decode the marker
@@ -56,10 +74,14 @@ Version : 1.7.0
   * AztecDecoder.process() sets AztecCode.failure. Removed isFailedECC(), check for MESSAGE_ECC instead
 - QR Code
   * Decoder misread ECI designators stored in 2 or 3 codewords, or larger than 63
+  * Fixed decoding of ISO 8859-1 text when there's no ECI, e.g. "Café". Improved UTF-8 detection
 - QR Code and Aztec Code
   * Added ECI character sets GBK, GB 18030, UTF-16LE, UTF-32BE, and UTF-32LE
   * EciEncoding.getEciCharacterSet() returns a Charset
   * EciEncoding.UTF8 and ISO8859_1 are Java's official names. QrCode.byteEncoding is now "UTF-8" instead of "UTF8"
+- Various Bug Fixes / Misc Improvements
+  * ThresholdBlockMinMax: GrayU8 rounds minimumSpread and negative values turn it off
+  * Updated dependencies: DDogleg, Guava, SnakeYAML, commons-io, and args4j
 
 ---------------------
 Date    : 2026/Oct/22
