@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -18,7 +18,6 @@
 
 package boofcv.examples;
 
-import boofcv.alg.bow.LearnSceneFromFiles;
 import boofcv.gui.ApplicationLauncherApp;
 import org.reflections.Reflections;
 import org.reflections.scanners.SubTypesScanner;
@@ -28,7 +27,6 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Application which lists most of the demonstration application in a GUI and allows the user to double click
@@ -51,6 +49,7 @@ public class ExampleLauncherApp extends ApplicationLauncherApp {
 		packages.add("boofcv.examples.fiducial");
 		packages.add("boofcv.examples.geometry");
 		packages.add("boofcv.examples.imageprocessing");
+		packages.add("boofcv.examples.pointclouds");
 		packages.add("boofcv.examples.recognition");
 		packages.add("boofcv.examples.reconstruction");
 		packages.add("boofcv.examples.segmentation");
@@ -65,7 +64,6 @@ public class ExampleLauncherApp extends ApplicationLauncherApp {
 			List<String> listTypes = new ArrayList<>();
 
 			listTypes.addAll(reflections.getAllTypes());
-			addAll((Set)reflections.getSubTypesOf(LearnSceneFromFiles.class), listTypes);
 
 			String name = p.split("\\.")[2];
 
@@ -74,7 +72,8 @@ public class ExampleLauncherApp extends ApplicationLauncherApp {
 			List<Class<?>> classes = new ArrayList<>();
 			String[] classNames = listTypes.toArray(new String[1]);
 			for (int i = 0; i < classNames.length; i++) {
-				if (!classNames[i].contains("Example"))
+				// only classes which start with Example can be run
+				if (!classNames[i].contains(".Example"))
 					continue;
 				// no idea why this is needed
 				if (classNames[i].contains("$"))
@@ -88,12 +87,6 @@ public class ExampleLauncherApp extends ApplicationLauncherApp {
 			}
 
 			createNodes(root, name, classes.toArray(new Class[0]));
-		}
-	}
-
-	private static void addAll( Set<Class<?>> classes, List<String> output ) {
-		for (Class<?> c : classes) {
-			output.add(c.getName());
 		}
 	}
 
