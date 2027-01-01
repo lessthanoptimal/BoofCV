@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -39,12 +39,13 @@ import java.awt.*;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.*;
-import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintStream;
 import java.net.URI;
 import java.util.*;
 import java.util.List;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
 
 /**
  * Application which lists most of the demonstration application in a GUI and allows the user to double click
@@ -530,8 +531,8 @@ public abstract class ApplicationLauncherApp extends JPanel implements ActionLis
 		});
 
 		// redirect console output to the GUI
-		process.launcher.setPrintOut(new PrintStream(new TextOutputStream(outputTextArea, false)));
-		process.launcher.setPrintErr(new PrintStream(new TextOutputStream(outputTextArea, false)));
+		process.launcher.setPrintOut(new PrintStream(new TextOutputStream(outputTextArea), false, UTF_8));
+		process.launcher.setPrintErr(new PrintStream(new TextOutputStream(outputTextArea), false, UTF_8));
 
 		// this triggers an event and causes it to be displayed
 		component.options.setSelectedIndex(1);
@@ -543,19 +544,21 @@ public abstract class ApplicationLauncherApp extends JPanel implements ActionLis
 		pane.setSelectedIndex(pane.getComponentCount() - 1);
 	}
 
+	/// Appends UTF-8 text to a text area
 	static class TextOutputStream extends OutputStream {
 		private final JTextArea textArea;
-		private final boolean mirror;
 
-		public TextOutputStream( JTextArea textArea, boolean mirror ) {
+		public TextOutputStream( JTextArea textArea ) {
 			this.textArea = textArea;
-			this.mirror = mirror;
 		}
 
-		@Override public void write( final int b ) throws IOException {
-			if (mirror)
-				System.out.write(b);
-			SwingUtilities.invokeLater(() -> textArea.append(String.valueOf((char)b)));
+		@Override public void write( int b ) {
+			write(new byte[]{(byte)b}, 0, 1);
+		}
+
+		@Override public void write( byte[] data, int offset, int length ) {
+			String text = new String(data, offset, length, UTF_8);
+			SwingUtilities.invokeLater(() -> textArea.append(text));
 		}
 	}
 
