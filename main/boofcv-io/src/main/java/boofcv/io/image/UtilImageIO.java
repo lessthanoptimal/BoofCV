@@ -41,16 +41,10 @@ import java.util.*;
 import static boofcv.io.UtilIO.UTF8;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
-/**
- * Class for loading and saving images.
- *
- * @author Peter Abeles
- */
+/// Class for loading and saving images.
 public class UtilImageIO {
 
-	/**
-	 * List of supported image types
-	 */
+	/// List of supported image types
 	public static final String[] IMAGE_SUFFIXES;
 
 	static {
@@ -74,10 +68,8 @@ public class UtilImageIO {
 		return false;
 	}
 
-	/**
-	 * A function that load the specified image. If anything goes wrong it returns a
-	 * null.
-	 */
+	/// A function that load the specified image. If anything goes wrong it returns a
+	/// null.
 	public static @Nullable BufferedImage loadImage( String fileName ) {
 		return loadImage(UtilIO.ensureURL(fileName));
 	}
@@ -94,13 +86,11 @@ public class UtilImageIO {
 		return Objects.requireNonNull(loadImage(directory, fileName));
 	}
 
-	/**
-	 * Loads all the image in the specified directory which match the provided regex
-	 *
-	 * @param directory File directory
-	 * @param regex Regex used to match file names
-	 * @return List of found images.
-	 */
+	/// Loads all the image in the specified directory which match the provided regex
+	///
+	/// @param directory File directory
+	/// @param regex Regex used to match file names
+	/// @return List of found images.
 	public static List<BufferedImage> loadImages( String directory, final String regex ) {
 
 		List<String> paths = UtilIO.listByRegex(directory, regex);
@@ -122,10 +112,8 @@ public class UtilImageIO {
 		return ret;
 	}
 
-	/**
-	 * A function that load the specified image. If anything goes wrong it returns a
-	 * null.
-	 */
+	/// A function that load the specified image. If anything goes wrong it returns a
+	/// null.
 	public static @Nullable BufferedImage loadImage( @Nullable URL url ) {
 		if (url == null)
 			return null;
@@ -157,13 +145,11 @@ public class UtilImageIO {
 		return null;
 	}
 
-	/**
-	 * Loads the image and converts into the specified image type.
-	 *
-	 * @param fileName Path to image file.
-	 * @param imageType Type of image that should be returned.
-	 * @return The image or null if the image could not be loaded.
-	 */
+	/// Loads the image and converts into the specified image type.
+	///
+	/// @param fileName Path to image file.
+	/// @param imageType Type of image that should be returned.
+	/// @return The image or null if the image could not be loaded.
 	public static <T extends ImageGray<T>> @Nullable T loadImage( String fileName, Class<T> imageType ) {
 		BufferedImage img = loadImage(fileName);
 		if (img == null)
@@ -196,14 +182,12 @@ public class UtilImageIO {
 		return output;
 	}
 
-	/**
-	 * Saves the {@link BufferedImage} to the specified file. The image type of the output is determined by
-	 * the name's extension. By default the file is saved using {@link ImageIO#write(RenderedImage, String, File)}}
-	 * but if that fails then it will see if it can save it using BoofCV native code for PPM and PGM.
-	 *
-	 * @param img Image which is to be saved.
-	 * @param fileName Name of the output file. The type is determined by the extension.
-	 */
+	/// Saves the [BufferedImage] to the specified file. The image type of the output is determined by
+	/// the name's extension. By default the file is saved using [ImageIO#write(RenderedImage, String, File)]
+	/// but if that fails then it will see if it can save it using BoofCV native code for PPM and PGM.
+	///
+	/// @param img Image which is to be saved.
+	/// @param fileName Name of the output file. The type is determined by the extension.
 	public static void saveImage( BufferedImage img, String fileName ) {
 		try {
 			String type;
@@ -229,13 +213,11 @@ public class UtilImageIO {
 		}
 	}
 
-	/**
-	 * Saves a jpeg image to disk with an adjustable quality setting.
-	 *
-	 * @param img Image that's to be saved
-	 * @param path Where it should save the image
-	 * @param quality 0 to 1.0. 0 = lowest quality and 1.0 = best quality.
-	 */
+	/// Saves a jpeg image to disk with an adjustable quality setting.
+	///
+	/// @param img Image that's to be saved
+	/// @param path Where it should save the image
+	/// @param quality 0 to 1.0. 0 = lowest quality and 1.0 = best quality.
 	public static void saveJpeg( BufferedImage img, String path, double quality ) {
 		try {
 			// in a unit test it seemed to append to the file otherwise
@@ -256,60 +238,52 @@ public class UtilImageIO {
 		}
 	}
 
-	/**
-	 * <p>Saves the BoofCV formatted image. This is identical to the following code:</p>
-	 *
-	 * <pre>
-	 * BufferedImage out = ConvertBufferedImage.convertTo(image,null,true);
-	 * saveImage(out,fileName);
-	 * </pre>
-	 *
-	 * @param image Image which is to be saved.
-	 * @param fileName Name of the output file. The type is determined by the extension.
-	 */
+	/// Saves the BoofCV formatted image. This is identical to the following code:
+	///
+	/// ```
+	/// BufferedImage out = ConvertBufferedImage.convertTo(image,null,true);
+	/// saveImage(out,fileName);
+	/// ```
+	///
+	/// @param image Image which is to be saved.
+	/// @param fileName Name of the output file. The type is determined by the extension.
 	public static void saveImage( ImageBase<?> image, String fileName ) {
 		BufferedImage out = ConvertBufferedImage.convertTo(image, null, true);
 		saveImage(out, fileName);
 	}
 
-	/**
-	 * Loads a PPM image from a file.
-	 *
-	 * @param fileName Location of PPM image
-	 * @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
-	 * Better performance of type BufferedImage.TYPE_INT_RGB. If null or width/height incorrect a new image
-	 * will be declared.
-	 * @return The read in image
-	 * @throws IOException Thrown if there is a problem reading the image
-	 */
+	/// Loads a PPM image from a file.
+	///
+	/// @param fileName Location of PPM image
+	/// @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
+	/// Better performance of type BufferedImage.TYPE_INT_RGB. If null or width/height incorrect a new image
+	/// will be declared.
+	/// @return The read in image
+	/// @throws IOException Thrown if there is a problem reading the image
 	public static BufferedImage loadPPM( String fileName, BufferedImage storage ) throws IOException {
 		return loadPPM(new FileInputStream(fileName), storage);
 	}
 
-	/**
-	 * Loads a PGM image from a file.
-	 *
-	 * @param fileName Location of PGM image
-	 * @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
-	 * Better performance of type BufferedImage.TYPE_BYTE_GRAY. If null or width/height incorrect a new image
-	 * will be declared.
-	 * @return The image
-	 * @throws IOException Thrown if there is a problem reading the image
-	 */
+	/// Loads a PGM image from a file.
+	///
+	/// @param fileName Location of PGM image
+	/// @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
+	/// Better performance of type BufferedImage.TYPE_BYTE_GRAY. If null or width/height incorrect a new image
+	/// will be declared.
+	/// @return The image
+	/// @throws IOException Thrown if there is a problem reading the image
 	public static BufferedImage loadPGM( String fileName, BufferedImage storage ) throws IOException {
 		return loadPGM(new FileInputStream(fileName), storage);
 	}
 
-	/**
-	 * Loads a PPM image from an {@link InputStream}.
-	 *
-	 * @param inputStream InputStream for PPM image
-	 * @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
-	 * Better performance of type BufferedImage.TYPE_INT_RGB. If null or width/height incorrect a new image
-	 * will be declared.
-	 * @return The read in image
-	 * @throws IOException Thrown if there is a problem reading the image
-	 */
+	/// Loads a PPM image from an [InputStream].
+	///
+	/// @param inputStream InputStream for PPM image
+	/// @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
+	/// Better performance of type BufferedImage.TYPE_INT_RGB. If null or width/height incorrect a new image
+	/// will be declared.
+	/// @return The read in image
+	/// @throws IOException Thrown if there is a problem reading the image
 	public static BufferedImage loadPPM( InputStream inputStream, @Nullable BufferedImage storage ) throws IOException {
 		DataInputStream in = new DataInputStream(inputStream);
 
@@ -354,15 +328,13 @@ public class UtilImageIO {
 		return storage;
 	}
 
-	/**
-	 * Loads a PGM image from an {@link InputStream}.
-	 *
-	 * @param inputStream InputStream for PGM image
-	 * @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
-	 * Better performance of type BufferedImage.TYPE_BYTE_GRAY. If null or width/height incorrect a new image
-	 * will be declared.
-	 * @return The read in image
-	 */
+	/// Loads a PGM image from an [InputStream].
+	///
+	/// @param inputStream InputStream for PGM image
+	/// @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
+	/// Better performance of type BufferedImage.TYPE_BYTE_GRAY. If null or width/height incorrect a new image
+	/// will be declared.
+	/// @return The read in image
 	public static BufferedImage loadPGM( InputStream inputStream, @Nullable BufferedImage storage ) throws IOException {
 		DataInputStream in = new DataInputStream(inputStream);
 
@@ -406,33 +378,29 @@ public class UtilImageIO {
 		return storage;
 	}
 
-	/**
-	 * Reads a PPM image file directly into a Planar<GrayU8> image. To improve performance when reading
-	 * many images, the user can provide work space memory in the optional parameters
-	 *
-	 * @param fileName Location of PPM file
-	 * @param storage (Optional) Where the image is written in to. Will be resized if needed.
-	 * If null or the number of bands isn't 3, a new instance is declared.
-	 * @param temp (Optional) Used internally to store the image. Can be null.
-	 * @return The image.
-	 * @throws IOException Thrown if there is a problem reading the image
-	 */
+	/// Reads a PPM image file directly into a `Planar<GrayU8>` image. To improve performance when reading
+	/// many images, the user can provide work space memory in the optional parameters
+	///
+	/// @param fileName Location of PPM file
+	/// @param storage (Optional) Where the image is written in to. Will be resized if needed.
+	/// If null or the number of bands isn't 3, a new instance is declared.
+	/// @param temp (Optional) Used internally to store the image. Can be null.
+	/// @return The image.
+	/// @throws IOException Thrown if there is a problem reading the image
 	public static Planar<GrayU8> loadPPM_U8( String fileName, Planar<GrayU8> storage, DogArray_I8 temp )
 			throws IOException {
 		return loadPPM_U8(new FileInputStream(fileName), storage, temp);
 	}
 
-	/**
-	 * Reads a PPM image file directly into a Planar<GrayU8> image. To improve performance when reading
-	 * many images, the user can provide work space memory in the optional parameters
-	 *
-	 * @param inputStream InputStream for PPM image
-	 * @param storage (Optional) Where the image is written in to. Will be resized if needed.
-	 * If null or the number of bands isn't 3, a new instance is declared.
-	 * @param temp (Optional) Used internally to store the image. Can be null.
-	 * @return The image.
-	 * @throws IOException Thrown if there is a problem reading the image
-	 */
+	/// Reads a PPM image file directly into a `Planar<GrayU8>` image. To improve performance when reading
+	/// many images, the user can provide work space memory in the optional parameters
+	///
+	/// @param inputStream InputStream for PPM image
+	/// @param storage (Optional) Where the image is written in to. Will be resized if needed.
+	/// If null or the number of bands isn't 3, a new instance is declared.
+	/// @param temp (Optional) Used internally to store the image. Can be null.
+	/// @return The image.
+	/// @throws IOException Thrown if there is a problem reading the image
 	public static Planar<GrayU8> loadPPM_U8( InputStream inputStream, Planar<GrayU8> storage, DogArray_I8 temp )
 			throws IOException {
 		DataInputStream in = new DataInputStream(inputStream);
@@ -471,29 +439,25 @@ public class UtilImageIO {
 		return storage;
 	}
 
-	/**
-	 * Loads a PGM image from an {@link InputStream}.
-	 *
-	 * @param fileName InputStream for PGM image
-	 * @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
-	 * If null a new image will be declared.
-	 * @return The read in image
-	 * @throws IOException Thrown if there is a problem reading the image
-	 */
+	/// Loads a PGM image from an [InputStream].
+	///
+	/// @param fileName InputStream for PGM image
+	/// @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
+	/// If null a new image will be declared.
+	/// @return The read in image
+	/// @throws IOException Thrown if there is a problem reading the image
 	public static GrayU8 loadPGM_U8( String fileName, @Nullable GrayU8 storage )
 			throws IOException {
 		return loadPGM_U8(new FileInputStream(fileName), storage);
 	}
 
-	/**
-	 * Loads a PGM image from an {@link InputStream}.
-	 *
-	 * @param inputStream InputStream for PGM image
-	 * @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
-	 * If null a new image will be declared.
-	 * @return The read in image
-	 * @throws IOException Thrown if there is a problem reading the image
-	 */
+	/// Loads a PGM image from an [InputStream].
+	///
+	/// @param inputStream InputStream for PGM image
+	/// @param storage (Optional) Storage for output image. Must be the width and height of the image being read.
+	/// If null a new image will be declared.
+	/// @return The read in image
+	/// @throws IOException Thrown if there is a problem reading the image
 	public static GrayU8 loadPGM_U8( InputStream inputStream, @Nullable GrayU8 storage ) throws IOException {
 		DataInputStream in = new DataInputStream(inputStream);
 
@@ -509,14 +473,12 @@ public class UtilImageIO {
 		return storage;
 	}
 
-	/**
-	 * Saves an image in PPM format.
-	 *
-	 * @param rgb 3-band RGB image
-	 * @param fileName Location where the image is to be written to.
-	 * @param temp (Optional) Used internally to store the image. Can be null.
-	 * @throws IOException Thrown if there is a problem reading the image
-	 */
+	/// Saves an image in PPM format.
+	///
+	/// @param rgb 3-band RGB image
+	/// @param fileName Location where the image is to be written to.
+	/// @param temp (Optional) Used internally to store the image. Can be null.
+	/// @throws IOException Thrown if there is a problem reading the image
 	public static void savePPM( Planar<GrayU8> rgb, String fileName, @Nullable DogArray_I8 temp ) throws IOException {
 		File out = new File(fileName);
 		DataOutputStream os = new DataOutputStream(new FileOutputStream(out));
@@ -548,13 +510,11 @@ public class UtilImageIO {
 		os.close();
 	}
 
-	/**
-	 * Saves an image in PGM format.
-	 *
-	 * @param gray Gray scale image
-	 * @param fileName Location where the image is to be written to.
-	 * @throws IOException Thrown if there is a problem reading the image
-	 */
+	/// Saves an image in PGM format.
+	///
+	/// @param gray Gray scale image
+	/// @param fileName Location where the image is to be written to.
+	/// @throws IOException Thrown if there is a problem reading the image
 	public static void savePGM( GrayU8 gray, String fileName ) throws IOException {
 		File out = new File(fileName);
 		DataOutputStream os = new DataOutputStream(new FileOutputStream(out));
@@ -567,28 +527,24 @@ public class UtilImageIO {
 		os.close();
 	}
 
-	/**
-	 * Saves a labeled image in a RLE format.
-	 *
-	 * @param labeled (Input) Labeled image to save
-	 * @param fileName (Input) Location where the image is to be written to.
-	 * @throws IOException Thrown if there is a problem reading the image
-	 * @see LabeledImageRleCodec
-	 */
+	/// Saves a labeled image in a RLE format.
+	///
+	/// @param labeled (Input) Labeled image to save
+	/// @param fileName (Input) Location where the image is to be written to.
+	/// @throws IOException Thrown if there is a problem reading the image
+	/// @see LabeledImageRleCodec
 	public static void saveLabeledRle( GrayS32 labeled, String fileName ) throws IOException {
 		FileOutputStream out = new FileOutputStream(fileName);
 		LabeledImageRleCodec.encode(labeled, out, "BoofCV " + BoofVersion.VERSION);
 		out.close();
 	}
 
-	/**
-	 * Loads a labeled image in a RLE format.
-	 *
-	 * @param fileName Location where the image is to be read from.
-	 * @param labeled (Input) Optional storage for loaded labeled image
-	 * @throws IOException Thrown if there is a problem reading the image
-	 * @see LabeledImageRleCodec
-	 */
+	/// Loads a labeled image in a RLE format.
+	///
+	/// @param fileName Location where the image is to be read from.
+	/// @param labeled (Input) Optional storage for loaded labeled image
+	/// @throws IOException Thrown if there is a problem reading the image
+	/// @see LabeledImageRleCodec
 	public static GrayS32 loadLabeledRle( String fileName, @Nullable GrayS32 labeled ) throws IOException {
 		if (labeled == null)
 			labeled = new GrayS32(1, 1);
@@ -635,10 +591,8 @@ public class UtilImageIO {
 		}
 	}
 
-	/**
-	 * Uses mime type to determine if it's an image or not. If mime fails it will look at the suffix. This
-	 * isn't 100% correct.
-	 */
+	/// Uses mime type to determine if it's an image or not. If mime fails it will look at the suffix. This
+	/// isn't 100% correct.
 	public static boolean isImage( File file ) {
 		try {
 			String mimeType = Files.probeContentType(file.toPath());
@@ -655,13 +609,11 @@ public class UtilImageIO {
 		return false;
 	}
 
-	/**
-	 * Converts a video into a sequence of png images. If the output does not exist a directory will
-	 * be created.
-	 *
-	 * @param pathVideo Path to video
-	 * @param pathOutput Path to destination
-	 */
+	/// Converts a video into a sequence of png images. If the output does not exist a directory will
+	/// be created.
+	///
+	/// @param pathVideo Path to video
+	/// @param pathOutput Path to destination
 	public static void videoToImages( String pathVideo, String pathOutput ) {
 		// Make sure the output path exists
 		UtilIO.mkdirs(new File(pathOutput));
