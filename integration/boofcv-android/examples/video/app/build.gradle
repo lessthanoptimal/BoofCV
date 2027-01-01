@@ -39,8 +39,7 @@ configurations {
 }
 
 dependencies {
-    ['boofcv-android', 'boofcv-core'].each {
-        String a -> api group: 'org.boofcv', name: a, version: '1.5.0' }
+    ['boofcv-android', 'boofcv-core'].each { String a -> api "org.boofcv:$a:1.7.0" }
 
     annotationProcessor 'org.projectlombok:lombok:1.18.16'
 

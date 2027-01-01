@@ -3,7 +3,7 @@
 - Update Version
    * README.md
    * Android example should reference the latest BoofCV
-   * build.gradle
+   * gradle.properties
 - Set release date in change.txt
 - Make sure all examples work
 - Make sure all applications in evaluation work
@@ -45,6 +45,8 @@ Update prebuilt applications and demonstrations using https://github.com/lesstha
 
 - Publish Stable Release:
 
-git clean -fd main && ./gradlew autogenerate && ./gradlew assemble
-./gradlew publishToSonatype -Dorg.gradle.parallel=false && ./gradlew findSonatypeStagingRepository closeSonatypeStagingRepository && ./gradlew findSonatypeStagingRepository releaseSonatypeStagingRepository
+git clean -fd main && ./gradlew autogenerate && ./gradlew assemble -Pboofcv.android=true
+./gradlew publishToSonatype -Pboofcv.android=true -Dorg.gradle.parallel=false && ./gradlew findSonatypeStagingRepository closeSonatypeStagingRepository && ./gradlew findSonatypeStagingRepository releaseSonatypeStagingRepository
 
+--- After the Release ---
+- Set version in gradle.properties to the next SNAPSHOT
