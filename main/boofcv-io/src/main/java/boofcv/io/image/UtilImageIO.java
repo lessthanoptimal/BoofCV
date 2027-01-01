@@ -313,14 +313,9 @@ public class UtilImageIO {
 	public static BufferedImage loadPPM( InputStream inputStream, @Nullable BufferedImage storage ) throws IOException {
 		DataInputStream in = new DataInputStream(inputStream);
 
-		readLine(in);
-		String line = readLine(in);
-		while (line.charAt(0) == '#')
-			line = readLine(in);
-		String[] s = line.split(" ");
-		int w = Integer.parseInt(s[0]);
-		int h = Integer.parseInt(s[1]);
-		readLine(in);
+		int[] size = readNetpbmHeader(in);
+		int w = size[0];
+		int h = size[1];
 
 		if (storage == null || storage.getWidth() != w || storage.getHeight() != h)
 			storage = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
@@ -371,14 +366,9 @@ public class UtilImageIO {
 	public static BufferedImage loadPGM( InputStream inputStream, @Nullable BufferedImage storage ) throws IOException {
 		DataInputStream in = new DataInputStream(inputStream);
 
-		readLine(in);
-		String line = readLine(in);
-		while (line.charAt(0) == '#')
-			line = readLine(in);
-		String[] s = line.split(" ");
-		int w = Integer.parseInt(s[0]);
-		int h = Integer.parseInt(s[1]);
-		readLine(in);
+		int[] size = readNetpbmHeader(in);
+		int w = size[0];
+		int h = size[1];
 
 		if (storage == null || storage.getWidth() != w || storage.getHeight() != h)
 			storage = new BufferedImage(w, h, BufferedImage.TYPE_BYTE_GRAY);
@@ -447,14 +437,9 @@ public class UtilImageIO {
 			throws IOException {
 		DataInputStream in = new DataInputStream(inputStream);
 
-		readLine(in);
-		String line = readLine(in);
-		while (line.charAt(0) == '#')
-			line = readLine(in);
-		String[] s = line.split(" ");
-		int w = Integer.parseInt(s[0]);
-		int h = Integer.parseInt(s[1]);
-		readLine(in);
+		int[] size = readNetpbmHeader(in);
+		int w = size[0];
+		int h = size[1];
 
 		if (storage == null || storage.getNumBands() != 3)
 			storage = new Planar<>(GrayU8.class, w, h, 3);
@@ -512,14 +497,9 @@ public class UtilImageIO {
 	public static GrayU8 loadPGM_U8( InputStream inputStream, @Nullable GrayU8 storage ) throws IOException {
 		DataInputStream in = new DataInputStream(inputStream);
 
-		readLine(in);
-		String line = readLine(in);
-		while (line.charAt(0) == '#')
-			line = readLine(in);
-		String[] s = line.split(" ");
-		int w = Integer.parseInt(s[0]);
-		int h = Integer.parseInt(s[1]);
-		readLine(in);
+		int[] size = readNetpbmHeader(in);
+		int w = size[0];
+		int h = size[1];
 
 		if (storage == null)
 			storage = new GrayU8(w, h);
@@ -620,22 +600,52 @@ public class UtilImageIO {
 		return labeled;
 	}
 
-	private static String readLine( DataInputStream in ) throws IOException {
-		String s = "";
+	/**
+	 * Reads a Netpbm header: magic number, width, height, and maximum value. Fields can be separated by any
+	 * whitespace and comments start with '#'. Exactly one whitespace character follows the maximum value.
+	 *
+	 * @return width and height
+	 */
+	private static int[] readNetpbmHeader( DataInputStream in ) throws IOException {
+		readToken(in);
+		int w = Integer.parseInt(readToken(in));
+		int h = Integer.parseInt(readToken(in));
+		readToken(in);
+		return new int[]{w, h};
+	}
+
+	/**
+	 * Reads a whitespace separated token, skipping comments. The delimiter after the token is consumed.
+	 */
+	private static String readToken( DataInputStream in ) throws IOException {
+		var builder = new StringBuilder();
 		while (true) {
 			int b = in.read();
-
-			if (b == '\n')
-				return s;
-			else
-				s += (char)b;
+			if (b == -1) {
+				if (builder.length() == 0)
+					throw new IOException("Unexpected end of stream while reading header");
+				return builder.toString();
+			}
+			if (b == '#' && builder.length() == 0) {
+				// comment, skip to end of line
+				while (b != -1 && b != '\n' && b != '\r')
+					b = in.read();
+			} else if (Character.isWhitespace(b)) {
+				if (builder.length() > 0)
+					return builder.toString();
+			} else {
+				builder.append((char)b);
+			}
 		}
 	}
 
 	private static void read( DataInputStream in, byte[] data, int length ) throws IOException {
 		int total = 0;
 		while (total < length) {
-			total += in.read(data, total, length - total);
+			int n = in.read(data, total, length - total);
+			if (n < 0)
+				throw new IOException("Unexpected end of stream. Read " + total + " of " + length + " bytes");
+			total += n;
 		}
 	}
 
