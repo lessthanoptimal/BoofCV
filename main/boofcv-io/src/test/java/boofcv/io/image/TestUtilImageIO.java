@@ -29,6 +29,8 @@ import java.io.File;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestUtilImageIO extends BoofStandardJUnit {
@@ -82,6 +84,30 @@ public class TestUtilImageIO extends BoofStandardJUnit {
 
 		// clean up
 		temp.delete();// no assertTrue() here because in windows it will fail
+	}
+
+	@Test void loadPPM_headerOnOneLine() throws IOException {
+		byte[] pixels = {(byte)255, 0, 0, 0, 0, (byte)255};
+		for (String header : new String[]{"P6\n2 1\n255\n", "P6 2 1 255\n", "P6\t2  1\r\n# c\n255\n"}) {
+			var out = new java.io.ByteArrayOutputStream();
+			out.write(header.getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+			out.write(pixels);
+			BufferedImage img = assertTimeoutPreemptively(java.time.Duration.ofSeconds(5),
+					() -> UtilImageIO.loadPPM(new java.io.ByteArrayInputStream(out.toByteArray()), null));
+			assertEquals(2, img.getWidth());
+			assertEquals(1, img.getHeight());
+			assertEquals(0xFF0000, img.getRGB(0, 0) & 0xFFFFFF);
+			assertEquals(0x0000FF, img.getRGB(1, 0) & 0xFFFFFF);
+		}
+	}
+
+	@Test void loadPPM_truncated() {
+		byte[] data = "P6 2 1 255\n".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+		assertTimeoutPreemptively(java.time.Duration.ofSeconds(5), () ->
+				assertThrows(IOException.class, () -> UtilImageIO.loadPPM(new java.io.ByteArrayInputStream(data), null)));
+		byte[] header = "P6 2".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+		assertTimeoutPreemptively(java.time.Duration.ofSeconds(5), () ->
+				assertThrows(IOException.class, () -> UtilImageIO.loadPPM(new java.io.ByteArrayInputStream(header), null)));
 	}
 
 	@Test void loadImage_saveImage_PGM() throws IOException {
