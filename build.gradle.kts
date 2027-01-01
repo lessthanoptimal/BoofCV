@@ -86,6 +86,11 @@ fun Project.mainSourceSet(): SourceSet = extensions.getByType<SourceSetContainer
 val libraryRuntime: Configuration by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
+    // Without this BoofCV modules resolve to class directories instead of jars
+    attributes {
+        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
+        attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
+    }
 }
 
 // Same idea, but for javadoc: it also needs the compile-only annotation libraries that
@@ -117,6 +122,7 @@ tasks.register("createLibraryDirectory") {
     dependsOn(sourceJars)
 
     val runtime = libraryRuntime
+    dependsOn(runtime)
 
     doLast {
         outputDir.deleteRecursively()
