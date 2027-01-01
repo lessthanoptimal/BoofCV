@@ -142,9 +142,7 @@ public class TestUtilImageIO extends BoofStandardJUnit {
 		temp.delete();
 	}
 
-	/**
-	 * See if load image fails gracefully if an image is not present
-	 */
+	/// See if load image fails gracefully if an image is not present
 	@Test void loadImage_negative() {
 		assertTrue(UtilImageIO.loadImage("asdasdasdasd") == null);
 	}
