@@ -101,14 +101,14 @@ public class DetectPointsWithNoiseApp<T extends ImageGray<T>, D extends ImageGra
 		configExtract.threshold = thresh;
 		addAlgorithm(0, "Fast", new EasyGeneralFeatureDetector<>(alg, gradient, imageType, derivType));
 		alg = FactoryDetectPoint.createKitRos(configExtract, derivType, gradient.divisor());
-		addAlgorithm(0, "KitRos", new EasyGeneralFeatureDetector<>(alg, null, imageType, derivType));
+		addAlgorithm(0, "KitRos", new EasyGeneralFeatureDetector<>(alg, gradient, imageType, derivType));
 		alg = FactoryDetectPoint.createMedian(configExtract, imageType);
 		addAlgorithm(0, "Median", new EasyGeneralFeatureDetector<>(alg, null, imageType, derivType));
 		alg = FactoryDetectPoint.createHessianDeriv(configExtract, HessianBlobIntensity.Type.DETERMINANT, derivType);
-		addAlgorithm(0, "Hessian", new EasyGeneralFeatureDetector<>(alg, null, imageType, derivType));
+		addAlgorithm(0, "Hessian", new EasyGeneralFeatureDetector<>(alg, gradient, imageType, derivType));
 		configExtract.detectMinimums = true;
 		alg = FactoryDetectPoint.createHessianDeriv(configExtract, HessianBlobIntensity.Type.TRACE, derivType);
-		addAlgorithm(0, "Laplace", new EasyGeneralFeatureDetector<>(alg, null, imageType, derivType));
+		addAlgorithm(0, "Laplace", new EasyGeneralFeatureDetector<>(alg, gradient, imageType, derivType));
 
 		JPanel viewArea = new JPanel(new BorderLayout());
 		corruptPanel = new ImageCorruptPanel();
