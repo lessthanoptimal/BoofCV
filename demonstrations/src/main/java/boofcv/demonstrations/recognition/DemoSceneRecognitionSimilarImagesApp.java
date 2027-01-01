@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Peter Abeles. All Rights Reserved.
+ * Copyright (c) 2026, Peter Abeles. All Rights Reserved.
  *
  * This file is part of BoofCV (http://boofcv.org).
  *
@@ -133,7 +133,7 @@ public class DemoSceneRecognitionSimilarImagesApp<Gray extends ImageGray<Gray>, 
 
 		// See if it's a list of files
 		try {
-			foundFiles = UtilIO.listAll(file.getPath());
+			foundFiles = UtilIO.listImages(file.getPath(), true);
 		} catch (RuntimeException ignore) {}
 
 		if (foundFiles.isEmpty() && UtilImageIO.isImage(file)) {
